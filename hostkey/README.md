@@ -2,7 +2,7 @@
 
 This experiment signs an Android-generated challenge with an ephemeral Windows VBS-protected key. It does not replace Android KeyMint, authenticate the host's boot state, or supply Google attestation.
 
-`WindowsVbsKey.cs` requires VBS through CNG, checks `Virtual Iso=1`, and uses RSA-2048/PSS/SHA-256 with a 32-byte salt. Private keys remain in the provider and are released before the response leaves the process. Only public blobs, SPKI, claims and a signature cross the process boundary. No named key, enrollment, provider fallback or host configuration change is used.
+`WindowsVbsKey.cs` requires VBS through CNG and checks `Virtual Iso=1`. It uses RSA-2048/PSS/SHA-256 with a 32-byte salt. Private keys remain in the provider and are released before the response leaves the process. Only public blobs, SPKI, claims and a signature cross the process boundary. No named key, enrollment, provider fallback or host configuration change is used.
 
 ## Protocol
 
@@ -13,13 +13,15 @@ This experiment signs an Android-generated challenge with an ephemeral Windows V
 | `create_response` | `nonce_base64url`, `payload_utf8` | Public response, claim blobs, payload signature and cleanup status |
 | `verify_response` | `nonce_base64url`, `payload_utf8`, `response` | Native ROOT/IDENTITY, nonce, payload, public-key binding and signature verdicts |
 
-The nonce is exactly 32 bytes in canonical unpadded base64url. Payloads contain 1–4096 UTF-8 bytes. The signature covers those exact bytes. The response declares `RSA-PSS-SHA256` and salt length 32. Unknown or duplicate fields, trailing JSON, wrong types and noncanonical encodings are rejected. Exit codes are 0 for success, 2 for a completed negative verification, and 1 for input, API or cleanup failure. Stdout is protocol data; it can contain the public attestation evidence and must not be copied into general logs.
+The nonce is exactly 32 bytes in canonical unpadded base64url, and payloads contain 1 to 4096 UTF-8 bytes. The signature covers those exact bytes. The response declares `RSA-PSS-SHA256` and salt length 32. Unknown or duplicate fields, trailing JSON, wrong types and noncanonical encodings are rejected. Exit codes are 0 for success, 2 for a completed negative verification, and 1 for input, API or cleanup failure.
+
+Stdout is protocol data. It can contain the public attestation evidence, so it must not be copied into general logs.
 
 ## Android control
 
 The `hostkeyprobe` APK creates its own request ID, nonce and 120-second challenge. Its signed payload binds the protocol, request ID, nonce, package and expiration. It verifies the host signature and the CNG public blob/SPKI binding. Consumption is saved before a success report, and replay remains rejected after an application-process restart.
 
-The harness uses the owned APK's private files over the dedicated ADB target. It does not expose a network service or intercept another application. A separate Windows process verifies the native claims, and Node independently verifies the same signature. Android does not implement a Windows claim or trust-chain verifier: its result is explicitly `verified_untrusted_host_signature`, with `android_verified_windows_claims=false` and external/Android/Google trust all false.
+The harness uses the owned APK's private files over the dedicated ADB target. It does not expose a network service or intercept another application. A separate Windows process verifies the native claims, and Node independently verifies the same signature. Android does not implement a Windows claim or trust-chain verifier. Its result is explicitly `verified_untrusted_host_signature`, with `android_verified_windows_claims=false` and external/Android/Google trust all false.
 
 Build with the project's configured JDK/Gradle environment:
 
@@ -37,7 +39,18 @@ The harness verifies both serial and AVD identity before installation. It clears
 
 ## Measured scope
 
-`reports/boottee-v40-native-controls.json` records nine passing native controls. `reports/boottee-v40-android-controls.json` records 16 passing integration controls, including the independent verifier, a valid Android signature, tampered fields/signatures, strict JSON, same-request replay, replay after process restart, prior-request replay and expiration. The earlier 15-control report is retained separately. Build/lint passed with zero errors and eleven warnings.
+`reports/boottee-v40-native-controls.json` records nine passing native controls. `reports/boottee-v40-android-controls.json` records 16 passing integration controls:
+
+- the independent verifier
+- a valid Android signature
+- tampered fields/signatures
+- strict JSON
+- same-request replay
+- replay after process restart
+- prior-request replay
+- expiration
+
+The earlier 15-control report is retained separately. Build/lint passed with zero errors and eleven warnings.
 
 These are bridge and verifier tests, not new emulator detector scores. The 54/79/99/Reveny baselines were not rerun. No Bootloader/TEE clearance is claimed.
 
