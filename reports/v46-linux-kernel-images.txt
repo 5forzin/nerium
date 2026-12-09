@@ -1,0 +1,10 @@
+# v46 — supervisor kernel images, built 2026-12-08 on the cluster container (Debian 12, apt.llvm.org clang 17.0.6)
+# Source: aosp-mirror/kernel_common 7e35917775b8b3e3346a87f294e334e258bf15e6
+# Patch:   scripts/prepare-supervisor-kernel.py on kernel/seccomp.c
+#          original normalized sha256 dbaa4efdab114c9a2a081f672bc1d354cfb519f99d1c1a5689422fa37e2ed072
+#          private notification flag 0x80000000, ioctl 0x8010217f, initial-namespace admin required
+# Config:  the emulator kernel's /proc/config.gz with LOCALVERSION=-android14-4-00257-g7e35917775b8-ab9964412 and CONFIG_NUMA off,
+#          so the stock modules keep loading. Only MODULE_SCMVERSION, AS/CC/LD version text, CLANG_VERSION/LLD_VERSION (170006),
+#          LOCALVERSION, LOCALVERSION_AUTO and PAHOLE_VERSION differ from the stock configuration.
+sha256  kernel-platform  68dfc5c028bb3c930e3b08e862da23f76a46244534a57606e2ee6b0d2b4a93de
+sha256  kernel-baseline  e052972c31308d49524361327868d9278da55d1a1e336f9b66ac8e9bd089aa9e

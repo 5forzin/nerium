@@ -1,0 +1,38 @@
+# 2026-12-08T05:12:32-03:00 — co-location experiment (fourth run)
+/tmp/broker-pid.sh: 1 file pushed, 0 skipped. 3.3 MB/s (418 bytes in 0.000s)
+/home/anthony/lab/bin/pin: 1 file pushed, 0 skipped. 86.2 MB/s (2018168 bytes in 0.022s)
+## brokers before
+10391 ppid=1 affinity=0-3 started=1796716992 cmd=zygiskd64-device_lab_cpu companion 13 
+11932 ppid=1 affinity=0-3 started=1796713875 cmd=zygiskd64-device_lab_cpu companion 13 
+12011 ppid=1 affinity=0-3 started=1796713878 cmd=zygiskd64-device_lab_cpu companion 13 
+12078 ppid=1 affinity=0-3 started=1796713881 cmd=zygiskd64-device_lab_cpu companion 13 
+05:12:36
+## unpinned
+Status: ok 
+[05:12:41] colocate4-1-unpinned: app 10947 broker 12078 lines 25 ratios 1.0245 1.0025 1.1143 1.0118 0.9999 1.0127 1.1934 1.0047 
+Status: ok 
+[05:12:46] colocate4-2-unpinned: app 11350 broker 12078 lines 25 ratios 1.0368 1.1789 1.0063 0.7715 1.0276 1.0240 0.9920 1.0163 
+## pinned to cpu 2
+Status: ok 
+pid 11763: 20 thread(s) pinned to cpu 2, 0 failed;pid 12078: 1 thread(s) pinned to cpu 2, 0 failed;
+/proc/11763/status:Cpus_allowed_list:	2;/proc/12078/status:Cpus_allowed_list:	2;
+[05:12:52] colocate4-1-pinned: app 11763 broker 12078 lines 25 ratios 1.1446 1.0895 1.0595 1.0535 1.1079 0.9799 0.8037 0.9966 
+Status: ok 
+pid 12243: 25 thread(s) pinned to cpu 2, 0 failed;pid 12250: 1 thread(s) pinned to cpu 2, 0 failed;
+/proc/12243/status:Cpus_allowed_list:	2;/proc/12250/status:Cpus_allowed_list:	2;
+[05:12:57] colocate4-2-pinned: app 12243 broker 12250 lines 25 ratios 1.1226 1.0277 1.1000 0.9165 1.0256 1.1490 1.4082 1.0305 
+Status: ok 
+pid 12658: 24 thread(s) pinned to cpu 2, 0 failed;pid 12665: 1 thread(s) pinned to cpu 2, 0 failed;
+/proc/12658/status:Cpus_allowed_list:	2;/proc/12665/status:Cpus_allowed_list:	2;
+[05:13:02] colocate4-3-pinned: app 12658 broker 12665 lines 25 ratios 1.0029 0.9922 1.0160 0.8695 1.0725 0.9780 1.0294 1.0199 
+## unpinned again
+Status: ok 
+[05:13:07] colocate4-3-unpinned: app 13068 broker 13075 lines 25 ratios 0.9729 0.9649 1.0014 0.9058 1.0026 0.9952 1.0670 1.0320 
+## brokers after
+11932 ppid=1 affinity=0-3 started=1796713875 cmd=zygiskd64-device_lab_cpu companion 13 
+12011 ppid=1 affinity=0-3 started=1796713878 cmd=zygiskd64-device_lab_cpu companion 13 
+12078 ppid=1 affinity=2 started=1796713881 cmd=zygiskd64-device_lab_cpu companion 13 
+13075 ppid=1 affinity=0-3 started=1796717582 cmd=zygiskd64-device_lab_cpu companion 13 
+05:13:10
+dalvik-cache 
+## done [05:13:12] adbd uid 2000

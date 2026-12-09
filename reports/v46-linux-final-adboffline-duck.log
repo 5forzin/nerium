@@ -1,0 +1,250 @@
+--------- beginning of kernel
+12-08 05:26:17.014     0     0 I servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+12-08 05:26:17.017     0     0 I init    : starting service 'artd'...
+12-08 05:26:17.046     0     0 I init    : ... started service 'artd' has pid 23206
+12-08 05:26:17.046     0     0 I init    : Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 152 (/system/bin/servicemanager)
+12-08 05:26:17.058     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+--------- beginning of main
+12-08 05:26:17.007 20829 20829 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@db51cf4
+--------- beginning of system
+12-08 05:26:17.007  4722  5153 D CoreBackPreview: Window{c016602 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}: Setting back callback null
+12-08 05:26:17.008  4722  5153 W InputManager-JNI: Input channel object 'c016602 com.google.android.documentsui/com.android.documentsui.picker.PickActivity (client)' was disposed without first being removed with the input manager!
+12-08 05:26:17.052  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10195; state: DISABLED
+12-08 05:26:17.052  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10195; state: DISABLED
+12-08 05:26:17.052  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10195; state: DISABLED
+12-08 05:26:17.053  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10195; state: DISABLED
+12-08 05:26:17.053  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10194; state: DISABLED
+12-08 05:26:17.053  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10194; state: DISABLED
+12-08 05:26:17.053  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10194; state: DISABLED
+12-08 05:26:17.053  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10194; state: DISABLED
+12-08 05:26:17.053  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10193; state: DISABLED
+12-08 05:26:17.053  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10193; state: DISABLED
+12-08 05:26:17.054  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10193; state: DISABLED
+12-08 05:26:17.054  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10193; state: DISABLED
+12-08 05:26:17.054  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-08 05:26:17.054  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-08 05:26:17.054  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-08 05:26:17.054  4722  4785 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-08 05:26:17.089  5702 11664 I MediaProvider: Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-08 05:26:17.102  5449 22725 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 5759 [CONTEXT service_id=218 ]
+12-08 05:26:17.105  5449 22726 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 5759 [CONTEXT service_id=218 ]
+12-08 05:26:17.149 23217 23217 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 05:26:17.152 23217 23217 I AndroidRuntime: Using default boot image
+12-08 05:26:17.152 23217 23217 I AndroidRuntime: Leaving lock profiling enabled
+12-08 05:26:17.154 23217 23217 I app_process: Core platform API reporting enabled, enforcing=false
+12-08 05:26:17.154 23217 23217 I app_process: Using CollectorTypeCC GC.
+12-08 05:26:17.199 23217 23217 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-08 05:26:17.205 23217 23217 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-08 05:26:17.205 23217 23217 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-08 05:26:17.209 23217 23217 W app_process: Unexpected CPU variant for x86: x86_64.
+12-08 05:26:17.209 23217 23217 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-08 05:26:17.210 23217 23217 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-08 05:26:17.211 23217 23217 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-08 05:26:17.232 23217 23217 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-08 05:26:17.232 23217 23217 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-08 05:26:17.232 23217 23217 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-08 05:26:17.234 23217 23217 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 05:26:17.230 23217 23217 W main    : type=1400 audit(0.0:48792): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-08 05:26:17.238 23217 23217 D UiAutomationConnection: Created on user UserHandle{0}
+12-08 05:26:17.238 23217 23217 I UiAutomation: Initialized for user 0 on display 0
+12-08 05:26:17.238 23217 23217 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-08 05:26:17.230 23217 23217 W main    : type=1400 audit(0.0:48793): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-08 05:26:17.239  4722  5170 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-08 05:26:17.239  4722  5170 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-08 05:26:17.241  4722  5170 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 05:26:17.230 23217 23217 W main    : type=1400 audit(0.0:48794): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-08 05:26:17.242  4722  4722 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-08 05:26:17.243  5709  7352 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 05:26:17.243  5829  6270 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-08 05:26:17.243  5829  6270 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-08 05:26:17.243  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:17.243  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:17.243  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:17.244  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:17.245  5723  2807 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-08 05:26:17.246  5723  6212 I A       : Unsubscribed to apa or classic variant change.
+12-08 05:26:17.247  5723  2807 I A       : [Memory] eligibility: StashEligibility{4}
+12-08 05:26:17.249 23217 23233 V UiAutomation: Init UiAutomation@5bf92e8[id=105, displayId=0, flags=0]
+12-08 05:26:17.254  4722  5170 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 05:26:17.256  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-08 05:26:17.257  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 05:26:17.257  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 05:26:17.258  5709  7352 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 05:26:17.258  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:17.258  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:17.258  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:17.258  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:17.259  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:17.259  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:17.259  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:17.259  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:17.259  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:17.259  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:17.259  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:17.259  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:17.260  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-08 05:26:17.260  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 05:26:17.260  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 05:26:17.268  4722  5064 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:17.269  4722  5064 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:17.274  4722  5170 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:17.274  4722  5170 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:17.275  4722  5064 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:17.275  4923  4923 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-08 05:26:17.275  4923  4923 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 05:26:17.275  4923  4923 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-08 05:26:17.275  4923  4923 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 05:26:17.931  4923  4923 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-08 05:26:17.985 23206 23207 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification artd has clients: 1
+12-08 05:26:18.089     0     0 I servicemanager: Notifying artd they do (previously: don't) have clients when we now have a record of a client
+12-08 05:26:18.261  5702  6141 W MediaProvider: isAppCloneUserPair for user 0: false
+12-08 05:26:18.289  5449 22725 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 5761 [CONTEXT service_id=218 ]
+12-08 05:26:18.295  5449 23016 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 15 uptime_millis: 15 exec_start_elapsed_seconds: 5761 [CONTEXT service_id=218 ]
+12-08 05:26:18.303 23217 23217 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9e3c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(747, 2163 - 873, 2279); boundsInWindow: Rect(747, 2163 - 873, 2279); packageName: com.eltavine.duckdetector; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-08 05:26:18.306 23217 23217 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@89a6; boundsInParent: Rect(0, 0 - 1, 1); boundsInScreen: Rect(0, 0 - 1, 1); boundsInWindow: Rect(0, 0 - 1, 1); packageName: com.eltavine.duckdetector; className: android.webkit.WebView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: null; isTextSelectable: false
+12-08 05:26:18.307 23217 23217 W AccessibilityNodeInfoDumper: Fetch time: 49ms
+12-08 05:26:18.309  4722  6089 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 05:26:18.309  4722  6089 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-08 05:26:18.309  5709  5793 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 05:26:18.309  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:18.310  4722  4722 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-08 05:26:18.310  5829  6270 I A       : NGA enabled in interactor.
+12-08 05:26:18.310  5829  6270 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-08 05:26:18.312 23217 23217 D AndroidRuntime: Shutting down VM
+12-08 05:26:18.313  5723  6914 I A       : Initializing all components
+12-08 05:26:18.314  5723  6212 I A       : onIsEnabledChanged, isEnabled: false
+12-08 05:26:18.314  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.315  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:18.315  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:18.315  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.315  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.315  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6914 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:18.316  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:18.316  5723  6212 I A       : onOpaVisibilityChanged: false
+12-08 05:26:18.316  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:18.316  5723  6914 I A       : [Memory] eligibility: StashEligibility{6}
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5709  5941 I AiAiEcho: Predicting[0]: 
+12-08 05:26:18.316  5709  5941 I AiAiEcho: EchoTargets: 
+12-08 05:26:18.316  5709  5941 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5709  5941 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 I A       : Setting session to type: NO_SESSION
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.316  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-08 05:26:18.317  5723  6212 I A       : onDisabled. Registered: false
+12-08 05:26:18.317  5723  6222 I A       : Initialize
+12-08 05:26:18.317  5723  6222 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-08 05:26:18.318  5723  6222 I A       : on opa visibility changed false
+12-08 05:26:18.319  5723  5723 E GsaVoiceSerConnection: gsaVis null binding
+12-08 05:26:18.319  5723  6222 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-08 05:26:18.320  5723  6222 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-08 05:26:18.320  5723  6212 I NgaEntryPointEventSendr: setupConnection
+12-08 05:26:18.321  5723  6222 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-08 05:26:18.321  5723  6222 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-08 05:26:18.322  5723  6212 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-08 05:26:18.323  5723  6222 I A       : Successfully initialized all components
+12-08 05:26:18.326  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-08 05:26:18.327  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 05:26:18.327  5709  5941 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 05:26:18.327  4923  4923 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-08 05:26:18.329  4722  6089 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:18.331  4722  6089 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:18.336  5829  5829 I A       : Creating pss binder().
+12-08 05:26:18.337  5723  6222 I A       : on opa visibility changed false
+12-08 05:26:18.337  5723  6222 I NgaEntryPointEventSendr: onServiceConnected
+12-08 05:26:18.337  5829  6443 I A       : Calling beginBinderSession().
+12-08 05:26:18.337  4722  6089 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:18.337  4722  6089 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:18.337  5829  6443 I A       : beginBinderSession(): calling binder
+12-08 05:26:18.337  5723  6222 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-08 05:26:18.337  4923  4923 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 05:26:18.338  4722  5170 W WindowManager: Cannot find window which accessibility connection is added to
+12-08 05:26:18.339  4722  5170 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-08 05:26:18.343  5829 18237 I PBSessionCacheImpl: Deleted sessionId[25638009826387915] from persistence.
+12-08 05:26:18.343  5723  6222 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-08 05:26:18.343  5829  7025 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-08 05:26:18.345  5829  7025 W SearchServiceCore: Abort, client detached.
+12-08 05:26:18.485  4923  5036 D EGL_emulation: app_time_stats: avg=112.80ms min=1.83ms max=1979.38ms count=19
+12-08 05:26:18.656  4652  9539 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2233664
+12-08 05:26:18.729  4722  5170 W NotificationService: Toast already killed. pkg=com.eltavine.duckdetector token=android.os.BinderProxy@b4f9aea
+12-08 05:26:19.350  5702  6141 I MediaProvider: Deleted 0 1 0 0 0 0 0 items on external_primary due to com.android.shell
+12-08 05:26:19.372  5449 23016 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 5762 [CONTEXT service_id=218 ]
+12-08 05:26:19.376  5449 22986 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 14 uptime_millis: 14 exec_start_elapsed_seconds: 5762 [CONTEXT service_id=218 ]
+12-08 05:26:19.421 23244 23244 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-08 05:26:19.423  5702 11664 W MediaProvider: isAppCloneUserPair for user 0: false
+12-08 05:26:19.425 23244 23244 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 05:26:19.539     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-08 05:26:19.438   153   153 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 05:26:19.438 23244 23246 I Gralloc4: mapper 4.x is not supported
+12-08 05:26:19.456  5449 23016 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 5762 [CONTEXT service_id=218 ]
+12-08 05:26:19.467  5449 23016 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 22 uptime_millis: 22 exec_start_elapsed_seconds: 5762 [CONTEXT service_id=218 ]
+12-08 05:26:19.688  4722  5064 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-08 05:26:19.689  4722  5064 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+12-08 05:26:19.691  4722  4739 I ActivityManager: Broadcast completed: result=0
+12-08 05:26:19.692  5702  6274 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-08 05:26:19.693  5702  6274 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-08 05:26:19.693  5702  6274 W ExifInterface: java.io.IOException: Encountered corrupt PNG file.
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at android.media.ExifInterface.getPngAttributes(ExifInterface.java:3443)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:2008)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1640)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1591)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:1357)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:1019)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.-$$Nest$smscanItem(ModernMediaScanner.java:0)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:820)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:319)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:435)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:398)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:387)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:261)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFile(MediaProvider.java:1943)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:225)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:85)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-08 05:26:19.693  5702  6274 W ExifInterface: 	at java.lang.Thread.run(Thread.java:1012)
+12-08 05:26:19.695  5702  6274 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-08 05:26:19.719  5449 22986 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 5762 [CONTEXT service_id=218 ]
+12-08 05:26:19.721  5449 22725 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 9 uptime_millis: 9 exec_start_elapsed_seconds: 5762 [CONTEXT service_id=218 ]

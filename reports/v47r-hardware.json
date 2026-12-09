@@ -1,0 +1,2115 @@
+{
+  "schema_version": 1,
+  "kind": "hardware-snapshot",
+  "captured_at": "2026-12-08T22:46:45.1990224Z",
+  "serial": "emulator-5554",
+  "identity": {
+    "model": "sdk_gphone64_x86_64",
+    "manufacturer": "Google",
+    "device": "emu64xa",
+    "hardware": "ranchu",
+    "boot_hardware": "ranchu",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+    "build_id": "UE1A.230829.050",
+    "sdk": "34",
+    "release": "14",
+    "security_patch": "2023-09-05",
+    "abi": "x86_64"
+  },
+  "apk_sha256": "5a11c7d175b6e9f6c167b8744bbc6cb0b6f44d1dd87d13f67a5cca8fea9cf357",
+  "app": {
+    "schema_version": 1,
+    "kind": "hardware-snapshot",
+    "collected_at": 1796770002176,
+    "identity": {
+      "manufacturer": "Google",
+      "brand": "google",
+      "model": "Pixel 8",
+      "device": "shiba",
+      "product": "shiba",
+      "board": "zuma",
+      "hardware": "shiba",
+      "bootloader": "unknown",
+      "radio": "1.0.0.0",
+      "fingerprint": "google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+      "build_id": "AP1A.240505.005",
+      "build_type": "user",
+      "build_tags": "release-keys",
+      "build_incremental": "11677807",
+      "security_patch": "2024-05-05",
+      "release": "14",
+      "sdk": 34,
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    "properties": {
+      "values": {
+        "apex.all.ready]": "true",
+        "bluetooth.device.class_of_device]": "90,2,12",
+        "bluetooth.profile.a2dp.source.enabled]": "true",
+        "bluetooth.profile.avrcp.target.enabled]": "true",
+        "bluetooth.profile.bap.broadcast.assist.enabled]": "false",
+        "bluetooth.profile.bap.unicast.client.enabled]": "false",
+        "bluetooth.profile.bas.client.enabled]": "false",
+        "bluetooth.profile.ccp.server.enabled]": "false",
+        "bluetooth.profile.csip.set_coordinator.enabled]": "false",
+        "bluetooth.profile.gatt.enabled]": "true",
+        "bluetooth.profile.hap.client.enabled]": "false",
+        "bluetooth.profile.hfp.ag.enabled]": "true",
+        "bluetooth.profile.hid.device.enabled]": "true",
+        "bluetooth.profile.hid.host.enabled]": "true",
+        "bluetooth.profile.map.server.enabled]": "true",
+        "bluetooth.profile.mcp.server.enabled]": "true",
+        "bluetooth.profile.opp.enabled]": "true",
+        "bluetooth.profile.pan.nap.enabled]": "true",
+        "bluetooth.profile.pan.panu.enabled]": "true",
+        "bluetooth.profile.pbap.server.enabled]": "true",
+        "bluetooth.profile.vcp.controller.enabled]": "false",
+        "bootreceiver.enable]": "1",
+        "build.version.extensions.ad_services]": "7",
+        "build.version.extensions.r]": "7",
+        "build.version.extensions.s]": "7",
+        "build.version.extensions.t]": "7",
+        "build.version.extensions.u]": "7",
+        "cache_key.bluetooth.bluetooth_adapter_get_connection_state]": "1151681975269872649",
+        "cache_key.bluetooth.bluetooth_adapter_get_profile_connection_state]": "1151681975269872650",
+        "cache_key.bluetooth.bluetooth_adapter_get_state]": "1151681975269872651",
+        "cache_key.bluetooth.bluetooth_adapter_is_offloaded_filtering_supported]": "1151681975269872645",
+        "cache_key.bluetooth.bluetooth_device_get_bond_state]": "1151681975269872642",
+        "cache_key.bluetooth.bluetooth_map_get_connection_state]": "1151681975269872648",
+        "cache_key.bluetooth.bluetooth_sap_get_connection_state]": "1151681975269872644",
+        "cache_key.display_info]": "7918864834762726291",
+        "cache_key.get_packages_for_uid]": "7918864834762726430",
+        "cache_key.has_system_feature]": "7918864834762726244",
+        "cache_key.is_compat_change_enabled]": "7918864834762726431",
+        "cache_key.is_interactive]": "7918864834762726231",
+        "cache_key.is_power_save_mode]": "7918864834762726412",
+        "cache_key.is_user_unlocked]": "7918864834762726307",
+        "cache_key.location_enabled]": "7918864834762726258",
+        "cache_key.package_info]": "2",
+        "cache_key.system_server.accounts_data]": "7918864834762726322",
+        "cache_key.system_server.device_policy_manager_caches]": "7918864834762726256",
+        "cache_key.system_server.get_credential_type]": "7918864834762726259",
+        "cache_key.telephony.phone_account_to_subid]": "4843842844862379640",
+        "cache_key.telephony.subscription_manager_service]": "4843842844862379638",
+        "camera.enable_landscape_to_portrait]": "true",
+        "dalvik.vm.appimageformat]": "lz4",
+        "dalvik.vm.dex2oat-Xms]": "64m",
+        "dalvik.vm.dex2oat-Xmx]": "512m",
+        "dalvik.vm.dex2oat-max-image-block-size]": "524288",
+        "dalvik.vm.dex2oat-minidebuginfo]": "true",
+        "dalvik.vm.dex2oat-resolve-startup-strings]": "true",
+        "dalvik.vm.dex2oat64.enabled]": "true",
+        "dalvik.vm.dexopt.secondary]": "true",
+        "dalvik.vm.dexopt.thermal-cutoff]": "2",
+        "dalvik.vm.heapgrowthlimit]": "192m",
+        "dalvik.vm.heapmaxfree]": "8m",
+        "dalvik.vm.heapminfree]": "512k",
+        "dalvik.vm.heapsize]": "576m",
+        "dalvik.vm.heapstartsize]": "8m",
+        "dalvik.vm.heaptargetutilization]": "0.75",
+        "dalvik.vm.image-dex2oat-Xms]": "64m",
+        "dalvik.vm.image-dex2oat-Xmx]": "64m",
+        "dalvik.vm.isa.x86_64.features]": "",
+        "dalvik.vm.isa.x86_64.variant]": "",
+        "dalvik.vm.lockprof.threshold]": "500",
+        "dalvik.vm.madvise.artfile.size]": "4294967295",
+        "dalvik.vm.madvise.odexfile.size]": "104857600",
+        "dalvik.vm.madvise.vdexfile.size]": "104857600",
+        "dalvik.vm.minidebuginfo]": "true",
+        "dalvik.vm.usap_pool_enabled]": "false",
+        "dalvik.vm.usap_pool_refill_delay_ms]": "3000",
+        "dalvik.vm.usap_pool_size_max]": "3",
+        "dalvik.vm.usap_pool_size_min]": "1",
+        "dalvik.vm.usap_refill_threshold]": "1",
+        "dalvik.vm.useartservice]": "true",
+        "dalvik.vm.usejit]": "true",
+        "debug.atrace.tags.enableflags]": "0",
+        "debug.force_rtl]": "false",
+        "debug.hwui.renderer]": "skiagl",
+        "debug.sf.nobootanimation]": "1",
+        "debug.sf.vsync_reactor_ignore_present_fences]": "true",
+        "debug.stagefright.c2inputsurface]": "-1",
+        "debug.stagefright.ccodec]": "4",
+        "debug.tracing.battery_stats.audio]": "0",
+        "debug.tracing.battery_stats.ble_scan]": "1",
+        "debug.tracing.battery_stats.brightness]": "2",
+        "debug.tracing.battery_stats.charging]": "1",
+        "debug.tracing.battery_stats.data_conn]": "10",
+        "debug.tracing.battery_stats.mobile_radio]": "0",
+        "debug.tracing.battery_stats.phone_signal_strength]": "3",
+        "debug.tracing.battery_stats.phone_state]": "0",
+        "debug.tracing.battery_stats.plugged]": "1",
+        "debug.tracing.battery_stats.running]": "1",
+        "debug.tracing.battery_stats.screen]": "1",
+        "debug.tracing.battery_stats.sensor]": "1",
+        "debug.tracing.battery_stats.wake_lock]": "1",
+        "debug.tracing.battery_stats.wifi]": "1",
+        "debug.tracing.battery_stats.wifi_radio]": "1",
+        "debug.tracing.battery_stats.wifi_scan]": "0",
+        "debug.tracing.battery_stats.wifi_signal_strength]": "4",
+        "debug.tracing.battery_stats.wifi_suppl]": "10",
+        "debug.tracing.battery_status]": "2",
+        "debug.tracing.device_state]": "0:DEFAULT",
+        "debug.tracing.mcc]": "310",
+        "debug.tracing.mnc]": "260",
+        "debug.tracing.plug_type]": "1",
+        "debug.tracing.screen_brightness]": "0.39763778",
+        "dev.bootcomplete]": "1",
+        "dev.mnt.blk.metadata]": "vdd1",
+        "dev.mnt.blk.product]": "vda2",
+        "dev.mnt.blk.root]": "vda2",
+        "dev.mnt.blk.system_dlkm]": "vda2",
+        "dev.mnt.blk.system_ext]": "vda2",
+        "dev.mnt.blk.vendor]": "vda2",
+        "dev.mnt.dev.metadata]": "vdd1",
+        "dev.mnt.dev.product]": "dm-3",
+        "dev.mnt.dev.root]": "dm-5",
+        "dev.mnt.dev.system_dlkm]": "dm-1",
+        "dev.mnt.dev.system_ext]": "dm-2",
+        "dev.mnt.dev.vendor]": "dm-4",
+        "dev.mnt.rootdisk.metadata]": "vdd",
+        "dev.mnt.rootdisk.product]": "vda",
+        "dev.mnt.rootdisk.root]": "vda",
+        "dev.mnt.rootdisk.system_dlkm]": "vda",
+        "dev.mnt.rootdisk.system_ext]": "vda",
+        "dev.mnt.rootdisk.vendor]": "vda",
+        "gsm.current.phone-type]": "1",
+        "gsm.network.type]": "HSPA",
+        "gsm.operator.alpha]": "T-Mobile",
+        "gsm.operator.iso-country]": "us",
+        "gsm.operator.isroaming]": "false",
+        "gsm.operator.numeric]": "310260",
+        "gsm.sim.operator.alpha]": "T-Mobile",
+        "gsm.sim.operator.iso-country]": "us",
+        "gsm.sim.operator.numeric]": "310260",
+        "gsm.sim.state]": "LOADED",
+        "gsm.version.baseband]": "1.0.0.0",
+        "gsm.version.ril-impl]": "android reference-ril 1.0",
+        "hwservicemanager.ready]": "true",
+        "init.svc.adbd]": "running",
+        "init.svc.android-hardware-media-c2-goldfish-hal-1-0]": "",
+        "init.svc.apexd]": "stopped",
+        "init.svc.apexd-bootstrap]": "stopped",
+        "init.svc.apexd-snapshotde]": "stopped",
+        "init.svc.art_boot]": "stopped",
+        "init.svc.artd]": "running",
+        "init.svc.audioserver]": "running",
+        "init.svc.bootanim]": "stopped",
+        "init.svc.boringssl_self_test64]": "stopped",
+        "init.svc.boringssl_self_test64_vendor]": "stopped",
+        "init.svc.boringssl_self_test_apex64]": "stopped",
+        "init.svc.bpfloader]": "stopped",
+        "init.svc.bt_vhci_forwarder]": "running",
+        "init.svc.cameraserver]": "running",
+        "init.svc.console]": "running",
+        "init.svc.credstore]": "running",
+        "init.svc.derive_classpath]": "stopped",
+        "init.svc.derive_sdk]": "stopped",
+        "init.svc.dhcpclient_wifi]": "running",
+        "init.svc.dmesgd]": "stopped",
+        "init.svc.drm]": "running",
+        "init.svc.gatekeeperd]": "running",
+        "init.svc.goldfish-logcat]": "",
+        "init.svc.gpu]": "running",
+        "init.svc.heapprofd]": "stopped",
+        "init.svc.hidl_memory]": "running",
+        "init.svc.hwservicemanager]": "running",
+        "init.svc.idmap2d]": "stopped",
+        "init.svc.incidentd]": "running",
+        "init.svc.installd]": "running",
+        "init.svc.keystore2]": "running",
+        "init.svc.lmkd]": "running",
+        "init.svc.logd]": "running",
+        "init.svc.logd-auditctl]": "stopped",
+        "init.svc.logd-reinit]": "stopped",
+        "init.svc.mdnsd]": "running",
+        "init.svc.media]": "running",
+        "init.svc.media.swcodec]": "running",
+        "init.svc.mediadrm]": "running",
+        "init.svc.mediaextractor]": "running",
+        "init.svc.mediametrics]": "running",
+        "init.svc.netd]": "running",
+        "init.svc.neuralnetworks_hal_service_aidl_sample_all]": "running",
+        "init.svc.neuralnetworks_hal_service_aidl_sample_limited]": "running",
+        "init.svc.neuralnetworks_hal_service_shim_sample]": "running",
+        "init.svc.odsign]": "stopped",
+        "init.svc.prng_seeder]": "running",
+        "init.svc.qemu-adb-keys]": "",
+        "init.svc.qemu-adb-setup]": "",
+        "init.svc.qemu-device-state]": "",
+        "init.svc.qemu-props]": "",
+        "init.svc.qemu-props-bootcomplete]": "",
+        "init.svc.ranchu-net]": "",
+        "init.svc.ranchu-setup]": "",
+        "init.svc.servicemanager]": "running",
+        "init.svc.statsd]": "running",
+        "init.svc.storaged]": "running",
+        "init.svc.surfaceflinger]": "running",
+        "init.svc.system_suspend]": "running",
+        "init.svc.tombstoned]": "running",
+        "init.svc.traced]": "running",
+        "init.svc.traced_perf]": "stopped",
+        "init.svc.traced_probes]": "running",
+        "init.svc.ueventd]": "running",
+        "init.svc.update_verifier_nonencrypted]": "stopped",
+        "init.svc.usbd]": "stopped",
+        "init.svc.vold]": "running",
+        "init.svc.wificond]": "running",
+        "init.svc.wpa_supplicant]": "running",
+        "init.svc.zygote]": "running",
+        "log.tag.APM_AudioPolicyManager]": "D",
+        "log.tag.stats_log]": "I",
+        "logd.ready]": "true",
+        "media.mediadrmservice.enable]": "true",
+        "net.bt.name]": "Android",
+        "partition.system.verified.check_at_most_once]": "0",
+        "persist.debug.dalvik.vm.core_platform_api_policy]": "just-warn",
+        "persist.device_config.nnapi_native.current_feature_level]": "",
+        "persist.device_config.nnapi_native.telemetry_enable]": "",
+        "persist.device_config.runtime_native.metrics.reporting-mods]": "",
+        "persist.device_config.runtime_native.metrics.reporting-mods-server]": "",
+        "persist.device_config.runtime_native.metrics.reporting-num-mods]": "",
+        "persist.device_config.runtime_native.metrics.reporting-num-mods-server]": "",
+        "persist.device_config.runtime_native.metrics.reporting-spec]": "",
+        "persist.device_config.runtime_native.metrics.reporting-spec-server]": "",
+        "persist.device_config.runtime_native.metrics.write-to-statsd]": "",
+        "persist.device_config.runtime_native.use_app_image_startup_cache]": "",
+        "persist.device_config.runtime_native_boot.disable_lock_profiling]": "",
+        "persist.device_config.runtime_native_boot.enable_uffd_gc_2]": "",
+        "persist.device_config.runtime_native_boot.force_disable_uffd_gc]": "",
+        "persist.device_config.runtime_native_boot.iorap_blacklisted_packages]": "",
+        "persist.device_config.runtime_native_boot.iorap_perfetto_enable]": "",
+        "persist.device_config.runtime_native_boot.iorap_readahead_enable]": "",
+        "persist.device_config.runtime_native_boot.iorapd_options]": "",
+        "persist.device_config.runtime_native_boot.use_generational_gc]": "",
+        "persist.radio.is_vonr_enabled_0]": "false",
+        "persist.sys.dalvik.vm.lib.2]": "libart.so",
+        "persist.sys.disable_rescue]": "true",
+        "persist.sys.displayinset.top]": "0",
+        "persist.sys.fuse]": "true",
+        "persist.sys.gps.lpp]": "2",
+        "persist.sys.lmk.reportkills]": "true",
+        "persist.sys.timezone]": "America/Sao_Paulo",
+        "persist.sys.usb.config]": "adb",
+        "persist.wm.extensions.enabled]": "true",
+        "pm.dexopt.ab-ota]": "speed-profile",
+        "pm.dexopt.bg-dexopt]": "speed-profile",
+        "pm.dexopt.boot-after-mainline-update]": "verify",
+        "pm.dexopt.boot-after-ota]": "verify",
+        "pm.dexopt.cmdline]": "verify",
+        "pm.dexopt.first-boot]": "verify",
+        "pm.dexopt.inactive]": "verify",
+        "pm.dexopt.install]": "speed-profile",
+        "pm.dexopt.install-bulk]": "speed-profile",
+        "pm.dexopt.install-bulk-downgraded]": "verify",
+        "pm.dexopt.install-bulk-secondary]": "verify",
+        "pm.dexopt.install-bulk-secondary-downgraded]": "extract",
+        "pm.dexopt.install-fast]": "skip",
+        "pm.dexopt.post-boot]": "extract",
+        "pm.dexopt.shared]": "speed",
+        "ro.actionable_compatible_property.enabled]": "true",
+        "ro.adb.secure]": "1",
+        "ro.allow.mock.location]": "0",
+        "ro.apex.updatable]": "true",
+        "ro.baseband]": "unknown",
+        "ro.board.platform]": "zuma",
+        "ro.boot.avb_version]": "1.2",
+        "ro.boot.boot_devices]": "pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0",
+        "ro.boot.dalvik.vm.heapsize]": "576m",
+        "ro.boot.debug.hwui.renderer]": "skiagl",
+        "ro.boot.debug.sf.nobootanimation]": "1",
+        "ro.boot.dynamic_partitions]": "true",
+        "ro.boot.hardware]": "shiba",
+        "ro.boot.hardware.gltransport]": "pipe",
+        "ro.boot.hardware.vulkan]": "ranchu",
+        "ro.boot.logcat]": "*:V",
+        "ro.boot.opengles.version]": "196608",
+        "ro.boot.qemu]": "",
+        "ro.boot.qemu.avd_name]": "",
+        "ro.boot.qemu.camera_hq_edge_processing]": "",
+        "ro.boot.qemu.camera_protocol_ver]": "",
+        "ro.boot.qemu.cpuvulkan.version]": "",
+        "ro.boot.qemu.gltransport.drawFlushInterval]": "",
+        "ro.boot.qemu.gltransport.name]": "",
+        "ro.boot.qemu.hwcodec.avcdec]": "",
+        "ro.boot.qemu.hwcodec.hevcdec]": "",
+        "ro.boot.qemu.hwcodec.vpxdec]": "",
+        "ro.boot.qemu.settings.system.screen_off_timeout]": "",
+        "ro.boot.qemu.skin]": "",
+        "ro.boot.qemu.virtiowifi]": "",
+        "ro.boot.qemu.vsync]": "",
+        "ro.boot.vbmeta.digest]": "451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3",
+        "ro.boot.vbmeta.hash_alg]": "sha256",
+        "ro.boot.vbmeta.size]": "6656",
+        "ro.boot.veritymode]": "enforcing",
+        "ro.bootloader]": "unknown",
+        "ro.bootmode]": "unknown",
+        "ro.build.ab_update]": "false",
+        "ro.build.characteristics]": "nosdcard",
+        "ro.build.date]": "Thu Jul 11 18:22:01 UTC 2024",
+        "ro.build.date.utc]": "1720722121",
+        "ro.build.description]": "shiba-user 14 AP1A.240505.005 11677807 release-keys",
+        "ro.build.display.id]": "AP1A.240505.005",
+        "ro.build.fingerprint]": "google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+        "ro.build.flavor]": "shiba-user",
+        "ro.build.host]": "r-d3d21742fc70d910-jcvw",
+        "ro.build.id]": "AP1A.240505.005",
+        "ro.build.product]": "shiba",
+        "ro.build.tags]": "release-keys",
+        "ro.build.type]": "user",
+        "ro.build.user]": "android-build",
+        "ro.build.version.all_codenames]": "REL",
+        "ro.build.version.base_os]": "",
+        "ro.build.version.codename]": "REL",
+        "ro.build.version.incremental]": "11677807",
+        "ro.build.version.known_codenames]": "Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake",
+        "ro.build.version.min_supported_target_sdk]": "28",
+        "ro.build.version.preview_sdk]": "0",
+        "ro.build.version.preview_sdk_fingerprint]": "REL",
+        "ro.build.version.release]": "14",
+        "ro.build.version.release_or_codename]": "14",
+        "ro.build.version.release_or_preview_display]": "14",
+        "ro.build.version.sdk]": "34",
+        "ro.build.version.security_patch]": "2024-05-05",
+        "ro.carrier]": "unknown",
+        "ro.com.android.dataroaming]": "true",
+        "ro.com.google.acsa]": "true",
+        "ro.com.google.locationfeatures]": "1",
+        "ro.config.alarm_alert]": "Alarm_Classic.ogg",
+        "ro.config.notification_sound]": "pixiedust.ogg",
+        "ro.config.ringtone]": "Ring_Synth_04.ogg",
+        "ro.control_privapp_permissions]": "enforce",
+        "ro.cp_system_other_odex]": "0",
+        "ro.cpuvulkan.version]": "4206592",
+        "ro.crypto.dm_default_key.options_format.version]": "2",
+        "ro.crypto.metadata.enabled]": "true",
+        "ro.crypto.state]": "encrypted",
+        "ro.crypto.type]": "file",
+        "ro.crypto.uses_fs_ioc_add_encryption_key]": "true",
+        "ro.crypto.volume.filenames_mode]": "aes-256-cts",
+        "ro.dalvik.vm.enable_uffd_gc]": "false",
+        "ro.dalvik.vm.isa.arm]": "",
+        "ro.dalvik.vm.isa.arm64]": "",
+        "ro.dalvik.vm.native.bridge]": "0",
+        "ro.enable.native.bridge.exec]": "1",
+        "ro.force.debuggable]": "0",
+        "ro.fuse.bpf.is_running]": "true",
+        "ro.hardware]": "shiba",
+        "ro.hardware.egl]": "emulation",
+        "ro.hardware.gralloc]": "ranchu",
+        "ro.hardware.power]": "",
+        "ro.hardware.vulkan]": "ranchu",
+        "ro.hwui.use_vulkan]": "",
+        "ro.kernel.qemu]": "",
+        "ro.kernel.version]": "6.1",
+        "ro.logd.kernel]": "true",
+        "ro.logd.size]": "1M",
+        "ro.logd.size.stats]": "64K",
+        "ro.monkey]": "1",
+        "ro.ndk_translation.flags]": "accurate-sigsegv",
+        "ro.ndk_translation.version]": "0.2.3",
+        "ro.nnapi.extensions.deny_on_product]": "true",
+        "ro.odm.build.date]": "Thu Jul 11 18:22:01 UTC 2024",
+        "ro.odm.build.date.utc]": "1720722121",
+        "ro.odm.build.fingerprint]": "google/odm/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+        "ro.odm.build.version.incremental]": "11677807",
+        "ro.opengles.version]": "196608",
+        "ro.postinstall.fstab.prefix]": "/system",
+        "ro.product.board]": "zuma",
+        "ro.product.brand]": "google",
+        "ro.product.build.date]": "Thu Jul 11 18:22:01 UTC 2024",
+        "ro.product.build.date.utc]": "1720722121",
+        "ro.product.build.fingerprint]": "google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+        "ro.product.build.id]": "AP1A.240505.005",
+        "ro.product.build.tags]": "release-keys",
+        "ro.product.build.type]": "user",
+        "ro.product.build.version.incremental]": "11677807",
+        "ro.product.build.version.release]": "14",
+        "ro.product.build.version.release_or_codename]": "14",
+        "ro.product.build.version.sdk]": "34",
+        "ro.product.cpu.abi]": "arm64-v8a",
+        "ro.product.cpu.abilist]": "arm64-v8a",
+        "ro.product.cpu.abilist32]": "",
+        "ro.product.cpu.abilist64]": "arm64-v8a",
+        "ro.product.cpu.pagesize.max]": "65536",
+        "ro.product.device]": "shiba",
+        "ro.product.first_api_level]": "34",
+        "ro.product.locale]": "en-US",
+        "ro.product.manufacturer]": "Google",
+        "ro.product.model]": "Pixel 8",
+        "ro.product.name]": "shiba",
+        "ro.product.odm.brand]": "google",
+        "ro.product.odm.device]": "shiba",
+        "ro.product.odm.manufacturer]": "Google",
+        "ro.product.odm.model]": "Pixel 8",
+        "ro.product.odm.name]": "shiba",
+        "ro.product.product.brand]": "google",
+        "ro.product.product.device]": "shiba",
+        "ro.product.product.manufacturer]": "Google",
+        "ro.product.product.model]": "Pixel 8",
+        "ro.product.product.name]": "shiba",
+        "ro.product.system.brand]": "google",
+        "ro.product.system.device]": "shiba",
+        "ro.product.system.manufacturer]": "Google",
+        "ro.product.system.model]": "Pixel 8",
+        "ro.product.system.name]": "shiba",
+        "ro.product.system_dlkm.brand]": "google",
+        "ro.product.system_dlkm.device]": "shiba",
+        "ro.product.system_dlkm.manufacturer]": "Google",
+        "ro.product.system_dlkm.model]": "Pixel 8",
+        "ro.product.system_dlkm.name]": "shiba",
+        "ro.product.system_ext.brand]": "google",
+        "ro.product.system_ext.device]": "shiba",
+        "ro.product.system_ext.manufacturer]": "Google",
+        "ro.product.system_ext.model]": "Pixel 8",
+        "ro.product.system_ext.name]": "shiba",
+        "ro.product.vendor.brand]": "google",
+        "ro.product.vendor.device]": "shiba",
+        "ro.product.vendor.manufacturer]": "Google",
+        "ro.product.vendor.model]": "Pixel 8",
+        "ro.product.vendor.name]": "shiba",
+        "ro.product.vendor_dlkm.brand]": "google",
+        "ro.product.vendor_dlkm.device]": "shiba",
+        "ro.product.vendor_dlkm.manufacturer]": "Google",
+        "ro.product.vendor_dlkm.model]": "Pixel 8",
+        "ro.product.vendor_dlkm.name]": "shiba",
+        "ro.product.vndk.version]": "34",
+        "ro.property_service.version]": "2",
+        "ro.revision]": "0",
+        "ro.setupwizard.mode]": "DISABLED",
+        "ro.soc.manufacturer]": "Google",
+        "ro.soc.model]": "Tensor G3",
+        "ro.surface_flinger.has_HDR_display]": "false",
+        "ro.surface_flinger.has_wide_color_display]": "false",
+        "ro.surface_flinger.protected_contents]": "false",
+        "ro.surface_flinger.supports_background_blur]": "1",
+        "ro.surface_flinger.use_color_management]": "false",
+        "ro.system.build.date]": "Thu Jul 11 18:22:01 UTC 2024",
+        "ro.system.build.date.utc]": "1720722121",
+        "ro.system.build.fingerprint]": "google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+        "ro.system.build.id]": "AP1A.240505.005",
+        "ro.system.build.tags]": "release-keys",
+        "ro.system.build.type]": "user",
+        "ro.system.build.version.incremental]": "11677807",
+        "ro.system.build.version.release]": "14",
+        "ro.system.build.version.release_or_codename]": "14",
+        "ro.system.build.version.sdk]": "34",
+        "ro.system.product.cpu.abilist]": "arm64-v8a",
+        "ro.system.product.cpu.abilist32]": "",
+        "ro.system.product.cpu.abilist64]": "arm64-v8a",
+        "ro.system_dlkm.build.date]": "Thu Jul 11 18:22:01 UTC 2024",
+        "ro.system_dlkm.build.date.utc]": "1720722121",
+        "ro.system_dlkm.build.fingerprint]": "google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+        "ro.system_dlkm.build.id]": "AP1A.240505.005",
+        "ro.system_dlkm.build.tags]": "release-keys",
+        "ro.system_dlkm.build.type]": "user",
+        "ro.system_dlkm.build.version.incremental]": "11677807",
+        "ro.system_dlkm.build.version.release]": "14",
+        "ro.system_dlkm.build.version.release_or_codename]": "14",
+        "ro.system_dlkm.build.version.sdk]": "34",
+        "ro.system_ext.build.date]": "Thu Jul 11 18:22:01 UTC 2024",
+        "ro.system_ext.build.date.utc]": "1720722121",
+        "ro.system_ext.build.fingerprint]": "google/system_ext/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+        "ro.system_ext.build.id]": "AP1A.240505.005",
+        "ro.system_ext.build.tags]": "release-keys",
+        "ro.system_ext.build.type]": "user",
+        "ro.system_ext.build.version.incremental]": "11677807",
+        "ro.system_ext.build.version.release]": "14",
+        "ro.system_ext.build.version.release_or_codename]": "14",
+        "ro.system_ext.build.version.sdk]": "34",
+        "ro.test_harness]": "1",
+        "ro.treble.enabled]": "true",
+        "ro.vendor.api_level]": "34",
+        "ro.vendor.build.date]": "Thu Jul 11 18:22:01 UTC 2024",
+        "ro.vendor.build.date.utc]": "1720722121",
+        "ro.vendor.build.fingerprint]": "google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+        "ro.vendor.build.id]": "AP1A.240505.005",
+        "ro.vendor.build.tags]": "release-keys",
+        "ro.vendor.build.type]": "user",
+        "ro.vendor.build.version.incremental]": "11677807",
+        "ro.vendor.build.version.release]": "14",
+        "ro.vendor.build.version.release_or_codename]": "14",
+        "ro.vendor.build.version.sdk]": "34",
+        "ro.vendor.product.cpu.abilist]": "arm64-v8a",
+        "ro.vendor.product.cpu.abilist32]": "",
+        "ro.vendor.product.cpu.abilist64]": "arm64-v8a",
+        "ro.vendor_dlkm.build.date]": "Thu Jul 11 18:22:01 UTC 2024",
+        "ro.vendor_dlkm.build.date.utc]": "1720722121",
+        "ro.vendor_dlkm.build.fingerprint]": "google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys",
+        "ro.vendor_dlkm.build.id]": "AP1A.240505.005",
+        "ro.vendor_dlkm.build.tags]": "release-keys",
+        "ro.vendor_dlkm.build.type]": "user",
+        "ro.vendor_dlkm.build.version.incremental]": "11677807",
+        "ro.vendor_dlkm.build.version.release]": "14",
+        "ro.vendor_dlkm.build.version.release_or_codename]": "14",
+        "ro.vendor_dlkm.build.version.sdk]": "34",
+        "ro.vndk.version]": "34",
+        "ro.wifi.channels]": "",
+        "ro.zygote]": "zygote64",
+        "ro.zygote.disable_gl_preload]": "1",
+        "security.perf_harden]": "1",
+        "selinux.restorecon_recursive]": "/data/misc_ce/0",
+        "service.adb.root]": "0",
+        "service.sf.present_timestamp]": "0",
+        "servicemanager.ready]": "true",
+        "setupwizard.feature.deferred_setup_notification]": "false",
+        "setupwizard.feature.deferred_setup_suggestion]": "false",
+        "sys.boot_completed]": "1",
+        "sys.boot_mitigation_count]": "0",
+        "sys.boot_mitigation_start]": "7356912",
+        "sys.bootstat.first_boot_completed]": "1",
+        "sys.fuse.transcode_enabled]": "true",
+        "sys.rescue_boot_count]": "1",
+        "sys.rescue_boot_start]": "7356912",
+        "sys.sysctl.extra_free_kbytes]": "30375",
+        "sys.system_server.start_count]": "7",
+        "sys.system_server.start_elapsed]": "7356157",
+        "sys.system_server.start_uptime]": "7356157",
+        "sys.usb.config]": "adb",
+        "sys.usb.configfs]": "0",
+        "sys.usb.controller]": "dummy_udc.0",
+        "sys.usb.state]": "adb",
+        "sys.use_memfd]": "false",
+        "sys.user.0.ce_available]": "true",
+        "sys.wifitracing.started]": "1",
+        "vendor.qemu.sf.fake_camera]": "",
+        "vendor.qemu.vport.bluetooth]": "",
+        "vendor.qemu.vport.modem]": "",
+        "vold.has_adoptable]": "1",
+        "vold.has_compress]": "0",
+        "vold.has_quota]": "1",
+        "vold.has_reserved]": "1"
+      },
+      "raw": "[apex.all.ready]: [true]\n[bluetooth.device.class_of_device]: [90,2,12]\n[bluetooth.profile.a2dp.source.enabled]: [true]\n[bluetooth.profile.avrcp.target.enabled]: [true]\n[bluetooth.profile.bap.broadcast.assist.enabled]: [false]\n[bluetooth.profile.bap.unicast.client.enabled]: [false]\n[bluetooth.profile.bas.client.enabled]: [false]\n[bluetooth.profile.ccp.server.enabled]: [false]\n[bluetooth.profile.csip.set_coordinator.enabled]: [false]\n[bluetooth.profile.gatt.enabled]: [true]\n[bluetooth.profile.hap.client.enabled]: [false]\n[bluetooth.profile.hfp.ag.enabled]: [true]\n[bluetooth.profile.hid.device.enabled]: [true]\n[bluetooth.profile.hid.host.enabled]: [true]\n[bluetooth.profile.map.server.enabled]: [true]\n[bluetooth.profile.mcp.server.enabled]: [true]\n[bluetooth.profile.opp.enabled]: [true]\n[bluetooth.profile.pan.nap.enabled]: [true]\n[bluetooth.profile.pan.panu.enabled]: [true]\n[bluetooth.profile.pbap.server.enabled]: [true]\n[bluetooth.profile.vcp.controller.enabled]: [false]\n[bootreceiver.enable]: [1]\n[build.version.extensions.ad_services]: [7]\n[build.version.extensions.r]: [7]\n[build.version.extensions.s]: [7]\n[build.version.extensions.t]: [7]\n[build.version.extensions.u]: [7]\n[cache_key.bluetooth.bluetooth_adapter_get_connection_state]: [1151681975269872649]\n[cache_key.bluetooth.bluetooth_adapter_get_profile_connection_state]: [1151681975269872650]\n[cache_key.bluetooth.bluetooth_adapter_get_state]: [1151681975269872651]\n[cache_key.bluetooth.bluetooth_adapter_is_offloaded_filtering_supported]: [1151681975269872645]\n[cache_key.bluetooth.bluetooth_device_get_bond_state]: [1151681975269872642]\n[cache_key.bluetooth.bluetooth_map_get_connection_state]: [1151681975269872648]\n[cache_key.bluetooth.bluetooth_sap_get_connection_state]: [1151681975269872644]\n[cache_key.display_info]: [7918864834762726291]\n[cache_key.get_packages_for_uid]: [7918864834762726430]\n[cache_key.has_system_feature]: [7918864834762726244]\n[cache_key.is_compat_change_enabled]: [7918864834762726431]\n[cache_key.is_interactive]: [7918864834762726231]\n[cache_key.is_power_save_mode]: [7918864834762726412]\n[cache_key.is_user_unlocked]: [7918864834762726307]\n[cache_key.location_enabled]: [7918864834762726258]\n[cache_key.package_info]: [2]\n[cache_key.system_server.accounts_data]: [7918864834762726322]\n[cache_key.system_server.device_policy_manager_caches]: [7918864834762726256]\n[cache_key.system_server.get_credential_type]: [7918864834762726259]\n[cache_key.telephony.phone_account_to_subid]: [4843842844862379640]\n[cache_key.telephony.subscription_manager_service]: [4843842844862379638]\n[camera.enable_landscape_to_portrait]: [true]\n[dalvik.vm.appimageformat]: [lz4]\n[dalvik.vm.dex2oat-Xms]: [64m]\n[dalvik.vm.dex2oat-Xmx]: [512m]\n[dalvik.vm.dex2oat-max-image-block-size]: [524288]\n[dalvik.vm.dex2oat-minidebuginfo]: [true]\n[dalvik.vm.dex2oat-resolve-startup-strings]: [true]\n[dalvik.vm.dex2oat64.enabled]: [true]\n[dalvik.vm.dexopt.secondary]: [true]\n[dalvik.vm.dexopt.thermal-cutoff]: [2]\n[dalvik.vm.heapgrowthlimit]: [192m]\n[dalvik.vm.heapmaxfree]: [8m]\n[dalvik.vm.heapminfree]: [512k]\n[dalvik.vm.heapsize]: [576m]\n[dalvik.vm.heapstartsize]: [8m]\n[dalvik.vm.heaptargetutilization]: [0.75]\n[dalvik.vm.image-dex2oat-Xms]: [64m]\n[dalvik.vm.image-dex2oat-Xmx]: [64m]\n[dalvik.vm.isa.x86_64.features]: []\n[dalvik.vm.isa.x86_64.variant]: []\n[dalvik.vm.lockprof.threshold]: [500]\n[dalvik.vm.madvise.artfile.size]: [4294967295]\n[dalvik.vm.madvise.odexfile.size]: [104857600]\n[dalvik.vm.madvise.vdexfile.size]: [104857600]\n[dalvik.vm.minidebuginfo]: [true]\n[dalvik.vm.usap_pool_enabled]: [false]\n[dalvik.vm.usap_pool_refill_delay_ms]: [3000]\n[dalvik.vm.usap_pool_size_max]: [3]\n[dalvik.vm.usap_pool_size_min]: [1]\n[dalvik.vm.usap_refill_threshold]: [1]\n[dalvik.vm.useartservice]: [true]\n[dalvik.vm.usejit]: [true]\n[debug.atrace.tags.enableflags]: [0]\n[debug.force_rtl]: [false]\n[debug.hwui.renderer]: [skiagl]\n[debug.sf.nobootanimation]: [1]\n[debug.sf.vsync_reactor_ignore_present_fences]: [true]\n[debug.stagefright.c2inputsurface]: [-1]\n[debug.stagefright.ccodec]: [4]\n[debug.tracing.battery_stats.audio]: [0]\n[debug.tracing.battery_stats.ble_scan]: [1]\n[debug.tracing.battery_stats.brightness]: [2]\n[debug.tracing.battery_stats.charging]: [1]\n[debug.tracing.battery_stats.data_conn]: [10]\n[debug.tracing.battery_stats.mobile_radio]: [0]\n[debug.tracing.battery_stats.phone_signal_strength]: [3]\n[debug.tracing.battery_stats.phone_state]: [0]\n[debug.tracing.battery_stats.plugged]: [1]\n[debug.tracing.battery_stats.running]: [1]\n[debug.tracing.battery_stats.screen]: [1]\n[debug.tracing.battery_stats.sensor]: [1]\n[debug.tracing.battery_stats.wake_lock]: [1]\n[debug.tracing.battery_stats.wifi]: [1]\n[debug.tracing.battery_stats.wifi_radio]: [1]\n[debug.tracing.battery_stats.wifi_scan]: [0]\n[debug.tracing.battery_stats.wifi_signal_strength]: [4]\n[debug.tracing.battery_stats.wifi_suppl]: [10]\n[debug.tracing.battery_status]: [2]\n[debug.tracing.device_state]: [0:DEFAULT]\n[debug.tracing.mcc]: [310]\n[debug.tracing.mnc]: [260]\n[debug.tracing.plug_type]: [1]\n[debug.tracing.screen_brightness]: [0.39763778]\n[dev.bootcomplete]: [1]\n[dev.mnt.blk.metadata]: [vdd1]\n[dev.mnt.blk.product]: [vda2]\n[dev.mnt.blk.root]: [vda2]\n[dev.mnt.blk.system_dlkm]: [vda2]\n[dev.mnt.blk.system_ext]: [vda2]\n[dev.mnt.blk.vendor]: [vda2]\n[dev.mnt.dev.metadata]: [vdd1]\n[dev.mnt.dev.product]: [dm-3]\n[dev.mnt.dev.root]: [dm-5]\n[dev.mnt.dev.system_dlkm]: [dm-1]\n[dev.mnt.dev.system_ext]: [dm-2]\n[dev.mnt.dev.vendor]: [dm-4]\n[dev.mnt.rootdisk.metadata]: [vdd]\n[dev.mnt.rootdisk.product]: [vda]\n[dev.mnt.rootdisk.root]: [vda]\n[dev.mnt.rootdisk.system_dlkm]: [vda]\n[dev.mnt.rootdisk.system_ext]: [vda]\n[dev.mnt.rootdisk.vendor]: [vda]\n[gsm.current.phone-type]: [1]\n[gsm.network.type]: [HSPA]\n[gsm.operator.alpha]: [T-Mobile]\n[gsm.operator.iso-country]: [us]\n[gsm.operator.isroaming]: [false]\n[gsm.operator.numeric]: [310260]\n[gsm.sim.operator.alpha]: [T-Mobile]\n[gsm.sim.operator.iso-country]: [us]\n[gsm.sim.operator.numeric]: [310260]\n[gsm.sim.state]: [LOADED]\n[gsm.version.baseband]: [1.0.0.0]\n[gsm.version.ril-impl]: [android reference-ril 1.0]\n[hwservicemanager.ready]: [true]\n[init.svc.adbd]: [running]\n[init.svc.android-hardware-media-c2-goldfish-hal-1-0]: []\n[init.svc.apexd]: [stopped]\n[init.svc.apexd-bootstrap]: [stopped]\n[init.svc.apexd-snapshotde]: [stopped]\n[init.svc.art_boot]: [stopped]\n[init.svc.artd]: [running]\n[init.svc.audioserver]: [running]\n[init.svc.bootanim]: [stopped]\n[init.svc.boringssl_self_test64]: [stopped]\n[init.svc.boringssl_self_test64_vendor]: [stopped]\n[init.svc.boringssl_self_test_apex64]: [stopped]\n[init.svc.bpfloader]: [stopped]\n[init.svc.bt_vhci_forwarder]: [running]\n[init.svc.cameraserver]: [running]\n[init.svc.console]: [running]\n[init.svc.credstore]: [running]\n[init.svc.derive_classpath]: [stopped]\n[init.svc.derive_sdk]: [stopped]\n[init.svc.dhcpclient_wifi]: [running]\n[init.svc.dmesgd]: [stopped]\n[init.svc.drm]: [running]\n[init.svc.gatekeeperd]: [running]\n[init.svc.goldfish-logcat]: []\n[init.svc.gpu]: [running]\n[init.svc.heapprofd]: [stopped]\n[init.svc.hidl_memory]: [running]\n[init.svc.hwservicemanager]: [running]\n[init.svc.idmap2d]: [stopped]\n[init.svc.incidentd]: [running]\n[init.svc.installd]: [running]\n[init.svc.keystore2]: [running]\n[init.svc.lmkd]: [running]\n[init.svc.logd]: [running]\n[init.svc.logd-auditctl]: [stopped]\n[init.svc.logd-reinit]: [stopped]\n[init.svc.mdnsd]: [running]\n[init.svc.media]: [running]\n[init.svc.media.swcodec]: [running]\n[init.svc.mediadrm]: [running]\n[init.svc.mediaextractor]: [running]\n[init.svc.mediametrics]: [running]\n[init.svc.netd]: [running]\n[init.svc.neuralnetworks_hal_service_aidl_sample_all]: [running]\n[init.svc.neuralnetworks_hal_service_aidl_sample_limited]: [running]\n[init.svc.neuralnetworks_hal_service_shim_sample]: [running]\n[init.svc.odsign]: [stopped]\n[init.svc.prng_seeder]: [running]\n[init.svc.qemu-adb-keys]: []\n[init.svc.qemu-adb-setup]: []\n[init.svc.qemu-device-state]: []\n[init.svc.qemu-props]: []\n[init.svc.qemu-props-bootcomplete]: []\n[init.svc.ranchu-net]: []\n[init.svc.ranchu-setup]: []\n[init.svc.servicemanager]: [running]\n[init.svc.statsd]: [running]\n[init.svc.storaged]: [running]\n[init.svc.surfaceflinger]: [running]\n[init.svc.system_suspend]: [running]\n[init.svc.tombstoned]: [running]\n[init.svc.traced]: [running]\n[init.svc.traced_perf]: [stopped]\n[init.svc.traced_probes]: [running]\n[init.svc.ueventd]: [running]\n[init.svc.update_verifier_nonencrypted]: [stopped]\n[init.svc.usbd]: [stopped]\n[init.svc.vold]: [running]\n[init.svc.wificond]: [running]\n[init.svc.wpa_supplicant]: [running]\n[init.svc.zygote]: [running]\n[log.tag.APM_AudioPolicyManager]: [D]\n[log.tag.stats_log]: [I]\n[logd.ready]: [true]\n[media.mediadrmservice.enable]: [true]\n[net.bt.name]: [Android]\n[partition.system.verified.check_at_most_once]: [0]\n[persist.debug.dalvik.vm.core_platform_api_policy]: [just-warn]\n[persist.device_config.nnapi_native.current_feature_level]: []\n[persist.device_config.nnapi_native.telemetry_enable]: []\n[persist.device_config.runtime_native.metrics.reporting-mods]: []\n[persist.device_config.runtime_native.metrics.reporting-mods-server]: []\n[persist.device_config.runtime_native.metrics.reporting-num-mods]: []\n[persist.device_config.runtime_native.metrics.reporting-num-mods-server]: []\n[persist.device_config.runtime_native.metrics.reporting-spec]: []\n[persist.device_config.runtime_native.metrics.reporting-spec-server]: []\n[persist.device_config.runtime_native.metrics.write-to-statsd]: []\n[persist.device_config.runtime_native.use_app_image_startup_cache]: []\n[persist.device_config.runtime_native_boot.disable_lock_profiling]: []\n[persist.device_config.runtime_native_boot.enable_uffd_gc_2]: []\n[persist.device_config.runtime_native_boot.force_disable_uffd_gc]: []\n[persist.device_config.runtime_native_boot.iorap_blacklisted_packages]: []\n[persist.device_config.runtime_native_boot.iorap_perfetto_enable]: []\n[persist.device_config.runtime_native_boot.iorap_readahead_enable]: []\n[persist.device_config.runtime_native_boot.iorapd_options]: []\n[persist.device_config.runtime_native_boot.use_generational_gc]: []\n[persist.radio.is_vonr_enabled_0]: [false]\n[persist.sys.dalvik.vm.lib.2]: [libart.so]\n[persist.sys.disable_rescue]: [true]\n[persist.sys.displayinset.top]: [0]\n[persist.sys.fuse]: [true]\n[persist.sys.gps.lpp]: [2]\n[persist.sys.lmk.reportkills]: [true]\n[persist.sys.timezone]: [America/Sao_Paulo]\n[persist.sys.usb.config]: [adb]\n[persist.wm.extensions.enabled]: [true]\n[pm.dexopt.ab-ota]: [speed-profile]\n[pm.dexopt.bg-dexopt]: [speed-profile]\n[pm.dexopt.boot-after-mainline-update]: [verify]\n[pm.dexopt.boot-after-ota]: [verify]\n[pm.dexopt.cmdline]: [verify]\n[pm.dexopt.first-boot]: [verify]\n[pm.dexopt.inactive]: [verify]\n[pm.dexopt.install]: [speed-profile]\n[pm.dexopt.install-bulk]: [speed-profile]\n[pm.dexopt.install-bulk-downgraded]: [verify]\n[pm.dexopt.install-bulk-secondary]: [verify]\n[pm.dexopt.install-bulk-secondary-downgraded]: [extract]\n[pm.dexopt.install-fast]: [skip]\n[pm.dexopt.post-boot]: [extract]\n[pm.dexopt.shared]: [speed]\n[ro.actionable_compatible_property.enabled]: [true]\n[ro.adb.secure]: [1]\n[ro.allow.mock.location]: [0]\n[ro.apex.updatable]: [true]\n[ro.baseband]: [unknown]\n[ro.board.platform]: [zuma]\n[ro.boot.avb_version]: [1.2]\n[ro.boot.boot_devices]: [pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0]\n[ro.boot.dalvik.vm.heapsize]: [576m]\n[ro.boot.debug.hwui.renderer]: [skiagl]\n[ro.boot.debug.sf.nobootanimation]: [1]\n[ro.boot.dynamic_partitions]: [true]\n[ro.boot.hardware]: [shiba]\n[ro.boot.hardware.gltransport]: [pipe]\n[ro.boot.hardware.vulkan]: [ranchu]\n[ro.boot.logcat]: [*:V]\n[ro.boot.opengles.version]: [196608]\n[ro.boot.qemu]: []\n[ro.boot.qemu.avd_name]: []\n[ro.boot.qemu.camera_hq_edge_processing]: []\n[ro.boot.qemu.camera_protocol_ver]: []\n[ro.boot.qemu.cpuvulkan.version]: []\n[ro.boot.qemu.gltransport.drawFlushInterval]: []\n[ro.boot.qemu.gltransport.name]: []\n[ro.boot.qemu.hwcodec.avcdec]: []\n[ro.boot.qemu.hwcodec.hevcdec]: []\n[ro.boot.qemu.hwcodec.vpxdec]: []\n[ro.boot.qemu.settings.system.screen_off_timeout]: []\n[ro.boot.qemu.skin]: []\n[ro.boot.qemu.virtiowifi]: []\n[ro.boot.qemu.vsync]: []\n[ro.boot.vbmeta.digest]: [451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3]\n[ro.boot.vbmeta.hash_alg]: [sha256]\n[ro.boot.vbmeta.size]: [6656]\n[ro.boot.veritymode]: [enforcing]\n[ro.bootloader]: [unknown]\n[ro.bootmode]: [unknown]\n[ro.build.ab_update]: [false]\n[ro.build.characteristics]: [nosdcard]\n[ro.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.build.date.utc]: [1720722121]\n[ro.build.description]: [shiba-user 14 AP1A.240505.005 11677807 release-keys]\n[ro.build.display.id]: [AP1A.240505.005]\n[ro.build.fingerprint]: [google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys]\n[ro.build.flavor]: [shiba-user]\n[ro.build.host]: [r-d3d21742fc70d910-jcvw]\n[ro.build.id]: [AP1A.240505.005]\n[ro.build.product]: [shiba]\n[ro.build.tags]: [release-keys]\n[ro.build.type]: [user]\n[ro.build.user]: [android-build]\n[ro.build.version.all_codenames]: [REL]\n[ro.build.version.base_os]: []\n[ro.build.version.codename]: [REL]\n[ro.build.version.incremental]: [11677807]\n[ro.build.version.known_codenames]: [Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake]\n[ro.build.version.min_supported_target_sdk]: [28]\n[ro.build.version.preview_sdk]: [0]\n[ro.build.version.preview_sdk_fingerprint]: [REL]\n[ro.build.version.release]: [14]\n[ro.build.version.release_or_codename]: [14]\n[ro.build.version.release_or_preview_display]: [14]\n[ro.build.version.sdk]: [34]\n[ro.build.version.security_patch]: [2024-05-05]\n[ro.carrier]: [unknown]\n[ro.com.android.dataroaming]: [true]\n[ro.com.google.acsa]: [true]\n[ro.com.google.locationfeatures]: [1]\n[ro.config.alarm_alert]: [Alarm_Classic.ogg]\n[ro.config.notification_sound]: [pixiedust.ogg]\n[ro.config.ringtone]: [Ring_Synth_04.ogg]\n[ro.control_privapp_permissions]: [enforce]\n[ro.cp_system_other_odex]: [0]\n[ro.cpuvulkan.version]: [4206592]\n[ro.crypto.dm_default_key.options_format.version]: [2]\n[ro.crypto.metadata.enabled]: [true]\n[ro.crypto.state]: [encrypted]\n[ro.crypto.type]: [file]\n[ro.crypto.uses_fs_ioc_add_encryption_key]: [true]\n[ro.crypto.volume.filenames_mode]: [aes-256-cts]\n[ro.dalvik.vm.enable_uffd_gc]: [false]\n[ro.dalvik.vm.isa.arm]: []\n[ro.dalvik.vm.isa.arm64]: []\n[ro.dalvik.vm.native.bridge]: [0]\n[ro.enable.native.bridge.exec]: [1]\n[ro.force.debuggable]: [0]\n[ro.fuse.bpf.is_running]: [true]\n[ro.hardware]: [shiba]\n[ro.hardware.egl]: [emulation]\n[ro.hardware.gralloc]: [ranchu]\n[ro.hardware.power]: []\n[ro.hardware.vulkan]: [ranchu]\n[ro.hwui.use_vulkan]: []\n[ro.kernel.qemu]: []\n[ro.kernel.version]: [6.1]\n[ro.logd.kernel]: [true]\n[ro.logd.size]: [1M]\n[ro.logd.size.stats]: [64K]\n[ro.monkey]: [1]\n[ro.ndk_translation.flags]: [accurate-sigsegv]\n[ro.ndk_translation.version]: [0.2.3]\n[ro.nnapi.extensions.deny_on_product]: [true]\n[ro.odm.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.odm.build.date.utc]: [1720722121]\n[ro.odm.build.fingerprint]: [google/odm/shiba:14/AP1A.240505.005/11677807:user/release-keys]\n[ro.odm.build.version.incremental]: [11677807]\n[ro.opengles.version]: [196608]\n[ro.postinstall.fstab.prefix]: [/system]\n[ro.product.board]: [zuma]\n[ro.product.brand]: [google]\n[ro.product.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.product.build.date.utc]: [1720722121]\n[ro.product.build.fingerprint]: [google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys]\n[ro.product.build.id]: [AP1A.240505.005]\n[ro.product.build.tags]: [release-keys]\n[ro.product.build.type]: [user]\n[ro.product.build.version.incremental]: [11677807]\n[ro.product.build.version.release]: [14]\n[ro.product.build.version.release_or_codename]: [14]\n[ro.product.build.version.sdk]: [34]\n[ro.product.cpu.abi]: [arm64-v8a]\n[ro.product.cpu.abilist]: [arm64-v8a]\n[ro.product.cpu.abilist32]: []\n[ro.product.cpu.abilist64]: [arm64-v8a]\n[ro.product.cpu.pagesize.max]: [65536]\n[ro.product.device]: [shiba]\n[ro.product.first_api_level]: [34]\n[ro.product.locale]: [en-US]\n[ro.product.manufacturer]: [Google]\n[ro.product.model]: [Pixel 8]\n[ro.product.name]: [shiba]\n[ro.product.odm.brand]: [google]\n[ro.product.odm.device]: [shiba]\n[ro.product.odm.manufacturer]: [Google]\n[ro.product.odm.model]: [Pixel 8]\n[ro.product.odm.name]: [shiba]\n[ro.product.product.brand]: [google]\n[ro.product.product.device]: [shiba]\n[ro.product.product.manufacturer]: [Google]\n[ro.product.product.model]: [Pixel 8]\n[ro.product.product.name]: [shiba]\n[ro.product.system.brand]: [google]\n[ro.product.system.device]: [shiba]\n[ro.product.system.manufacturer]: [Google]\n[ro.product.system.model]: [Pixel 8]\n[ro.product.system.name]: [shiba]\n[ro.product.system_dlkm.brand]: [google]\n[ro.product.system_dlkm.device]: [shiba]\n[ro.product.system_dlkm.manufacturer]: [Google]\n[ro.product.system_dlkm.model]: [Pixel 8]\n[ro.product.system_dlkm.name]: [shiba]\n[ro.product.system_ext.brand]: [google]\n[ro.product.system_ext.device]: [shiba]\n[ro.product.system_ext.manufacturer]: [Google]\n[ro.product.system_ext.model]: [Pixel 8]\n[ro.product.system_ext.name]: [shiba]\n[ro.product.vendor.brand]: [google]\n[ro.product.vendor.device]: [shiba]\n[ro.product.vendor.manufacturer]: [Google]\n[ro.product.vendor.model]: [Pixel 8]\n[ro.product.vendor.name]: [shiba]\n[ro.product.vendor_dlkm.brand]: [google]\n[ro.product.vendor_dlkm.device]: [shiba]\n[ro.product.vendor_dlkm.manufacturer]: [Google]\n[ro.product.vendor_dlkm.model]: [Pixel 8]\n[ro.product.vendor_dlkm.name]: [shiba]\n[ro.product.vndk.version]: [34]\n[ro.property_service.version]: [2]\n[ro.revision]: [0]\n[ro.setupwizard.mode]: [DISABLED]\n[ro.soc.manufacturer]: [Google]\n[ro.soc.model]: [Tensor G3]\n[ro.surface_flinger.has_HDR_display]: [false]\n[ro.surface_flinger.has_wide_color_display]: [false]\n[ro.surface_flinger.protected_contents]: [false]\n[ro.surface_flinger.supports_background_blur]: [1]\n[ro.surface_flinger.use_color_management]: [false]\n[ro.system.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.system.build.date.utc]: [1720722121]\n[ro.system.build.fingerprint]: [google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys]\n[ro.system.build.id]: [AP1A.240505.005]\n[ro.system.build.tags]: [release-keys]\n[ro.system.build.type]: [user]\n[ro.system.build.version.incremental]: [11677807]\n[ro.system.build.version.release]: [14]\n[ro.system.build.version.release_or_codename]: [14]\n[ro.system.build.version.sdk]: [34]\n[ro.system.product.cpu.abilist]: [arm64-v8a]\n[ro.system.product.cpu.abilist32]: []\n[ro.system.product.cpu.abilist64]: [arm64-v8a]\n[ro.system_dlkm.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.system_dlkm.build.date.utc]: [1720722121]\n[ro.system_dlkm.build.fingerprint]: [google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys]\n[ro.system_dlkm.build.id]: [AP1A.240505.005]\n[ro.system_dlkm.build.tags]: [release-keys]\n[ro.system_dlkm.build.type]: [user]\n[ro.system_dlkm.build.version.incremental]: [11677807]\n[ro.system_dlkm.build.version.release]: [14]\n[ro.system_dlkm.build.version.release_or_codename]: [14]\n[ro.system_dlkm.build.version.sdk]: [34]\n[ro.system_ext.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.system_ext.build.date.utc]: [1720722121]\n[ro.system_ext.build.fingerprint]: [google/system_ext/shiba:14/AP1A.240505.005/11677807:user/release-keys]\n[ro.system_ext.build.id]: [AP1A.240505.005]\n[ro.system_ext.build.tags]: [release-keys]\n[ro.system_ext.build.type]: [user]\n[ro.system_ext.build.version.incremental]: [11677807]\n[ro.system_ext.build.version.release]: [14]\n[ro.system_ext.build.version.release_or_codename]: [14]\n[ro.system_ext.build.version.sdk]: [34]\n[ro.test_harness]: [1]\n[ro.treble.enabled]: [true]\n[ro.vendor.api_level]: [34]\n[ro.vendor.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.vendor.build.date.utc]: [1720722121]\n[ro.vendor.build.fingerprint]: [google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys]\n[ro.vendor.build.id]: [AP1A.240505.005]\n[ro.vendor.build.tags]: [release-keys]\n[ro.vendor.build.type]: [user]\n[ro.vendor.build.version.incremental]: [11677807]\n[ro.vendor.build.version.release]: [14]\n[ro.vendor.build.version.release_or_codename]: [14]\n[ro.vendor.build.version.sdk]: [34]\n[ro.vendor.product.cpu.abilist]: [arm64-v8a]\n[ro.vendor.product.cpu.abilist32]: []\n[ro.vendor.product.cpu.abilist64]: [arm64-v8a]\n[ro.vendor_dlkm.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.vendor_dlkm.build.date.utc]: [1720722121]\n[ro.vendor_dlkm.build.fingerprint]: [google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys]\n[ro.vendor_dlkm.build.id]: [AP1A.240505.005]\n[ro.vendor_dlkm.build.tags]: [release-keys]\n[ro.vendor_dlkm.build.type]: [user]\n[ro.vendor_dlkm.build.version.incremental]: [11677807]\n[ro.vendor_dlkm.build.version.release]: [14]\n[ro.vendor_dlkm.build.version.release_or_codename]: [14]\n[ro.vendor_dlkm.build.version.sdk]: [34]\n[ro.vndk.version]: [34]\n[ro.wifi.channels]: []\n[ro.zygote]: [zygote64]\n[ro.zygote.disable_gl_preload]: [1]\n[security.perf_harden]: [1]\n[selinux.restorecon_recursive]: [/data/misc_ce/0]\n[service.adb.root]: [0]\n[service.sf.present_timestamp]: [0]\n[servicemanager.ready]: [true]\n[setupwizard.feature.deferred_setup_notification]: [false]\n[setupwizard.feature.deferred_setup_suggestion]: [false]\n[sys.boot_completed]: [1]\n[sys.boot_mitigation_count]: [0]\n[sys.boot_mitigation_start]: [7356912]\n[sys.bootstat.first_boot_completed]: [1]\n[sys.fuse.transcode_enabled]: [true]\n[sys.rescue_boot_count]: [1]\n[sys.rescue_boot_start]: [7356912]\n[sys.sysctl.extra_free_kbytes]: [30375]\n[sys.system_server.start_count]: [7]\n[sys.system_server.start_elapsed]: [7356157]\n[sys.system_server.start_uptime]: [7356157]\n[sys.usb.config]: [adb]\n[sys.usb.configfs]: [0]\n[sys.usb.controller]: [dummy_udc.0]\n[sys.usb.state]: [adb]\n[sys.use_memfd]: [false]\n[sys.user.0.ce_available]: [true]\n[sys.wifitracing.started]: [1]\n[vendor.qemu.sf.fake_camera]: []\n[vendor.qemu.vport.bluetooth]: []\n[vendor.qemu.vport.modem]: []\n[vold.has_adoptable]: [1]\n[vold.has_compress]: [0]\n[vold.has_quota]: [1]\n[vold.has_reserved]: [1]\n"
+    },
+    "kernel": {
+      "uname": "Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #2 SMP PREEMPT Tue Dec  8 02:58:55 -03 2026 aarch64 Toybox",
+      "cpuinfo": "processor\t: 0\nBogoMIPS\t: 1.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x6\nCPU part\t: 0x802\nCPU revision\t: 13\n\nprocessor\t: 1\nBogoMIPS\t: 1.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x6\nCPU part\t: 0x802\nCPU revision\t: 13\n\nprocessor\t: 2\nBogoMIPS\t: 1.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x6\nCPU part\t: 0x802\nCPU revision\t: 13\n\nprocessor\t: 3\nBogoMIPS\t: 1.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x6\nCPU part\t: 0x802\nCPU revision\t: 13\n\n",
+      "version": {
+        "error": "java.io.FileNotFoundException: /proc/version: open failed: EACCES (Permission denied)"
+      },
+      "meminfo": "MemTotal:        2530348 kB\nMemFree:          237800 kB\nMemAvailable:    1048236 kB\nBuffers:            3532 kB\nCached:          1047356 kB\nSwapCached:         5524 kB\nActive:          1678820 kB\nInactive:          97512 kB\nActive(anon):     697472 kB\nInactive(anon):    85224 kB\nActive(file):     981348 kB\nInactive(file):    12288 kB\nUnevictable:        4116 kB\nMlocked:            4116 kB\nSwapTotal:       1897756 kB\nSwapFree:        1432860 kB\nDirty:              1760 kB\nWriteback:            72 kB\nAnonPages:        726508 kB\nMapped:           860244 kB\nShmem:             54088 kB\nKReclaimable:      62796 kB\nSlab:             190400 kB\nSReclaimable:      62796 kB\nSUnreclaim:       127604 kB\nKernelStack:       43240 kB\nPageTables:        97988 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     3162928 kB\nCommitted_AS:   58229804 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       65856 kB\nVmallocChunk:          0 kB\nPercpu:             4848 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nDirectMap4k:       48984 kB\nDirectMap2M:     2572288 kB\n"
+    },
+    "cpu": {
+      "online": "0-3\n",
+      "present": "0-3\n",
+      "possible": "0-3\n",
+      "cores": [
+        {
+          "name": "cpu3",
+          "cpuinfo_min_freq": "1\n",
+          "cpuinfo_max_freq": "2\n",
+          "scaling_driver": "dummy\n",
+          "scaling_governor": "schedutil\n",
+          "related_cpus": "3\n",
+          "time_in_state": {
+            "error": "java.io.FileNotFoundException: /sys/devices/system/cpu/cpu3/cpufreq/time_in_state: open failed: ENOENT (No such file or directory)"
+          }
+        },
+        {
+          "name": "cpu1",
+          "cpuinfo_min_freq": "1\n",
+          "cpuinfo_max_freq": "2\n",
+          "scaling_driver": "dummy\n",
+          "scaling_governor": "schedutil\n",
+          "related_cpus": "1\n",
+          "time_in_state": {
+            "error": "java.io.FileNotFoundException: /sys/devices/system/cpu/cpu1/cpufreq/time_in_state: open failed: ENOENT (No such file or directory)"
+          }
+        },
+        {
+          "name": "cpu2",
+          "cpuinfo_min_freq": "1\n",
+          "cpuinfo_max_freq": "2\n",
+          "scaling_driver": "dummy\n",
+          "scaling_governor": "schedutil\n",
+          "related_cpus": "2\n",
+          "time_in_state": {
+            "error": "java.io.FileNotFoundException: /sys/devices/system/cpu/cpu2/cpufreq/time_in_state: open failed: ENOENT (No such file or directory)"
+          }
+        },
+        {
+          "name": "cpu0",
+          "cpuinfo_min_freq": "1\n",
+          "cpuinfo_max_freq": "2\n",
+          "scaling_driver": "dummy\n",
+          "scaling_governor": "schedutil\n",
+          "related_cpus": "0\n",
+          "time_in_state": {
+            "error": "java.io.FileNotFoundException: /sys/devices/system/cpu/cpu0/cpufreq/time_in_state: open failed: ENOENT (No such file or directory)"
+          }
+        }
+      ]
+    },
+    "sensors": {
+      "count": 18,
+      "list": [
+        {
+          "name": "3-axis Accelerometer",
+          "vendor": "Google",
+          "version": 1,
+          "type": 1,
+          "string_type": "android.sensor.accelerometer",
+          "maximum_range": 39.30010223388672,
+          "resolution": 0.00024801588733680546,
+          "power_milli_amps": 3,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 500000,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": true
+        },
+        {
+          "name": "3-axis Gyroscope",
+          "vendor": "Google",
+          "version": 1,
+          "type": 4,
+          "string_type": "android.sensor.gyroscope",
+          "maximum_range": 16.459999084472656,
+          "resolution": 0.0010000000474974513,
+          "power_milli_amps": 3,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 500000,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": true
+        },
+        {
+          "name": "3-axis Magnetic field sensor",
+          "vendor": "Google",
+          "version": 1,
+          "type": 2,
+          "string_type": "android.sensor.magnetic_field",
+          "maximum_range": 2000,
+          "resolution": 0.5,
+          "power_milli_amps": 6.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 500000,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Orientation sensor",
+          "vendor": "Google",
+          "version": 1,
+          "type": 3,
+          "string_type": "android.sensor.orientation",
+          "maximum_range": 360,
+          "resolution": 1,
+          "power_milli_amps": 9.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 500000,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Ambient Temperature sensor",
+          "vendor": "Google",
+          "version": 1,
+          "type": 13,
+          "string_type": "android.sensor.ambient_temperature",
+          "maximum_range": 80,
+          "resolution": 1,
+          "power_milli_amps": 0.0010000000474974513,
+          "min_delay_micros": 0,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 1,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Proximity sensor",
+          "vendor": "Google",
+          "version": 1,
+          "type": 8,
+          "string_type": "android.sensor.proximity",
+          "maximum_range": 1,
+          "resolution": 1,
+          "power_milli_amps": 20,
+          "min_delay_micros": 0,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 1,
+          "is_wake_up": true,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Light sensor",
+          "vendor": "Google",
+          "version": 1,
+          "type": 5,
+          "string_type": "android.sensor.light",
+          "maximum_range": 40000,
+          "resolution": 1,
+          "power_milli_amps": 20,
+          "min_delay_micros": 0,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 1,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Pressure sensor",
+          "vendor": "Google",
+          "version": 1,
+          "type": 6,
+          "string_type": "android.sensor.pressure",
+          "maximum_range": 800,
+          "resolution": 1,
+          "power_milli_amps": 20,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 500000,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Humidity sensor",
+          "vendor": "Google",
+          "version": 1,
+          "type": 12,
+          "string_type": "android.sensor.relative_humidity",
+          "maximum_range": 100,
+          "resolution": 1,
+          "power_milli_amps": 20,
+          "min_delay_micros": 0,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 1,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "3-axis Magnetic field sensor (uncalibrated)",
+          "vendor": "Google",
+          "version": 1,
+          "type": 14,
+          "string_type": "android.sensor.magnetic_field_uncalibrated",
+          "maximum_range": 2000,
+          "resolution": 0.5,
+          "power_milli_amps": 6.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 500000,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "3-axis Gyroscope (uncalibrated)",
+          "vendor": "Google",
+          "version": 1,
+          "type": 16,
+          "string_type": "android.sensor.gyroscope_uncalibrated",
+          "maximum_range": 16.459999084472656,
+          "resolution": 0.0010000000474974513,
+          "power_milli_amps": 3,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 500000,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "3-axis Accelerometer Uncalibrated",
+          "vendor": "Google",
+          "version": 1,
+          "type": 35,
+          "string_type": "android.sensor.accelerometer_uncalibrated",
+          "maximum_range": 39.30010223388672,
+          "resolution": 0.00024801588733680546,
+          "power_milli_amps": 3,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 500000,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": true
+        },
+        {
+          "name": "Game Rotation Vector Sensor",
+          "vendor": "Google",
+          "version": 3,
+          "type": 15,
+          "string_type": "android.sensor.game_rotation_vector",
+          "maximum_range": 1,
+          "resolution": 5.960464477539063E-08,
+          "power_milli_amps": 12.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "GeoMag Rotation Vector Sensor",
+          "vendor": "Google",
+          "version": 3,
+          "type": 20,
+          "string_type": "android.sensor.geomagnetic_rotation_vector",
+          "maximum_range": 1,
+          "resolution": 5.960464477539063E-08,
+          "power_milli_amps": 12.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Gravity Sensor",
+          "vendor": "Google",
+          "version": 3,
+          "type": 9,
+          "string_type": "android.sensor.gravity",
+          "maximum_range": 19.613300323486328,
+          "resolution": 0.00024801588733680546,
+          "power_milli_amps": 12.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Linear Acceleration Sensor",
+          "vendor": "Google",
+          "version": 3,
+          "type": 10,
+          "string_type": "android.sensor.linear_acceleration",
+          "maximum_range": 19.613300323486328,
+          "resolution": 0.00024801588733680546,
+          "power_milli_amps": 12.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Rotation Vector Sensor",
+          "vendor": "Google",
+          "version": 3,
+          "type": 11,
+          "string_type": "android.sensor.rotation_vector",
+          "maximum_range": 1,
+          "resolution": 5.960464477539063E-08,
+          "power_milli_amps": 12.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        },
+        {
+          "name": "Orientation Sensor",
+          "vendor": "Google",
+          "version": 1,
+          "type": 3,
+          "string_type": "android.sensor.orientation",
+          "maximum_range": 360,
+          "resolution": 0.00390625,
+          "power_milli_amps": 12.699999809265137,
+          "min_delay_micros": 10000,
+          "max_delay_micros": 0,
+          "fifo_max_event_count": 0,
+          "reporting_mode": 0,
+          "is_wake_up": false,
+          "is_additional_info_supported": false
+        }
+      ]
+    },
+    "graphics": {
+      "egl_version": "1.4 Android META-EGL",
+      "egl_vendor": "Android",
+      "egl_client_extensions": "EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE2086_metadata EGL_KHR_get_all_proc_addresses EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_frame_timestamps EGL_ANDROID_image_native_buffer EGL_ANDROID_native_fence_sync EGL_ANDROID_recordable EGL_KHR_create_context EGL_KHR_fence_sync EGL_KHR_gl_texture_2D_image EGL_KHR_image EGL_KHR_image_base ",
+      "gles_vendor": "ARM",
+      "gles_renderer": "Mali-G715",
+      "gles_version": "OpenGL ES 3.0",
+      "gles_shading_language": "OpenGL ES GLSL ES 3.00",
+      "gles_extensions": "GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr",
+      "gles_num_extensions": 26,
+      "gles_listed_extensions": 27,
+      "gles_indexed_extensions": [
+        "GL_EXT_debug_marker",
+        "GL_EXT_robustness",
+        "GL_OES_EGL_sync",
+        "GL_OES_EGL_image",
+        "GL_OES_EGL_image_external",
+        "GL_OES_depth24",
+        "GL_OES_depth32",
+        "GL_OES_element_index_uint",
+        "GL_OES_texture_float",
+        "GL_OES_texture_float_linear",
+        "GL_OES_compressed_paletted_texture",
+        "GL_OES_compressed_ETC1_RGB8_texture",
+        "GL_OES_depth_texture",
+        "GL_OES_texture_half_float",
+        "GL_OES_texture_half_float_linear",
+        "GL_OES_packed_depth_stencil",
+        "GL_OES_vertex_half_float",
+        "GL_OES_standard_derivatives",
+        "GL_OES_texture_npot",
+        "GL_OES_rgb8_rgba8",
+        "GL_EXT_color_buffer_float",
+        "GL_EXT_color_buffer_half_float",
+        "GL_EXT_texture_format_BGRA8888",
+        "GL_APPLE_texture_format_BGRA8888",
+        "GL_OES_EGL_image_external_essl3",
+        "GL_OES_vertex_array_object"
+      ]
+    },
+    "display": {
+      "displays": [
+        {
+          "name": "Built-in Screen",
+          "display_id": 0,
+          "mode": "1080x2400@60.000004",
+          "modes": [
+            {
+              "width": 1080,
+              "height": 2400,
+              "refresh_rate": 60.000003814697266,
+              "mode_id": 1
+            }
+          ],
+          "hdr_types": [],
+          "is_wide_color_gamut": false,
+          "preferred_wide_gamut_color_space": "null",
+          "real_density_dpi": 420
+        }
+      ],
+      "window_bounds": "1080x2400"
+    },
+    "cameras": {
+      "count": 0,
+      "list": []
+    },
+    "codecs": {
+      "count": 58,
+      "list": [
+        {
+          "name": "c2.android.aac.decoder",
+          "canonical_name": "c2.android.aac.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/mp4a-latm"
+          ]
+        },
+        {
+          "name": "OMX.google.aac.decoder",
+          "canonical_name": "c2.android.aac.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/mp4a-latm"
+          ]
+        },
+        {
+          "name": "c2.android.aac.encoder",
+          "canonical_name": "c2.android.aac.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/mp4a-latm"
+          ]
+        },
+        {
+          "name": "OMX.google.aac.encoder",
+          "canonical_name": "c2.android.aac.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/mp4a-latm"
+          ]
+        },
+        {
+          "name": "c2.android.amrnb.decoder",
+          "canonical_name": "c2.android.amrnb.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/3gpp"
+          ]
+        },
+        {
+          "name": "OMX.google.amrnb.decoder",
+          "canonical_name": "c2.android.amrnb.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/3gpp"
+          ]
+        },
+        {
+          "name": "c2.android.amrnb.encoder",
+          "canonical_name": "c2.android.amrnb.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/3gpp"
+          ]
+        },
+        {
+          "name": "OMX.google.amrnb.encoder",
+          "canonical_name": "c2.android.amrnb.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/3gpp"
+          ]
+        },
+        {
+          "name": "c2.android.amrwb.decoder",
+          "canonical_name": "c2.android.amrwb.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/amr-wb"
+          ]
+        },
+        {
+          "name": "OMX.google.amrwb.decoder",
+          "canonical_name": "c2.android.amrwb.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/amr-wb"
+          ]
+        },
+        {
+          "name": "c2.android.amrwb.encoder",
+          "canonical_name": "c2.android.amrwb.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/amr-wb"
+          ]
+        },
+        {
+          "name": "OMX.google.amrwb.encoder",
+          "canonical_name": "c2.android.amrwb.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/amr-wb"
+          ]
+        },
+        {
+          "name": "c2.android.flac.decoder",
+          "canonical_name": "c2.android.flac.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/flac"
+          ]
+        },
+        {
+          "name": "OMX.google.flac.decoder",
+          "canonical_name": "c2.android.flac.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/flac"
+          ]
+        },
+        {
+          "name": "c2.android.flac.encoder",
+          "canonical_name": "c2.android.flac.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/flac"
+          ]
+        },
+        {
+          "name": "OMX.google.flac.encoder",
+          "canonical_name": "c2.android.flac.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/flac"
+          ]
+        },
+        {
+          "name": "c2.android.g711.alaw.decoder",
+          "canonical_name": "c2.android.g711.alaw.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/g711-alaw"
+          ]
+        },
+        {
+          "name": "OMX.google.g711.alaw.decoder",
+          "canonical_name": "c2.android.g711.alaw.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/g711-alaw"
+          ]
+        },
+        {
+          "name": "c2.android.g711.mlaw.decoder",
+          "canonical_name": "c2.android.g711.mlaw.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/g711-mlaw"
+          ]
+        },
+        {
+          "name": "OMX.google.g711.mlaw.decoder",
+          "canonical_name": "c2.android.g711.mlaw.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/g711-mlaw"
+          ]
+        },
+        {
+          "name": "c2.android.mp3.decoder",
+          "canonical_name": "c2.android.mp3.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/mpeg"
+          ]
+        },
+        {
+          "name": "OMX.google.mp3.decoder",
+          "canonical_name": "c2.android.mp3.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/mpeg"
+          ]
+        },
+        {
+          "name": "c2.android.opus.decoder",
+          "canonical_name": "c2.android.opus.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/opus"
+          ]
+        },
+        {
+          "name": "OMX.google.opus.decoder",
+          "canonical_name": "c2.android.opus.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/opus"
+          ]
+        },
+        {
+          "name": "c2.android.opus.encoder",
+          "canonical_name": "c2.android.opus.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "audio/opus"
+          ]
+        },
+        {
+          "name": "c2.android.raw.decoder",
+          "canonical_name": "c2.android.raw.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/raw"
+          ]
+        },
+        {
+          "name": "OMX.google.raw.decoder",
+          "canonical_name": "c2.android.raw.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/raw"
+          ]
+        },
+        {
+          "name": "c2.android.vorbis.decoder",
+          "canonical_name": "c2.android.vorbis.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/vorbis"
+          ]
+        },
+        {
+          "name": "OMX.google.vorbis.decoder",
+          "canonical_name": "c2.android.vorbis.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "audio/vorbis"
+          ]
+        },
+        {
+          "name": "c2.goldfish.h264.decoder",
+          "canonical_name": "c2.goldfish.h264.decoder",
+          "is_software": false,
+          "is_encoder": false,
+          "supported_types": [
+            "video/avc"
+          ]
+        },
+        {
+          "name": "c2.goldfish.hevc.decoder",
+          "canonical_name": "c2.goldfish.hevc.decoder",
+          "is_software": false,
+          "is_encoder": false,
+          "supported_types": [
+            "video/hevc"
+          ]
+        },
+        {
+          "name": "c2.goldfish.vp8.decoder",
+          "canonical_name": "c2.goldfish.vp8.decoder",
+          "is_software": false,
+          "is_encoder": false,
+          "supported_types": [
+            "video/x-vnd.on2.vp8"
+          ]
+        },
+        {
+          "name": "c2.goldfish.vp9.decoder",
+          "canonical_name": "c2.goldfish.vp9.decoder",
+          "is_software": false,
+          "is_encoder": false,
+          "supported_types": [
+            "video/x-vnd.on2.vp9"
+          ]
+        },
+        {
+          "name": "c2.android.av1.decoder",
+          "canonical_name": "c2.android.av1.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/av01"
+          ]
+        },
+        {
+          "name": "c2.android.av1.encoder",
+          "canonical_name": "c2.android.av1.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/av01"
+          ]
+        },
+        {
+          "name": "c2.android.avc.decoder",
+          "canonical_name": "c2.android.avc.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/avc"
+          ]
+        },
+        {
+          "name": "OMX.google.h264.decoder",
+          "canonical_name": "c2.android.avc.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/avc"
+          ]
+        },
+        {
+          "name": "c2.android.avc.encoder",
+          "canonical_name": "c2.android.avc.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/avc"
+          ]
+        },
+        {
+          "name": "OMX.google.h264.encoder",
+          "canonical_name": "c2.android.avc.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/avc"
+          ]
+        },
+        {
+          "name": "c2.android.h263.decoder",
+          "canonical_name": "c2.android.h263.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/3gpp"
+          ]
+        },
+        {
+          "name": "OMX.google.h263.decoder",
+          "canonical_name": "c2.android.h263.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/3gpp"
+          ]
+        },
+        {
+          "name": "c2.android.h263.encoder",
+          "canonical_name": "c2.android.h263.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/3gpp"
+          ]
+        },
+        {
+          "name": "OMX.google.h263.encoder",
+          "canonical_name": "c2.android.h263.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/3gpp"
+          ]
+        },
+        {
+          "name": "c2.android.hevc.decoder",
+          "canonical_name": "c2.android.hevc.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/hevc"
+          ]
+        },
+        {
+          "name": "OMX.google.hevc.decoder",
+          "canonical_name": "c2.android.hevc.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/hevc"
+          ]
+        },
+        {
+          "name": "c2.android.hevc.encoder",
+          "canonical_name": "c2.android.hevc.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/hevc"
+          ]
+        },
+        {
+          "name": "c2.android.mpeg4.decoder",
+          "canonical_name": "c2.android.mpeg4.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/mp4v-es"
+          ]
+        },
+        {
+          "name": "OMX.google.mpeg4.decoder",
+          "canonical_name": "c2.android.mpeg4.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/mp4v-es"
+          ]
+        },
+        {
+          "name": "c2.android.mpeg4.encoder",
+          "canonical_name": "c2.android.mpeg4.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/mp4v-es"
+          ]
+        },
+        {
+          "name": "OMX.google.mpeg4.encoder",
+          "canonical_name": "c2.android.mpeg4.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/mp4v-es"
+          ]
+        },
+        {
+          "name": "c2.android.vp8.decoder",
+          "canonical_name": "c2.android.vp8.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/x-vnd.on2.vp8"
+          ]
+        },
+        {
+          "name": "OMX.google.vp8.decoder",
+          "canonical_name": "c2.android.vp8.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/x-vnd.on2.vp8"
+          ]
+        },
+        {
+          "name": "c2.android.vp8.encoder",
+          "canonical_name": "c2.android.vp8.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/x-vnd.on2.vp8"
+          ]
+        },
+        {
+          "name": "OMX.google.vp8.encoder",
+          "canonical_name": "c2.android.vp8.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/x-vnd.on2.vp8"
+          ]
+        },
+        {
+          "name": "c2.android.vp9.decoder",
+          "canonical_name": "c2.android.vp9.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/x-vnd.on2.vp9"
+          ]
+        },
+        {
+          "name": "OMX.google.vp9.decoder",
+          "canonical_name": "c2.android.vp9.decoder",
+          "is_software": true,
+          "is_encoder": false,
+          "supported_types": [
+            "video/x-vnd.on2.vp9"
+          ]
+        },
+        {
+          "name": "c2.android.vp9.encoder",
+          "canonical_name": "c2.android.vp9.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/x-vnd.on2.vp9"
+          ]
+        },
+        {
+          "name": "OMX.google.vp9.encoder",
+          "canonical_name": "c2.android.vp9.encoder",
+          "is_software": true,
+          "is_encoder": true,
+          "supported_types": [
+            "video/x-vnd.on2.vp9"
+          ]
+        }
+      ]
+    },
+    "drm": {
+      "scheme": "widevine",
+      "vendor": "com.google.android.widevine",
+      "version": "18.0.0@340720000",
+      "algorithms": "AES/CBC/NoPadding,HmacSHA256",
+      "security_level": "L3",
+      "system_id": "28615",
+      "max_hdcp_level": 1,
+      "connected_hdcp_level": 1,
+      "device_unique_id_sha256": "XN8tXTiilm4Wmt6c7soey+4CffYR7MGwwzpwl1E03Wo="
+    },
+    "features": {
+      "count": 91,
+      "list": [
+        {
+          "name": "android.hardware.sensor.proximity",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.adoptable_storage",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.sensor.accelerometer",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.controls",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.faketouch",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.telecom",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.telephony.subscription",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.telephony.data",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.backup",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.touchscreen",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.touchscreen.multitouch",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.erofs",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.print",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.activities_on_secondary_displays",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.device_lock",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.voice_recognizers",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.picture_in_picture",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.fingerprint",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.sensor.gyroscope",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.vulkan.deqp.level",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.cant_save_state",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.security.model.compatible",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.telephony.calling",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.sensor.relative_humidity",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.bluetooth",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.window_magnification",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.telephony.radio.access",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.autofocus",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "com.google.android.feature.GOOGLE_BUILD",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.telephony.gsm",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.telephony.ims",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.incremental_delivery",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.opengles.deqp.level",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.concurrent",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.audio.output",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.ipsec_tunnel_migration",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.verified_boot",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.flash",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.front",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.screen.portrait",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.sensor.ambient_temperature",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.home_screen",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.microphone",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.autofill",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.securely_removes_users",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.bluetooth_le",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.sensor.compass",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.touchscreen.multitouch.jazzhand",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.sensor.barometer",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.app_widgets",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.input_methods",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.sensor.light",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.vulkan.version",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.companion_device_setup",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.device_admin",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "com.google.android.feature.WELLBEING",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.wifi.passpoint",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.credentials",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.screen.landscape",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.ram.normal",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.managed_users",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.webview",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.capability.manual_post_processing",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.any",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.capability.raw",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.vulkan.compute",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.touchscreen.multitouch.distinct",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.location.network",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.cts",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.capability.manual_sensor",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.app_enumeration",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "com.google.android.apps.dialer.SUPPORTED",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.camera.level.full",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.identity_credential",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.wifi.direct",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.live_wallpaper",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "com.google.android.feature.GOOGLE_EXPERIENCE",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.ipsec_tunnels",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "com.google.android.feature.EXCHANGE_6_2",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.location.gps",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.midi",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.hardware_keystore",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.wifi",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.location",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.vulkan.level",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.keystore.app_attest_key",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.secure_lock_screen",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.biometrics.face",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.hardware.telephony",
+          "gl_es_version": "0.0"
+        },
+        {
+          "name": "android.software.file_based_encryption",
+          "gl_es_version": "0.0"
+        }
+      ]
+    },
+    "input_devices": {
+      "count": 14,
+      "list": [
+        {
+          "id": -1,
+          "name": "Virtual",
+          "descriptor": "a718a782d34bc767f4689c232d64d527998ea7fd",
+          "sources": 769,
+          "keyboard_type": 2,
+          "has_microphone": false
+        },
+        {
+          "id": 2,
+          "name": "AT Translated Set 2 keyboard",
+          "descriptor": "485d69228e24f5e46da1598745890b214130dbc4",
+          "sources": 257,
+          "keyboard_type": 2,
+          "has_microphone": false
+        },
+        {
+          "id": 3,
+          "name": "Power Button",
+          "descriptor": "26d13db3fa0f6bd5d05831266fb01ea6c500b88c",
+          "sources": 257,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 4,
+          "name": "virtio_input_multi_touch_1",
+          "descriptor": "43db9dd6fa61939c1b516cd9522f0fe93926a00b",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 5,
+          "name": "virtio_input_multi_touch_2",
+          "descriptor": "929d4636b8e04f50240a26561429a6e91c9eff9e",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 6,
+          "name": "virtio_input_multi_touch_3",
+          "descriptor": "d02b0eff93435c71d7fcb0c5db2c4e01c700002e",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 7,
+          "name": "virtio_input_multi_touch_4",
+          "descriptor": "3e50b6575df319e017bd447766007caeb20ef93b",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 8,
+          "name": "virtio_input_multi_touch_5",
+          "descriptor": "a009ac16f7539a9e4072c1f537120c35a8163d3b",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 9,
+          "name": "virtio_input_multi_touch_6",
+          "descriptor": "0b49b597447c4c7be1d009f9a86bbed08b2e6b6d",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 10,
+          "name": "virtio_input_multi_touch_7",
+          "descriptor": "e1c836c7be888adb29ca6646292e486f96461e97",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 11,
+          "name": "virtio_input_multi_touch_8",
+          "descriptor": "df0ec362af5f2fec5a1bbb512f6e9556bd6b3fcf",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 12,
+          "name": "virtio_input_multi_touch_9",
+          "descriptor": "ac8abc2b3d95a68148a903fffc0a312b4dd19302",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 13,
+          "name": "virtio_input_multi_touch_10",
+          "descriptor": "03d5168c37d991df1726df002537cd6ccc5b68cb",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        },
+        {
+          "id": 14,
+          "name": "virtio_input_multi_touch_11",
+          "descriptor": "e760666b71e579617395a5018f318365e9f44147",
+          "sources": -2147462909,
+          "keyboard_type": 1,
+          "has_microphone": false
+        }
+      ]
+    },
+    "gnss": {
+      "providers": [
+        "passive",
+        "network",
+        "fused",
+        "gps"
+      ],
+      "gnss_capabilities": "[SCHEDULING TOTAL_POWER SINGLEBAND_TRACKING_POWER MULTIBAND_TRACKING_POWER SINGLEBAND_ACQUISITION_POWER MULTIBAND_ACQUISITION_POWER OTHER_MODES_POWER]",
+      "gnss_year_of_hardware": "2023",
+      "gnss_hardware_model_name": "Android Studio Emulator GPS"
+    },
+    "memory": {
+      "total_mem": 2591076352,
+      "avail_mem": 1311404032,
+      "threshold": 226492416,
+      "is_low_ram": false,
+      "large_memory_class": 576
+    },
+    "storage": {
+      "volumes": [
+        {
+          "state": "mounted",
+          "description": "Internal shared storage",
+          "is_emulated": true,
+          "is_removable": false,
+          "is_primary": true,
+          "uuid": null,
+          "directory": "/storage/emulated/0"
+        }
+      ]
+    },
+    "power": {
+      "is_power_save_mode": false,
+      "thermal_status": 0,
+      "thermal_headroom": 0.42666665,
+      "battery": {
+        "status": 2,
+        "plugged": 1,
+        "voltage_centivolts": 5000,
+        "temperature_deci_celsius": 250,
+        "technology": "Li-ion",
+        "charge_counter_micro_amp_hours": 10000,
+        "capacity_micro_amp_hours": 100,
+        "current_average_micro_amps": 900000
+      }
+    },
+    "audio": {
+      "output_sample_rate": "48000",
+      "output_frames_per_buffer": "1088",
+      "unprocessed_supported": "false",
+      "encoded_surround_mode": 0,
+      "microphones": [
+        {
+          "description": "14",
+          "type": 25,
+          "address": "0"
+        },
+        {
+          "description": "12",
+          "type": 16,
+          "address": ""
+        }
+      ]
+    },
+    "telephony": {
+      "phone_type": 1,
+      "sim_state": 5,
+      "active_modem_count": 1,
+      "supported_modem_count": 1
+    }
+  },
+  "shell": {
+    "getprop": "[apex.all.ready]: [true]\n[bluetooth.device.class_of_device]: [90,2,12]\n[bluetooth.profile.a2dp.source.enabled]: [true]\n[bluetooth.profile.avrcp.target.enabled]: [true]\n[bluetooth.profile.bap.broadcast.assist.enabled]: [false]\n[bluetooth.profile.bap.unicast.client.enabled]: [false]\n[bluetooth.profile.bas.client.enabled]: [false]\n[bluetooth.profile.ccp.server.enabled]: [false]\n[bluetooth.profile.csip.set_coordinator.enabled]: [false]\n[bluetooth.profile.gatt.enabled]: [true]\n[bluetooth.profile.hap.client.enabled]: [false]\n[bluetooth.profile.hfp.ag.enabled]: [true]\n[bluetooth.profile.hid.device.enabled]: [true]\n[bluetooth.profile.hid.host.enabled]: [true]\n[bluetooth.profile.map.server.enabled]: [true]\n[bluetooth.profile.mcp.server.enabled]: [true]\n[bluetooth.profile.opp.enabled]: [true]\n[bluetooth.profile.pan.nap.enabled]: [true]\n[bluetooth.profile.pan.panu.enabled]: [true]\n[bluetooth.profile.pbap.server.enabled]: [true]\n[bluetooth.profile.vcp.controller.enabled]: [false]\n[bootreceiver.enable]: [1]\n[build.version.extensions.ad_services]: [7]\n[build.version.extensions.r]: [7]\n[build.version.extensions.s]: [7]\n[build.version.extensions.t]: [7]\n[build.version.extensions.u]: [7]\n[cache_key.bluetooth.bluetooth_adapter_get_connection_state]: [1151681975269872649]\n[cache_key.bluetooth.bluetooth_adapter_get_profile_connection_state]: [1151681975269872650]\n[cache_key.bluetooth.bluetooth_adapter_get_state]: [1151681975269872651]\n[cache_key.bluetooth.bluetooth_adapter_is_offloaded_filtering_supported]: [1151681975269872645]\n[cache_key.bluetooth.bluetooth_device_get_bond_state]: [1151681975269872642]\n[cache_key.bluetooth.bluetooth_map_get_connection_state]: [1151681975269872648]\n[cache_key.bluetooth.bluetooth_sap_get_connection_state]: [1151681975269872644]\n[cache_key.display_info]: [7918864834762726291]\n[cache_key.get_packages_for_uid]: [7918864834762726433]\n[cache_key.has_system_feature]: [7918864834762726244]\n[cache_key.is_compat_change_enabled]: [7918864834762726431]\n[cache_key.is_interactive]: [7918864834762726231]\n[cache_key.is_power_save_mode]: [7918864834762726412]\n[cache_key.is_user_unlocked]: [7918864834762726307]\n[cache_key.location_enabled]: [7918864834762726258]\n[cache_key.package_info]: [7918864834762726432]\n[cache_key.system_server.accounts_data]: [7918864834762726322]\n[cache_key.system_server.device_policy_manager_caches]: [7918864834762726256]\n[cache_key.system_server.get_credential_type]: [7918864834762726259]\n[cache_key.telephony.phone_account_to_subid]: [4843842844862379640]\n[cache_key.telephony.subscription_manager_service]: [4843842844862379638]\n[camera.enable_landscape_to_portrait]: [true]\n[dalvik.vm.appimageformat]: [lz4]\n[dalvik.vm.dex2oat-Xms]: [64m]\n[dalvik.vm.dex2oat-Xmx]: [512m]\n[dalvik.vm.dex2oat-max-image-block-size]: [524288]\n[dalvik.vm.dex2oat-minidebuginfo]: [true]\n[dalvik.vm.dex2oat-resolve-startup-strings]: [true]\n[dalvik.vm.dex2oat64.enabled]: [true]\n[dalvik.vm.dexopt.secondary]: [true]\n[dalvik.vm.dexopt.thermal-cutoff]: [2]\n[dalvik.vm.heapgrowthlimit]: [192m]\n[dalvik.vm.heapmaxfree]: [8m]\n[dalvik.vm.heapminfree]: [512k]\n[dalvik.vm.heapsize]: [576m]\n[dalvik.vm.heapstartsize]: [8m]\n[dalvik.vm.heaptargetutilization]: [0.75]\n[dalvik.vm.image-dex2oat-Xms]: [64m]\n[dalvik.vm.image-dex2oat-Xmx]: [64m]\n[dalvik.vm.isa.x86_64.features]: [default]\n[dalvik.vm.isa.x86_64.variant]: [x86_64]\n[dalvik.vm.lockprof.threshold]: [500]\n[dalvik.vm.madvise.artfile.size]: [4294967295]\n[dalvik.vm.madvise.odexfile.size]: [104857600]\n[dalvik.vm.madvise.vdexfile.size]: [104857600]\n[dalvik.vm.minidebuginfo]: [true]\n[dalvik.vm.usap_pool_enabled]: [false]\n[dalvik.vm.usap_pool_refill_delay_ms]: [3000]\n[dalvik.vm.usap_pool_size_max]: [3]\n[dalvik.vm.usap_pool_size_min]: [1]\n[dalvik.vm.usap_refill_threshold]: [1]\n[dalvik.vm.useartservice]: [true]\n[dalvik.vm.usejit]: [true]\n[debug.atrace.tags.enableflags]: [0]\n[debug.force_rtl]: [false]\n[debug.hwui.renderer]: [skiagl]\n[debug.sf.nobootanimation]: [1]\n[debug.sf.vsync_reactor_ignore_present_fences]: [true]\n[debug.stagefright.c2inputsurface]: [-1]\n[debug.stagefright.ccodec]: [4]\n[debug.tracing.battery_stats.audio]: [0]\n[debug.tracing.battery_stats.ble_scan]: [1]\n[debug.tracing.battery_stats.brightness]: [2]\n[debug.tracing.battery_stats.charging]: [1]\n[debug.tracing.battery_stats.data_conn]: [10]\n[debug.tracing.battery_stats.mobile_radio]: [0]\n[debug.tracing.battery_stats.phone_signal_strength]: [3]\n[debug.tracing.battery_stats.phone_state]: [0]\n[debug.tracing.battery_stats.plugged]: [1]\n[debug.tracing.battery_stats.running]: [1]\n[debug.tracing.battery_stats.screen]: [1]\n[debug.tracing.battery_stats.sensor]: [1]\n[debug.tracing.battery_stats.wake_lock]: [1]\n[debug.tracing.battery_stats.wifi]: [1]\n[debug.tracing.battery_stats.wifi_radio]: [1]\n[debug.tracing.battery_stats.wifi_scan]: [0]\n[debug.tracing.battery_stats.wifi_signal_strength]: [4]\n[debug.tracing.battery_stats.wifi_suppl]: [10]\n[debug.tracing.battery_status]: [2]\n[debug.tracing.device_state]: [0:DEFAULT]\n[debug.tracing.mcc]: [310]\n[debug.tracing.mnc]: [260]\n[debug.tracing.plug_type]: [1]\n[debug.tracing.screen_brightness]: [0.39763778]\n[dev.bootcomplete]: [1]\n[dev.mnt.blk.metadata]: [vdd1]\n[dev.mnt.blk.product]: [vda2]\n[dev.mnt.blk.root]: [vda2]\n[dev.mnt.blk.system_dlkm]: [vda2]\n[dev.mnt.blk.system_ext]: [vda2]\n[dev.mnt.blk.vendor]: [vda2]\n[dev.mnt.dev.metadata]: [vdd1]\n[dev.mnt.dev.product]: [dm-3]\n[dev.mnt.dev.root]: [dm-5]\n[dev.mnt.dev.system_dlkm]: [dm-1]\n[dev.mnt.dev.system_ext]: [dm-2]\n[dev.mnt.dev.vendor]: [dm-4]\n[dev.mnt.rootdisk.metadata]: [vdd]\n[dev.mnt.rootdisk.product]: [vda]\n[dev.mnt.rootdisk.root]: [vda]\n[dev.mnt.rootdisk.system_dlkm]: [vda]\n[dev.mnt.rootdisk.system_ext]: [vda]\n[dev.mnt.rootdisk.vendor]: [vda]\n[gsm.current.phone-type]: [1]\n[gsm.network.type]: [HSPA]\n[gsm.operator.alpha]: [T-Mobile]\n[gsm.operator.iso-country]: [us]\n[gsm.operator.isroaming]: [false]\n[gsm.operator.numeric]: [310260]\n[gsm.sim.operator.alpha]: [T-Mobile]\n[gsm.sim.operator.iso-country]: [us]\n[gsm.sim.operator.numeric]: [310260]\n[gsm.sim.state]: [LOADED]\n[gsm.version.baseband]: [1.0.0.0]\n[gsm.version.ril-impl]: [android reference-ril 1.0]\n[hwservicemanager.ready]: [true]\n[init.svc.adbd]: [running]\n[init.svc.android-hardware-media-c2-goldfish-hal-1-0]: [running]\n[init.svc.apexd]: [stopped]\n[init.svc.apexd-bootstrap]: [stopped]\n[init.svc.apexd-snapshotde]: [stopped]\n[init.svc.art_boot]: [stopped]\n[init.svc.artd]: [running]\n[init.svc.audioserver]: [running]\n[init.svc.bootanim]: [stopped]\n[init.svc.boringssl_self_test64]: [stopped]\n[init.svc.boringssl_self_test64_vendor]: [stopped]\n[init.svc.boringssl_self_test_apex64]: [stopped]\n[init.svc.bpfloader]: [stopped]\n[init.svc.bt_vhci_forwarder]: [running]\n[init.svc.cameraserver]: [running]\n[init.svc.console]: [running]\n[init.svc.credstore]: [running]\n[init.svc.derive_classpath]: [stopped]\n[init.svc.derive_sdk]: [stopped]\n[init.svc.dhcpclient_wifi]: [running]\n[init.svc.dmesgd]: [stopped]\n[init.svc.drm]: [running]\n[init.svc.gatekeeperd]: [running]\n[init.svc.goldfish-logcat]: [running]\n[init.svc.gpu]: [running]\n[init.svc.heapprofd]: [stopped]\n[init.svc.hidl_memory]: [running]\n[init.svc.hwservicemanager]: [running]\n[init.svc.idmap2d]: [stopped]\n[init.svc.incidentd]: [running]\n[init.svc.installd]: [running]\n[init.svc.keystore2]: [running]\n[init.svc.lmkd]: [running]\n[init.svc.logd]: [running]\n[init.svc.logd-auditctl]: [stopped]\n[init.svc.logd-reinit]: [stopped]\n[init.svc.mdnsd]: [running]\n[init.svc.media]: [running]\n[init.svc.media.swcodec]: [running]\n[init.svc.mediadrm]: [running]\n[init.svc.mediaextractor]: [running]\n[init.svc.mediametrics]: [running]\n[init.svc.netd]: [running]\n[init.svc.neuralnetworks_hal_service_aidl_sample_all]: [running]\n[init.svc.neuralnetworks_hal_service_aidl_sample_limited]: [running]\n[init.svc.neuralnetworks_hal_service_shim_sample]: [running]\n[init.svc.odsign]: [stopped]\n[init.svc.prng_seeder]: [running]\n[init.svc.qemu-adb-keys]: [stopped]\n[init.svc.qemu-adb-setup]: [stopped]\n[init.svc.qemu-device-state]: [stopped]\n[init.svc.qemu-props]: [running]\n[init.svc.qemu-props-bootcomplete]: [stopped]\n[init.svc.ranchu-net]: [stopped]\n[init.svc.ranchu-setup]: [stopped]\n[init.svc.servicemanager]: [running]\n[init.svc.statsd]: [running]\n[init.svc.storaged]: [running]\n[init.svc.surfaceflinger]: [running]\n[init.svc.system_suspend]: [running]\n[init.svc.tombstoned]: [running]\n[init.svc.traced]: [running]\n[init.svc.traced_perf]: [stopped]\n[init.svc.traced_probes]: [running]\n[init.svc.ueventd]: [running]\n[init.svc.update_verifier_nonencrypted]: [stopped]\n[init.svc.usbd]: [stopped]\n[init.svc.vold]: [running]\n[init.svc.wificond]: [running]\n[init.svc.wpa_supplicant]: [running]\n[init.svc.zygote]: [running]\n[log.tag.APM_AudioPolicyManager]: [D]\n[log.tag.stats_log]: [I]\n[logd.logpersistd.enable]: [true]\n[logd.ready]: [true]\n[media.mediadrmservice.enable]: [true]\n[net.bt.name]: [Android]\n[odsign.key.done]: [1]\n[odsign.verification.done]: [1]\n[odsign.verification.success]: [1]\n[partition.system.verified]: [2]\n[partition.system.verified.check_at_most_once]: [0]\n[partition.system.verified.hash_alg]: [sha256]\n[partition.system.verified.root_digest]: [c2943f34b8bc3fc1810421483ba61eca027d9cfeae84bb6eb6d809bf16b2c8a2]\n[persist.debug.dalvik.vm.core_platform_api_policy]: [just-warn]\n[persist.device_config.nnapi_native.current_feature_level]: []\n[persist.device_config.nnapi_native.telemetry_enable]: []\n[persist.device_config.runtime_native.metrics.reporting-mods]: []\n[persist.device_config.runtime_native.metrics.reporting-mods-server]: []\n[persist.device_config.runtime_native.metrics.reporting-num-mods]: []\n[persist.device_config.runtime_native.metrics.reporting-num-mods-server]: []\n[persist.device_config.runtime_native.metrics.reporting-spec]: []\n[persist.device_config.runtime_native.metrics.reporting-spec-server]: []\n[persist.device_config.runtime_native.metrics.write-to-statsd]: []\n[persist.device_config.runtime_native.use_app_image_startup_cache]: []\n[persist.device_config.runtime_native_boot.disable_lock_profiling]: []\n[persist.device_config.runtime_native_boot.enable_uffd_gc_2]: []\n[persist.device_config.runtime_native_boot.force_disable_uffd_gc]: []\n[persist.device_config.runtime_native_boot.iorap_blacklisted_packages]: []\n[persist.device_config.runtime_native_boot.iorap_perfetto_enable]: []\n[persist.device_config.runtime_native_boot.iorap_readahead_enable]: []\n[persist.device_config.runtime_native_boot.iorapd_options]: []\n[persist.device_config.runtime_native_boot.use_generational_gc]: []\n[persist.logd.logpersistd]: []\n[persist.radio.is_vonr_enabled_0]: [false]\n[persist.sys.boot.reason]: []\n[persist.sys.boot.reason.history]: [reboot,1796762393\nreboot,1796760742\nreboot,1796758140\nreboot,shell,1796712626]\n[persist.sys.dalvik.vm.lib.2]: [libart.so]\n[persist.sys.disable_rescue]: [true]\n[persist.sys.displayinset.top]: [0]\n[persist.sys.fuse]: [true]\n[persist.sys.gps.lpp]: [2]\n[persist.sys.lmk.reportkills]: [true]\n[persist.sys.timezone]: [America/Sao_Paulo]\n[persist.sys.usb.config]: [adb]\n[persist.traced.enable]: [1]\n[persist.wm.extensions.enabled]: [true]\n[pm.dexopt.ab-ota]: [speed-profile]\n[pm.dexopt.bg-dexopt]: [speed-profile]\n[pm.dexopt.boot-after-mainline-update]: [verify]\n[pm.dexopt.boot-after-ota]: [verify]\n[pm.dexopt.cmdline]: [verify]\n[pm.dexopt.first-boot]: [verify]\n[pm.dexopt.inactive]: [verify]\n[pm.dexopt.install]: [speed-profile]\n[pm.dexopt.install-bulk]: [speed-profile]\n[pm.dexopt.install-bulk-downgraded]: [verify]\n[pm.dexopt.install-bulk-secondary]: [verify]\n[pm.dexopt.install-bulk-secondary-downgraded]: [extract]\n[pm.dexopt.install-fast]: [skip]\n[pm.dexopt.post-boot]: [extract]\n[pm.dexopt.shared]: [speed]\n[qemu.sf.lcd_density]: [420]\n[remote_provisioning.enable_rkpd]: [true]\n[remote_provisioning.hostname]: [remoteprovisioning.googleapis.com]\n[ro.actionable_compatible_property.enabled]: [true]\n[ro.adb.secure]: [1]\n[ro.allow.mock.location]: [0]\n[ro.apex.updatable]: [true]\n[ro.baseband]: [unknown]\n[ro.board.platform]: []\n[ro.boot.avb_version]: [1.2]\n[ro.boot.boot_devices]: [pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0]\n[ro.boot.bootreason]: [reboot]\n[ro.boot.dalvik.vm.heapsize]: [576m]\n[ro.boot.debug.hwui.renderer]: [skiagl]\n[ro.boot.debug.sf.nobootanimation]: [1]\n[ro.boot.dynamic_partitions]: [true]\n[ro.boot.hardware]: [ranchu]\n[ro.boot.hardware.gltransport]: [pipe]\n[ro.boot.hardware.vulkan]: [ranchu]\n[ro.boot.logcat]: [*:V]\n[ro.boot.opengles.version]: [196608]\n[ro.boot.qemu]: [1]\n[ro.boot.qemu.avd_name]: [device-lab-api34]\n[ro.boot.qemu.camera_hq_edge_processing]: [0]\n[ro.boot.qemu.camera_protocol_ver]: [1]\n[ro.boot.qemu.cpuvulkan.version]: [4206592]\n[ro.boot.qemu.gltransport.drawFlushInterval]: [800]\n[ro.boot.qemu.gltransport.name]: [pipe]\n[ro.boot.qemu.hwcodec.avcdec]: [2]\n[ro.boot.qemu.hwcodec.hevcdec]: [2]\n[ro.boot.qemu.hwcodec.vpxdec]: [2]\n[ro.boot.qemu.settings.system.screen_off_timeout]: [2147483647]\n[ro.boot.qemu.skin]: [1080x2400]\n[ro.boot.qemu.virtiowifi]: [1]\n[ro.boot.qemu.vsync]: [60]\n[ro.boot.serialno]: [EMULATOR37X3X10X0]\n[ro.boot.vbmeta.digest]: [451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3]\n[ro.boot.vbmeta.hash_alg]: [sha256]\n[ro.boot.vbmeta.size]: [6656]\n[ro.boot.veritymode]: [enforcing]\n[ro.bootimage.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.bootimage.build.date.utc]: [1720722121]\n[ro.bootimage.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.bootimage.build.id]: [UE1A.230829.050]\n[ro.bootimage.build.tags]: [dev-keys]\n[ro.bootimage.build.type]: [userdebug]\n[ro.bootimage.build.version.incremental]: [12077443]\n[ro.bootimage.build.version.release]: [14]\n[ro.bootimage.build.version.release_or_codename]: [14]\n[ro.bootimage.build.version.sdk]: [34]\n[ro.bootloader]: [unknown]\n[ro.bootmode]: [unknown]\n[ro.build.ab_update]: [false]\n[ro.build.characteristics]: [emulator]\n[ro.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.build.date.utc]: [1720722121]\n[ro.build.description]: [sdk_gphone64_x86_64-userdebug 14 UE1A.230829.050 12077443 dev-keys]\n[ro.build.display.id]: [sdk_gphone64_x86_64-userdebug 14 UE1A.230829.050 12077443 dev-keys]\n[ro.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.build.flavor]: [sdk_gphone64_x86_64-userdebug]\n[ro.build.host]: [r-d3d21742fc70d910-jcvw]\n[ro.build.id]: [UE1A.230829.050]\n[ro.build.product]: [emu64xa]\n[ro.build.tags]: [dev-keys]\n[ro.build.type]: [userdebug]\n[ro.build.user]: [android-build]\n[ro.build.version.all_codenames]: [REL]\n[ro.build.version.base_os]: []\n[ro.build.version.codename]: [REL]\n[ro.build.version.incremental]: [12077443]\n[ro.build.version.known_codenames]: [Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake]\n[ro.build.version.min_supported_target_sdk]: [28]\n[ro.build.version.preview_sdk]: [0]\n[ro.build.version.preview_sdk_fingerprint]: [REL]\n[ro.build.version.release]: [14]\n[ro.build.version.release_or_codename]: [14]\n[ro.build.version.release_or_preview_display]: [14]\n[ro.build.version.sdk]: [34]\n[ro.build.version.security_patch]: [2023-09-05]\n[ro.carrier]: [unknown]\n[ro.com.android.dataroaming]: [true]\n[ro.com.google.acsa]: [true]\n[ro.com.google.locationfeatures]: [1]\n[ro.config.alarm_alert]: [Alarm_Classic.ogg]\n[ro.config.notification_sound]: [pixiedust.ogg]\n[ro.config.ringtone]: [Ring_Synth_04.ogg]\n[ro.control_privapp_permissions]: [enforce]\n[ro.cp_system_other_odex]: [0]\n[ro.cpuvulkan.version]: [4206592]\n[ro.crypto.dm_default_key.options_format.version]: [2]\n[ro.crypto.metadata.enabled]: [true]\n[ro.crypto.state]: [encrypted]\n[ro.crypto.type]: [file]\n[ro.crypto.uses_fs_ioc_add_encryption_key]: [true]\n[ro.crypto.volume.filenames_mode]: [aes-256-cts]\n[ro.dalvik.vm.enable_uffd_gc]: [false]\n[ro.dalvik.vm.isa.arm]: [x86]\n[ro.dalvik.vm.isa.arm64]: [x86_64]\n[ro.dalvik.vm.native.bridge]: [libndk_translation.so]\n[ro.debuggable]: [1]\n[ro.enable.native.bridge.exec]: [1]\n[ro.force.debuggable]: [0]\n[ro.fuse.bpf.is_running]: [true]\n[ro.hardware]: [ranchu]\n[ro.hardware.egl]: [emulation]\n[ro.hardware.gralloc]: [ranchu]\n[ro.hardware.power]: [ranchu]\n[ro.hardware.vulkan]: [ranchu]\n[ro.hwui.use_vulkan]: []\n[ro.kernel.qemu]: [1]\n[ro.kernel.version]: [6.1]\n[ro.logd.kernel]: [true]\n[ro.logd.size]: [1M]\n[ro.logd.size.stats]: [64K]\n[ro.monkey]: [1]\n[ro.ndk_translation.flags]: [accurate-sigsegv]\n[ro.ndk_translation.version]: [0.2.3]\n[ro.nnapi.extensions.deny_on_product]: [true]\n[ro.odm.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.odm.build.date.utc]: [1720722121]\n[ro.odm.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.odm.build.version.incremental]: [12077443]\n[ro.opengles.version]: [196608]\n[ro.organization_owned]: [false]\n[ro.postinstall.fstab.prefix]: [/system]\n[ro.product.board]: [goldfish_x86_64]\n[ro.product.bootimage.brand]: [google]\n[ro.product.bootimage.device]: [emu64xa]\n[ro.product.bootimage.manufacturer]: [Google]\n[ro.product.bootimage.model]: [sdk_gphone64_x86_64]\n[ro.product.bootimage.name]: [sdk_gphone64_x86_64]\n[ro.product.brand]: [google]\n[ro.product.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.product.build.date.utc]: [1720722121]\n[ro.product.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.product.build.id]: [UE1A.230829.050]\n[ro.product.build.tags]: [dev-keys]\n[ro.product.build.type]: [userdebug]\n[ro.product.build.version.incremental]: [12077443]\n[ro.product.build.version.release]: [14]\n[ro.product.build.version.release_or_codename]: [14]\n[ro.product.build.version.sdk]: [34]\n[ro.product.cpu.abi]: [x86_64]\n[ro.product.cpu.abilist]: [x86_64,arm64-v8a]\n[ro.product.cpu.abilist32]: []\n[ro.product.cpu.abilist64]: [x86_64,arm64-v8a]\n[ro.product.cpu.pagesize.max]: [65536]\n[ro.product.device]: [emu64xa]\n[ro.product.first_api_level]: [34]\n[ro.product.locale]: [en-US]\n[ro.product.manufacturer]: [Google]\n[ro.product.model]: [sdk_gphone64_x86_64]\n[ro.product.name]: [sdk_gphone64_x86_64]\n[ro.product.odm.brand]: [google]\n[ro.product.odm.device]: [emu64xa]\n[ro.product.odm.manufacturer]: [Google]\n[ro.product.odm.model]: [sdk_gphone64_x86_64]\n[ro.product.odm.name]: [sdk_gphone64_x86_64]\n[ro.product.product.brand]: [google]\n[ro.product.product.device]: [emu64xa]\n[ro.product.product.manufacturer]: [Google]\n[ro.product.product.model]: [sdk_gphone64_x86_64]\n[ro.product.product.name]: [sdk_gphone64_x86_64]\n[ro.product.system.brand]: [google]\n[ro.product.system.device]: [generic]\n[ro.product.system.manufacturer]: [Google]\n[ro.product.system.model]: [mainline]\n[ro.product.system.name]: [mainline]\n[ro.product.system_dlkm.brand]: [google]\n[ro.product.system_dlkm.device]: [emu64xa]\n[ro.product.system_dlkm.manufacturer]: [Google]\n[ro.product.system_dlkm.model]: [sdk_gphone64_x86_64]\n[ro.product.system_dlkm.name]: [sdk_gphone64_x86_64]\n[ro.product.system_ext.brand]: [google]\n[ro.product.system_ext.device]: [emu64xa]\n[ro.product.system_ext.manufacturer]: [Google]\n[ro.product.system_ext.model]: [sdk_gphone64_x86_64]\n[ro.product.system_ext.name]: [sdk_gphone64_x86_64]\n[ro.product.vendor.brand]: [google]\n[ro.product.vendor.device]: [emu64xa]\n[ro.product.vendor.manufacturer]: [Google]\n[ro.product.vendor.model]: [sdk_gphone64_x86_64]\n[ro.product.vendor.name]: [sdk_gphone64_x86_64]\n[ro.product.vendor_dlkm.brand]: [google]\n[ro.product.vendor_dlkm.device]: [emu64xa]\n[ro.product.vendor_dlkm.manufacturer]: [Google]\n[ro.product.vendor_dlkm.model]: [sdk_gphone64_x86_64]\n[ro.product.vendor_dlkm.name]: [sdk_gphone64_x86_64]\n[ro.product.vndk.version]: [34]\n[ro.property_service.version]: [2]\n[ro.revision]: [0]\n[ro.secure]: [1]\n[ro.serialno]: [EMULATOR37X3X10X0]\n[ro.setupwizard.mode]: [DISABLED]\n[ro.soc.manufacturer]: [AOSP]\n[ro.soc.model]: [ranchu]\n[ro.surface_flinger.has_HDR_display]: [false]\n[ro.surface_flinger.has_wide_color_display]: [false]\n[ro.surface_flinger.protected_contents]: [false]\n[ro.surface_flinger.supports_background_blur]: [1]\n[ro.surface_flinger.use_color_management]: [false]\n[ro.system.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.system.build.date.utc]: [1720722121]\n[ro.system.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.system.build.id]: [UE1A.230829.050]\n[ro.system.build.tags]: [dev-keys]\n[ro.system.build.type]: [userdebug]\n[ro.system.build.version.incremental]: [12077443]\n[ro.system.build.version.release]: [14]\n[ro.system.build.version.release_or_codename]: [14]\n[ro.system.build.version.sdk]: [34]\n[ro.system.product.cpu.abilist]: [x86_64,arm64-v8a]\n[ro.system.product.cpu.abilist32]: []\n[ro.system.product.cpu.abilist64]: [x86_64,arm64-v8a]\n[ro.system_dlkm.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.system_dlkm.build.date.utc]: [1720722121]\n[ro.system_dlkm.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.system_dlkm.build.id]: [UE1A.230829.050]\n[ro.system_dlkm.build.tags]: [dev-keys]\n[ro.system_dlkm.build.type]: [userdebug]\n[ro.system_dlkm.build.version.incremental]: [12077443]\n[ro.system_dlkm.build.version.release]: [14]\n[ro.system_dlkm.build.version.release_or_codename]: [14]\n[ro.system_dlkm.build.version.sdk]: [34]\n[ro.system_ext.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.system_ext.build.date.utc]: [1720722121]\n[ro.system_ext.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.system_ext.build.id]: [UE1A.230829.050]\n[ro.system_ext.build.tags]: [dev-keys]\n[ro.system_ext.build.type]: [userdebug]\n[ro.system_ext.build.version.incremental]: [12077443]\n[ro.system_ext.build.version.release]: [14]\n[ro.system_ext.build.version.release_or_codename]: [14]\n[ro.system_ext.build.version.sdk]: [34]\n[ro.test_harness]: [1]\n[ro.treble.enabled]: [true]\n[ro.vendor.api_level]: [34]\n[ro.vendor.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.vendor.build.date.utc]: [1720722121]\n[ro.vendor.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.vendor.build.id]: [UE1A.230829.050]\n[ro.vendor.build.security_patch]: [2023-09-05]\n[ro.vendor.build.tags]: [dev-keys]\n[ro.vendor.build.type]: [userdebug]\n[ro.vendor.build.version.incremental]: [12077443]\n[ro.vendor.build.version.release]: [14]\n[ro.vendor.build.version.release_or_codename]: [14]\n[ro.vendor.build.version.sdk]: [34]\n[ro.vendor.product.cpu.abilist]: [x86_64,arm64-v8a]\n[ro.vendor.product.cpu.abilist32]: []\n[ro.vendor.product.cpu.abilist64]: [x86_64,arm64-v8a]\n[ro.vendor_dlkm.build.date]: [Thu Jul 11 18:22:01 UTC 2024]\n[ro.vendor_dlkm.build.date.utc]: [1720722121]\n[ro.vendor_dlkm.build.fingerprint]: [google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys]\n[ro.vendor_dlkm.build.id]: [UE1A.230829.050]\n[ro.vendor_dlkm.build.tags]: [dev-keys]\n[ro.vendor_dlkm.build.type]: [userdebug]\n[ro.vendor_dlkm.build.version.incremental]: [12077443]\n[ro.vendor_dlkm.build.version.release]: [14]\n[ro.vendor_dlkm.build.version.release_or_codename]: [14]\n[ro.vendor_dlkm.build.version.sdk]: [34]\n[ro.vndk.version]: [34]\n[ro.wifi.channels]: []\n[ro.zygote]: [zygote64]\n[ro.zygote.disable_gl_preload]: [1]\n[security.perf_harden]: [1]\n[selinux.restorecon_recursive]: [/data/misc_ce/0]\n[service.adb.root]: [0]\n[service.sf.present_timestamp]: [0]\n[servicemanager.ready]: [true]\n[setupwizard.feature.deferred_setup_notification]: [false]\n[setupwizard.feature.deferred_setup_suggestion]: [false]\n[sys.boot.reason]: [reboot]\n[sys.boot.reason.last]: [reboot]\n[sys.boot_completed]: [1]\n[sys.boot_mitigation_count]: [0]\n[sys.boot_mitigation_start]: [7356912]\n[sys.bootstat.first_boot_completed]: [1]\n[sys.fuse.transcode_enabled]: [true]\n[sys.init.perf_lsm_hooks]: [1]\n[sys.rescue_boot_count]: [1]\n[sys.rescue_boot_start]: [7356912]\n[sys.sysctl.extra_free_kbytes]: [30375]\n[sys.system_server.start_count]: [7]\n[sys.system_server.start_elapsed]: [7356157]\n[sys.system_server.start_uptime]: [7356157]\n[sys.usb.config]: [adb]\n[sys.usb.configfs]: [0]\n[sys.usb.controller]: [dummy_udc.0]\n[sys.usb.state]: [adb]\n[sys.use_memfd]: [false]\n[sys.user.0.ce_available]: [true]\n[sys.wifitracing.started]: [1]\n[vendor.qemu.sf.fake_camera]: [none]\n[vendor.qemu.vport.bluetooth]: [/dev/vport7p2]\n[vendor.qemu.vport.modem]: [/dev/vport8p1]\n[vold.has_adoptable]: [1]\n[vold.has_compress]: [0]\n[vold.has_quota]: [1]\n[vold.has_reserved]: [1]",
+    "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 6\nmodel\t\t: 6\nmodel name\t: Android virtual processor\nstepping\t: 3\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 0.001\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 0\ncpu cores\t: 4\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx lm nopl cpuid tsc_known_freq pni pclmulqdq ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes xsave avx f16c hypervisor lahf_lm cmp_legacy abm 3dnowprefetch vmmcall\nbugs\t\t: fxsave_leak sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass\nbogomips\t: 4192.14\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 6\nmodel\t\t: 6\nmodel name\t: Android virtual processor\nstepping\t: 3\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 0.001\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 1\ncpu cores\t: 4\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx lm nopl cpuid tsc_known_freq pni pclmulqdq ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes xsave avx f16c hypervisor lahf_lm cmp_legacy abm 3dnowprefetch vmmcall\nbugs\t\t: fxsave_leak sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass\nbogomips\t: 4192.14\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 6\nmodel\t\t: 6\nmodel name\t: Android virtual processor\nstepping\t: 3\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 0.001\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 2\ncpu cores\t: 4\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx lm nopl cpuid tsc_known_freq pni pclmulqdq ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes xsave avx f16c hypervisor lahf_lm cmp_legacy abm 3dnowprefetch vmmcall\nbugs\t\t: fxsave_leak sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass\nbogomips\t: 4192.14\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 6\nmodel\t\t: 6\nmodel name\t: Android virtual processor\nstepping\t: 3\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 0.001\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 4\ncore id\t\t: 3\ncpu cores\t: 4\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx lm nopl cpuid tsc_known_freq pni pclmulqdq ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes xsave avx f16c hypervisor lahf_lm cmp_legacy abm 3dnowprefetch vmmcall\nbugs\t\t: fxsave_leak sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass\nbogomips\t: 4192.14\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 48 bits virtual\npower management:\n",
+    "version": "Linux version 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 (anthony@anthony-0) (Debian clang version 17.0.6 (++20231208085813+6009708b4367-1~exp1~20231208085906.81), Debian LLD 17.0.6) #2 SMP PREEMPT Tue Dec  8 02:58:55 -03 2026",
+    "meminfo": "MemTotal:        2530348 kB\nMemFree:          199292 kB\nMemAvailable:    1039556 kB\nBuffers:            4416 kB\nCached:          1076332 kB\nSwapCached:         5608 kB\nActive:          1697208 kB\nInactive:         104420 kB\nActive(anon):     693380 kB\nInactive(anon):    84800 kB\nActive(file):    1003828 kB\nInactive(file):    19620 kB\nUnevictable:        4116 kB\nMlocked:            4116 kB\nSwapTotal:       1897756 kB\nSwapFree:        1410332 kB\nDirty:              2172 kB\nWriteback:             0 kB\nAnonPages:        721904 kB\nMapped:           897164 kB\nShmem:             54144 kB\nKReclaimable:      62828 kB\nSlab:             190592 kB\nSReclaimable:      62828 kB\nSUnreclaim:       127764 kB\nKernelStack:       43216 kB\nPageTables:        98308 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     3162928 kB\nCommitted_AS:   58232096 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       65852 kB\nVmallocChunk:          0 kB\nPercpu:             4848 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nDirectMap4k:       48984 kB\nDirectMap2M:     2572288 kB",
+    "cpu_lists": "0-3\n0-3\n0-3",
+    "cpufreq_policies": "== /sys/devices/system/cpu/cpufreq/policy0\n-- related_cpus\n0\n-- cpuinfo_min_freq\n1\n-- cpuinfo_max_freq\n2\n-- scaling_driver\ndummy\n-- cpuinfo_cur_freq\ncat: /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_cur_freq: Permission denied\n== /sys/devices/system/cpu/cpufreq/policy1\n-- related_cpus\n1\n-- cpuinfo_min_freq\n1\n-- cpuinfo_max_freq\n2\n-- scaling_driver\ndummy\n-- cpuinfo_cur_freq\ncat: /sys/devices/system/cpu/cpufreq/policy1/cpuinfo_cur_freq: Permission denied\n== /sys/devices/system/cpu/cpufreq/policy2\n-- related_cpus\n2\n-- cpuinfo_min_freq\n1\n-- cpuinfo_max_freq\n2\n-- scaling_driver\ndummy\n-- cpuinfo_cur_freq\ncat: /sys/devices/system/cpu/cpufreq/policy2/cpuinfo_cur_freq: Permission denied\n== /sys/devices/system/cpu/cpufreq/policy3\n-- related_cpus\n3\n-- cpuinfo_min_freq\n1\n-- cpuinfo_max_freq\n2\n-- scaling_driver\ndummy\n-- cpuinfo_cur_freq\ncat: /sys/devices/system/cpu/cpufreq/policy3/cpuinfo_cur_freq: Permission denied",
+    "input_devices": "cat: /proc/bus/input/devices: Permission denied",
+    "asound_cards": "cat: /proc/asound/cards: Permission denied",
+    "dumpsys": {
+      "sensorservice": "Captured at: 19:46:44.580\nSensor Device:\nTotal 12 h/w sensors, 12 running 0 disabled clients:\n0x00000000) active-count = 2; sampling_period(ms) = {66.7, 200.0}, selected = 66.67 ms; batching_period(ms) = {100.0, 2000.0}, selected = 100.00 ms\nSensor List:\n0000000000) Goldfish 3-axis Accelerometer | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000050\n\tcontinuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, \n0x00000001) Goldfish 3-axis Gyroscope | The Android Open Source Project | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000050\n\tcontinuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, \n0x00000002) Goldfish 3-axis Magnetic field sensor | The Android Open Source Project | ver: 1 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000010\n\tcontinuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, \n0x00000003) Goldfish Orientation sensor | The Android Open Source Project | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000010\n\tcontinuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, \n0x00000004) Goldfish Ambient Temperature sensor | The Android Open Source Project | ver: 1 | type: android.sensor.ambient_temperature(13) | perm: n/a | flags: 0x00000012\n\ton-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, \n0x00000005) Goldfish Proximity sensor | The Android Open Source Project | ver: 1 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000013\n\ton-change | maxDelay=0us | minDelay=0us | no batching | wakeUp | data-injection, \n0x00000006) Goldfish Light sensor     | The Android Open Source Project | ver: 1 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000012\n\ton-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, \n0x00000007) Goldfish Pressure sensor  | The Android Open Source Project | ver: 1 | type: android.sensor.pressure(6) | perm: n/a | flags: 0x00000010\n\tcontinuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, \n0x00000008) Goldfish Humidity sensor  | The Android Open Source Project | ver: 1 | type: android.sensor.relative_humidity(12) | perm: n/a | flags: 0x00000012\n\ton-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, \n0x00000009) Goldfish 3-axis Magnetic field sensor (uncalibrated) | The Android Open Source Project | ver: 1 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000010\n\tcontinuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, \n0x0000000a) Goldfish 3-axis Gyroscope (uncalibrated) | The Android Open Source Project | ver: 1 | type: android.sensor.gyroscope_uncalibrated(16) | perm: n/a | flags: 0x00000010\n\tcontinuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, \n0x00000011) Goldfish 3-axis Accelerometer Uncalibrated | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000050\n\tcontinuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, \n0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000\n\tcontinuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | \n0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000\n\tcontinuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | \n0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000\n\tcontinuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | \n0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000\n\tcontinuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | \n0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000\n\tcontinuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | \n0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000\n\tcontinuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | \n0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000\n\tcontinuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | \n0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000\n\tcontinuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | \nFusion States:\n9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0.677317, -6.32262e-06, 0.00020851, 0.735691 > (1), b=< 3.55687e-10, 4.43182e-10, 4.19295e-10 >\ngame fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0.595443, -0.322795, -0.35043, 0.646877 > (1), b=< 0, 0, 0 >\ngeomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >\nRecent Sensor events:\nRotation Vector Sensor: last 10 events\n\t 1 (ts=7377.765606247, wall=19:42:41.656) 0.68, 0.00, 0.00, 0.74, 0.00, \n\t 2 (ts=7377.785606247, wall=19:42:41.676) 0.68, 0.00, 0.00, 0.74, 0.00, \n\t 3 (ts=7377.805606247, wall=19:42:41.696) 0.68, 0.00, 0.00, 0.74, 0.00, \n\t 4 (ts=7377.825606247, wall=19:42:41.716) 0.68, -0.00, 0.00, 0.74, 0.00, \n\t 5 (ts=7377.845606247, wall=19:42:41.736) 0.68, -0.00, 0.00, 0.74, 0.00, \n\t 6 (ts=7377.865606247, wall=19:42:41.756) 0.68, -0.00, 0.00, 0.74, 0.00, \n\t 7 (ts=7377.885606247, wall=19:42:41.776) 0.68, -0.00, 0.00, 0.74, 0.00, \n\t 8 (ts=7377.905606247, wall=19:42:41.796) 0.68, -0.00, 0.00, 0.74, 0.00, \n\t 9 (ts=7377.925606247, wall=19:42:41.816) 0.68, -0.00, 0.00, 0.74, 0.00, \n\t10 (ts=7377.945606247, wall=19:42:41.836) 0.68, -0.00, 0.00, 0.74, 0.00, \nGoldfish 3-axis Gyroscope (uncalibrated): last 10 events\n\t 1 (ts=7377.934661584, wall=19:42:41.825) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, \n\t 2 (ts=7377.939661584, wall=19:42:41.830) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, \n\t 3 (ts=7377.944661584, wall=19:42:41.835) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, \n\t 4 (ts=7377.949661584, wall=19:42:41.840) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, \n\t 5 (ts=7502.494137182, wall=19:44:46.385) 0.00, 0.00, 0.00, 0.00, -0.00, 0.00, \n\t 6 (ts=7502.499137182, wall=19:44:46.390) 0.00, 0.00, 0.00, -0.00, -0.00, -0.00, \n\t 7 (ts=7502.504137182, wall=19:44:46.395) 0.00, 0.00, 0.00, -0.00, -0.00, -0.00, \n\t 8 (ts=7607.752780105, wall=19:46:31.643) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, \n\t 9 (ts=7607.757780105, wall=19:46:31.648) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, \n\t10 (ts=7607.762780105, wall=19:46:31.653) 0.00, 0.00, 0.00, -0.00, 0.00, -0.00, \nGoldfish Pressure sensor: last 10 events\n\t 1 (ts=7373.640576624, wall=19:42:37.531) 1013.25, 0.00, 0.00, \n\t 2 (ts=7373.740576624, wall=19:42:37.631) 1013.25, 0.00, 0.00, \n\t 3 (ts=7373.840576624, wall=19:42:37.732) 1013.25, 0.00, 0.00, \n\t 4 (ts=7373.940576624, wall=19:42:37.831) 1013.25, 0.00, 0.00, \n\t 5 (ts=7374.040576624, wall=19:42:37.931) 1013.25, 0.00, 0.00, \n\t 6 (ts=7374.140576624, wall=19:42:38.031) 1013.25, 0.00, 0.00, \n\t 7 (ts=7374.240576624, wall=19:42:38.131) 1013.25, 0.00, 0.00, \n\t 8 (ts=7374.340576624, wall=19:42:38.231) 1013.25, 0.00, 0.00, \n\t 9 (ts=7374.440576624, wall=19:42:38.331) 1013.25, 0.00, 0.00, \n\t10 (ts=7374.540576624, wall=19:42:38.431) 1013.25, 0.00, 0.00, \nLinear Acceleration Sensor: last 10 events\n\t 1 (ts=7377.765606247, wall=19:42:41.656) -0.00, 0.00, 0.00, \n\t 2 (ts=7377.785606247, wall=19:42:41.676) -0.00, 0.00, 0.00, \n\t 3 (ts=7377.805606247, wall=19:42:41.696) -0.00, 0.00, 0.00, \n\t 4 (ts=7377.825606247, wall=19:42:41.716) -0.00, 0.00, 0.00, \n\t 5 (ts=7377.845606247, wall=19:42:41.736) -0.00, 0.00, 0.00, \n\t 6 (ts=7377.865606247, wall=19:42:41.756) -0.00, 0.00, 0.00, \n\t 7 (ts=7377.885606247, wall=19:42:41.776) -0.00, 0.00, 0.00, \n\t 8 (ts=7377.905606247, wall=19:42:41.796) -0.00, 0.00, 0.00, \n\t 9 (ts=7377.925606247, wall=19:42:41.816) -0.00, 0.00, 0.00, \n\t10 (ts=7377.945606247, wall=19:42:41.836) -0.00, 0.00, 0.00, \nGoldfish 3-axis Magnetic field sensor: last 10 events\n\t 1 (ts=7377.872273821, wall=19:42:41.763) 0.00, 9.88, -47.75, \n\t 2 (ts=7377.882273821, wall=19:42:41.773) 0.00, 9.88, -47.75, \n\t 3 (ts=7377.892273821, wall=19:42:41.783) 0.00, 9.88, -47.75, \n\t 4 (ts=7377.902273821, wall=19:42:41.793) 0.00, 9.88, -47.75, \n\t 5 (ts=7377.912273821, wall=19:42:41.803) 0.00, 9.88, -47.75, \n\t 6 (ts=7377.922273821, wall=19:42:41.813) 0.00, 9.88, -47.75, \n\t 7 (ts=7377.932273821, wall=19:42:41.823) 0.00, 9.88, -47.75, \n\t 8 (ts=7377.942273821, wall=19:42:41.833) 0.00, 9.88, -47.75, \n\t 9 (ts=7502.499798949, wall=19:44:46.390) 0.00, 9.88, -47.75, \n\t10 (ts=7607.759136322, wall=19:46:31.650) 0.00, 9.88, -47.75, \nGoldfish 3-axis Accelerometer: last 50 events\n\t 1 (ts=7617.386803247, wall=19:46:41.277) 0.00, 9.78, 0.81, \n\t 2 (ts=7617.453470247, wall=19:46:41.344) 0.00, 9.78, 0.81, \n\t 3 (ts=7617.520137247, wall=19:46:41.411) 0.00, 9.78, 0.81, \n\t 4 (ts=7617.586804247, wall=19:46:41.477) 0.00, 9.78, 0.81, \n\t 5 (ts=7617.653471247, wall=19:46:41.544) 0.00, 9.78, 0.81, \n\t 6 (ts=7617.720138247, wall=19:46:41.611) 0.00, 9.78, 0.81, \n\t 7 (ts=7617.786805247, wall=19:46:41.677) 0.00, 9.78, 0.81, \n\t 8 (ts=7617.853472247, wall=19:46:41.746) 0.00, 9.78, 0.81, \n\t 9 (ts=7617.920139247, wall=19:46:41.813) 0.00, 9.78, 0.81, \n\t10 (ts=7617.986806247, wall=19:46:41.878) 0.00, 9.78, 0.81, \n\t11 (ts=7618.053473247, wall=19:46:41.944) 0.00, 9.78, 0.81, \n\t12 (ts=7618.120140247, wall=19:46:42.011) 0.00, 9.78, 0.81, \n\t13 (ts=7618.186807247, wall=19:46:42.078) 0.00, 9.78, 0.81, \n\t14 (ts=7618.253474247, wall=19:46:42.146) 0.00, 9.78, 0.81, \n\t15 (ts=7618.320141247, wall=19:46:42.211) 0.00, 9.78, 0.81, \n\t16 (ts=7618.386808247, wall=19:46:42.277) 0.00, 9.78, 0.81, \n\t17 (ts=7618.453475247, wall=19:46:42.344) 0.00, 9.78, 0.81, \n\t18 (ts=7618.520142247, wall=19:46:42.412) 0.00, 9.78, 0.81, \n\t19 (ts=7618.586809247, wall=19:46:42.477) 0.00, 9.78, 0.81, \n\t20 (ts=7618.653476247, wall=19:46:42.544) 0.00, 9.78, 0.81, \n\t21 (ts=7618.720143247, wall=19:46:42.611) 0.00, 9.78, 0.81, \n\t22 (ts=7618.786810247, wall=19:46:42.684) 0.00, 9.78, 0.81, \n\t23 (ts=7618.853477247, wall=19:46:42.744) 0.00, 9.78, 0.81, \n\t24 (ts=7618.920144247, wall=19:46:42.811) 0.00, 9.78, 0.81, \n\t25 (ts=7618.986811247, wall=19:46:42.881) 0.00, 9.78, 0.81, \n\t26 (ts=7619.053478247, wall=19:46:42.946) 0.00, 9.78, 0.81, \n\t27 (ts=7619.120145247, wall=19:46:43.017) 0.00, 9.78, 0.81, \n\t28 (ts=7619.186812247, wall=19:46:43.086) 0.00, 9.78, 0.81, \n\t29 (ts=7619.253479247, wall=19:46:43.144) 0.00, 9.78, 0.81, \n\t30 (ts=7619.320146247, wall=19:46:43.211) 0.00, 9.78, 0.81, \n\t31 (ts=7619.386813247, wall=19:46:43.281) 0.00, 9.78, 0.81, \n\t32 (ts=7619.453480247, wall=19:46:43.344) 0.00, 9.78, 0.81, \n\t33 (ts=7619.520147247, wall=19:46:43.413) 0.00, 9.78, 0.81, \n\t34 (ts=7619.586814247, wall=19:46:43.477) 0.00, 9.78, 0.81, \n\t35 (ts=7619.653481247, wall=19:46:43.545) 0.00, 9.78, 0.81, \n\t36 (ts=7619.720148247, wall=19:46:43.611) 0.00, 9.78, 0.81, \n\t37 (ts=7619.786815247, wall=19:46:43.678) 0.00, 9.78, 0.81, \n\t38 (ts=7619.853482247, wall=19:46:43.746) 0.00, 9.78, 0.81, \n\t39 (ts=7619.920149247, wall=19:46:43.811) 0.00, 9.78, 0.81, \n\t40 (ts=7619.986816247, wall=19:46:43.878) 0.00, 9.78, 0.81, \n\t41 (ts=7620.053483247, wall=19:46:43.947) 0.00, 9.78, 0.81, \n\t42 (ts=7620.120150247, wall=19:46:44.014) 0.00, 9.78, 0.81, \n\t43 (ts=7620.186817247, wall=19:46:44.077) 0.00, 9.78, 0.81, \n\t44 (ts=7620.253484247, wall=19:46:44.147) 0.00, 9.78, 0.81, \n\t45 (ts=7620.320151247, wall=19:46:44.214) 0.00, 9.78, 0.81, \n\t46 (ts=7620.386818247, wall=19:46:44.282) 0.00, 9.78, 0.81, \n\t47 (ts=7620.453485247, wall=19:46:44.344) 0.00, 9.78, 0.81, \n\t48 (ts=7620.520152247, wall=19:46:44.413) 0.00, 9.78, 0.81, \n\t49 (ts=7620.586819247, wall=19:46:44.477) 0.00, 9.78, 0.81, \n\t50 (ts=7620.653486247, wall=19:46:44.546) 0.00, 9.78, 0.81, \nActive sensors:\nGoldfish 3-axis Accelerometer (handle=0x00000000, connections=2)\nSocket Buffer size = 39 events\nWakeLock Status: not held \nMode : NORMAL\nSensor Privacy: disabled\n2 active connections\nConnection Number: 0 \n\tOperating Mode: NORMAL\n\t com.android.server.wm.WindowOrientationListener | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0\n\t Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 \nConnection Number: 1 \n\tOperating Mode: NORMAL\n\t com.android.server.power.FaceDownDetector | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0\n\t Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 \n0 direct connections\nPrevious Registrations:\n19:46:31 - 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:46:31 - 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:46:31 + 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:46:31 + 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:44:46 - 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:44:46 - 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:44:46 + 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:44:46 + 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:41 - 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:41 - 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:41 - 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:41 - 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:41 + 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:41 + 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:40 + 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:40 + 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:40 - 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:40 - 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:40 + 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:40 + 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:38 - 0x00000007 pid=12098 uid=10128 package=com.google.android.location.fused.PressureProvider\n19:42:37 - 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:37 - 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:37 + 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:37 + 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:36 + 0x00000007 pid=12098 uid=10128 package=com.google.android.location.fused.PressureProvider samplingPeriod=100000us batchingPeriod=0us\n19:42:35 - 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:35 - 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b\n19:42:34 + 0x5f726f76 pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:34 + 0x5f6c696e pid=13577 uid=10128 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us\n19:42:32 - 0x00000007 pid=12098 uid=10128 package=com.google.android.location.fused.PressureProvider\n19:42:29 + 0x00000007 pid=12098 uid=10128 package=com.google.android.location.fused.PressureProvider samplingPeriod=100000us batchingPeriod=0us\n19:42:24 + 0x00000000 pid=11323 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=100000us\n19:42:21 + 0x00000000 pid=11323 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us",
+      "display": "DISPLAY MANAGER (dumpsys display)\n  mSafeMode=false\n  mPendingTraversal=false\n  mViewports=[DisplayViewport{type=INTERNAL, valid=true, isActive=true, displayId=0, uniqueId='local:4619827259835644672', physicalPort=0, orientation=0, logicalFrame=Rect(0, 0 - 1080, 2400), physicalFrame=Rect(0, 0 - 1080, 2400), deviceWidth=1080, deviceHeight=2400}]\n  mDefaultDisplayDefaultColorMode=0\n  mWifiDisplayScanRequestCount=0\n  mStableDisplaySize=Point(1080, 2400)\n  mMinimumBrightnessCurve=[(0.0, 0.0), (2000.0, 50.0), (4000.0, 90.0)]\n\n  mHdrConversionMode=HdrConversionMode{ConversionMode=HDR_CONVERSION_SYSTEM, PreferredHdrOutputType=HDR_TYPE_INVALID}\n\nDisplay States: size=1\n  Display Id=0\n  Display State=ON\n  Display Brightness=0.3976378\n  Display SdrBrightness=0.3976378\n\nDisplay Adapters: size=3\n  LocalDisplayAdapter\n  VirtualDisplayAdapter\n  OverlayDisplayAdapter\n    mCurrentOverlaySetting=\n    mOverlays: size=0\n\nDisplay Devices: size=1\n  DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4619827259835644672\", 1080 x 2400, modeId 1, renderFrameRate 60.000004, defaultModeId 1, supportedModes [{id=1, width=1080, height=2400, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 420, 420.0 x 420.0 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 132 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(479, 0 - 601, 132), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={m 576,65.75 a 36.25,36.25 0 0 0 -72.5,0 36.25,36.25 0 0 0 72.5,0 z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=104, center=Point(104, 104)}, RoundedCorner{position=TopRight, radius=104, center=Point(976, 104)}, RoundedCorner{position=BottomRight, radius=102, center=Point(978, 2298)}, RoundedCorner{position=BottomLeft, radius=102, center=Point(102, 2298)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}\n    mAdapter=LocalDisplayAdapter\n    mUniqueId=local:4619827259835644672\n    mDisplayToken=android.os.BinderProxy@931e742\n    mCurrentLayerStack=0\n    mCurrentFlags=1\n    mCurrentOrientation=0\n    mCurrentLayerStackRect=Rect(0, 0 - 1080, 2400)\n    mCurrentDisplayRect=Rect(0, 0 - 1080, 2400)\n    mCurrentSurface=null\n    mPhysicalDisplayId=4619827259835644672\n    mDisplayModeSpecs={baseModeId=1 allowGroupSwitching=false primary=physical: (0.0 Infinity) render:  (0.0 60.0) appRequest=physical: (0.0 Infinity) render:  (0.0 Infinity)}\n    mDisplayModeSpecsInvalid=false\n    mActiveModeId=1\n    mActiveColorMode=0\n    mDefaultModeId=1\n    mUserPreferredModeId=1\n    mState=ON\n    mCommittedState=ON\n    mBrightnessState=0.3976378\n    mBacklightAdapter=BacklightAdapter [useSurfaceControl=false (force_anyway? false), backlight=null]\n    mAllmSupported=false\n    mAllmRequested=false\n    mGameContentTypeSupported=false\n    mGameContentTypeRequested=false\n    mStaticDisplayInfo=StaticDisplayInfo{isInternal=true, density=2.625, secure=true, deviceProductInfo=DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, installOrientation=0}\n    mSfDisplayModes=\n      DisplayMode{id=0, width=1080, height=2400, xDpi=420.0, yDpi=420.0, refreshRate=60.000004, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666666, supportedHdrTypes=[], group=0}\n    mActiveSfDisplayMode=DisplayMode{id=0, width=1080, height=2400, xDpi=420.0, yDpi=420.0, refreshRate=60.000004, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666666, supportedHdrTypes=[], group=0}\n    mActiveRenderFrameRate=60.000004\n    mSupportedModes=\n      DisplayModeRecord{mMode={id=1, width=1080, height=2400, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}}\n    mSupportedColorModes=[0]\n    mDisplayDeviceConfig=DisplayDeviceConfig{mLoadedFrom=<config.xml>, mBacklight=null, mNits=null, mRawBacklight=null, mRawNits=null, mInterpolationType=0, mBrightness=null, mBrightnessToBacklightSpline=MonotoneCubicSpline{[(0.0, 0.0: 1.0), (1.0, 1.0: 1.0)]}, mBacklightToBrightnessSpline=MonotoneCubicSpline{[(0.0, 0.0: 1.0), (1.0, 1.0: 1.0)]}, mNitsToBacklightSpline=null, mBacklightMinimum=0.035433073, mBacklightMaximum=1.0, mBrightnessDefault=0.39763778, mQuirks=null, isHbmEnabled=false, mHbmData=null, mSdrToHdrRatioSpline=null, mThermalBrightnessThrottlingDataMapByThrottlingId={}\n    , mBrightnessRampFastDecrease=0.70472443, mBrightnessRampFastIncrease=0.70472443, mBrightnessRampSlowDecrease=0.23228346, mBrightnessRampSlowIncrease=0.23228346, mBrightnessRampDecreaseMaxMillis=0, mBrightnessRampIncreaseMaxMillis=0\n    , mAmbientHorizonLong=10000, mAmbientHorizonShort=2000\n    , mScreenDarkeningMinThreshold=0.0, mScreenDarkeningMinThresholdIdle=0.0, mScreenBrighteningMinThreshold=0.0, mScreenBrighteningMinThresholdIdle=0.0, mAmbientLuxDarkeningMinThreshold=0.0, mAmbientLuxDarkeningMinThresholdIdle=0.0, mAmbientLuxBrighteningMinThreshold=0.0, mAmbientLuxBrighteningMinThresholdIdle=0.0\n    , mScreenBrighteningLevels=[0.0], mScreenBrighteningPercentages=[10.0], mScreenDarkeningLevels=[0.0], mScreenDarkeningPercentages=[20.0], mAmbientBrighteningLevels=[0.0], mAmbientBrighteningPercentages=[10.0], mAmbientDarkeningLevels=[0.0], mAmbientDarkeningPercentages=[20.0]\n    , mAmbientBrighteningLevelsIdle=[0.0], mAmbientBrighteningPercentagesIdle=[10.0], mAmbientDarkeningLevelsIdle=[0.0], mAmbientDarkeningPercentagesIdle=[20.0], mScreenBrighteningLevelsIdle=[0.0], mScreenBrighteningPercentagesIdle=[10.0], mScreenDarkeningLevelsIdle=[0.0], mScreenDarkeningPercentagesIdle=[20.0]\n    , mAmbientLightSensor=Sensor{type: , name: , refreshRateRange: [0.0, Infinity]} , mScreenOffBrightnessSensor=Sensor{type: null, name: null, refreshRateRange: [0.0, Infinity]} , mProximitySensor=Sensor{type: null, name: null, refreshRateRange: [0.0, Infinity]} , mRefreshRateLimitations= [], mDensityMapping= null, mAutoBrightnessBrighteningLightDebounce= -1, mAutoBrightnessDarkeningLightDebounce= -1, mBrightnessLevelsLux= [0.0], mBrightnessLevelsNits= [], mDdcAutoBrightnessAvailable= true, mAutoBrightnessAvailable= false\n    , mDefaultLowBlockingZoneRefreshRate= 0, mDefaultHighBlockingZoneRefreshRate= 0, mDefaultPeakRefreshRate= 0, mDefaultRefreshRate= 60, mRefreshRateZoneProfiles= {}, mDefaultRefreshRateInHbmHdr= 0, mDefaultRefreshRateInHbmSunlight= 0, mRefreshRateThrottlingMap= {}\n    , mLowDisplayBrightnessThresholds= [], mLowAmbientBrightnessThresholds= [], mHighDisplayBrightnessThresholds= [], mHighAmbientBrightnessThresholds= []\n    , mScreenOffBrightnessSensorValueToLux=null\n    , mUsiVersion= null}\n\nLogicalDisplayMapper:\n  mSingleDisplayDemoMode=false\n  mCurrentLayout=[{dispId: 0(ON), displayGroupName: , addr: {port=0, model=0x401cec6a7a2b7b}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}]\n  mDeviceStatesOnWhichToWakeUp={}\n  mDeviceStatesOnWhichToSleep={}\n  mInteractive=true\n  mBootCompleted=true\n  \n  mDeviceState=0\n  mPendingDeviceState=-1\n  mDeviceStateToBeAppliedAfterBoot=-1\n  \n  Logical Displays: size=1\n  Display 0:\n    mDisplayId=0\n    mIsEnabled=true\n    mIsInTransition=false\n    mLayerStack=0\n    mPosition=-1\n    mHasContent=true\n    mDesiredDisplayModeSpecs={baseModeId=1 allowGroupSwitching=false primary=physical: (0.0 Infinity) render:  (0.0 60.0) appRequest=physical: (0.0 Infinity) render:  (0.0 Infinity)}\n    mRequestedColorMode=0\n    mDisplayOffset=(0, 0)\n    mDisplayScalingDisabled=false\n    mPrimaryDisplayDevice=Built-in Screen\n    mBaseDisplayInfo=DisplayInfo{\"Built-in Screen\", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2400, largest app 1080 x 2400, smallest app 1080 x 2400, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2400, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId \"local:4619827259835644672\", app 1080 x 2400, density 420 (420.0 x 420.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}\n    mOverrideDisplayInfo=DisplayInfo{\"Built-in Screen\", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1080 x 2400, largest app 2268 x 2205, smallest app 1080 x 943, appVsyncOff 1000000, presDeadline 16666666, mode 160.000004, defaultMode 1, modes [{id=1, width=1080, height=2400, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId \"local:4619827259835644672\", app 1080 x 2205, density 420 (420.0 x 420.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=0}, removeMode 0, refreshRateOverride 60.000004, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}\n    mRequestedMinimalPostProcessing=false\n    mFrameRateOverrides=[]\n    mPendingFrameRateOverrideUids={}\n    mDisplayGroupName=\n    mThermalBrightnessThrottlingDataId=default\n    mLeadDisplayId=-1\n    mLayoutLimitedRefreshRate=null\n    mThermalRefreshRateThrottling={}\n  \n  DeviceStateToLayoutMap:\n    Registered Layouts:\n    state(-1): [{dispId: 0(ON), displayGroupName: , addr: {port=0, model=0x401cec6a7a2b7b}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mThermalRefreshRateThrottlingMapId: null}]\n\nCallbacks: size=13\n  0: mPid=11323, mWifiDisplayScanRequested=false\n  1: mPid=11532, mWifiDisplayScanRequested=false\n  2: mPid=11659, mWifiDisplayScanRequested=false\n  3: mPid=11701, mWifiDisplayScanRequested=false\n  4: mPid=11703, mWifiDisplayScanRequested=false\n  5: mPid=11824, mWifiDisplayScanRequested=false\n  6: mPid=12098, mWifiDisplayScanRequested=false\n  7: mPid=12239, mWifiDisplayScanRequested=false\n  8: mPid=12431, mWifiDisplayScanRequested=false\n  9: mPid=15147, mWifiDisplayScanRequested=false\n  10: mPid=15237, mWifiDisplayScanRequested=false\n  11: mPid=15308, mWifiDisplayScanRequested=false\n  12: mPid=15441, mWifiDisplayScanRequested=false\n\nDisplay Power Controllers: size=1\n\nDisplay Power Controller:\n  mDisplayId=0\n  mLeadDisplayId=-1\n  mLightSensor=null\n  mDisplayBrightnessFollowers={}\n\nDisplay Power Controller Locked State:\n  mDisplayReadyLocked=true\n  mPendingRequestLocked=policy=BRIGHT, useProximitySensor=false, screenBrightnessOverride=NaN, screenAutoBrightnessAdjustmentOverride=NaN, screenLowPowerBrightnessFactor=1.0, blockScreenOn=false, lowPowerMode=false, boostScreenBrightness=false, dozeScreenBrightness=NaN, dozeScreenState=UNKNOWN\n  mPendingRequestChangedLocked=false\n  mPendingUpdatePowerStateLocked=false\n\nDisplay Power Controller Configuration:\n  mScreenBrightnessDozeConfig=0.0\n  mScreenBrightnessDimConfig=0.05\n  mUseSoftwareAutoBrightnessConfig=false\n  mSkipScreenOnBrightnessRamp=false\n  mColorFadeFadesConfig=false\n  mColorFadeEnabled=true\n  mIsDisplayInternal=true\n  mCachedBrightnessInfo.brightness=0.39763778\n  mCachedBrightnessInfo.adjustedBrightness=0.39763778\n  mCachedBrightnessInfo.brightnessMin=0.0\n  mCachedBrightnessInfo.brightnessMax=1.0\n  mCachedBrightnessInfo.hbmMode=0\n  mCachedBrightnessInfo.hbmTransitionPoint=Infinity\n  mCachedBrightnessInfo.brightnessMaxReason =0\n  mDisplayBlanksAfterDozeConfig=false\n  mBrightnessBucketsInDozeConfig=false\n\nDisplay Power Controller Thread State:\n  mPowerRequest=policy=BRIGHT, useProximitySensor=false, screenBrightnessOverride=NaN, screenAutoBrightnessAdjustmentOverride=NaN, screenLowPowerBrightnessFactor=1.0, blockScreenOn=false, lowPowerMode=false, boostScreenBrightness=false, dozeScreenBrightness=NaN, dozeScreenState=UNKNOWN\n  mBrightnessReason=manual\n  mAppliedDimming=false\n  mAppliedLowPower=false\n  mAppliedThrottling=false\n  mDozing=false\n  mSkipRampState=RAMP_STATE_SKIP_NONE\n  mScreenOnBlockStartRealTime=0\n  mScreenOffBlockStartRealTime=0\n  mPendingScreenOnUnblocker=null\n  mPendingScreenOffUnblocker=null\n  mPendingScreenOff=false\n  mReportedToPolicy=REPORTED_TO_POLICY_SCREEN_ON\n  mIsRbcActive=false\nAutomaticBrightnessStrategy:\n  mDisplayId=0\n  mAutoBrightnessAdjustment=0.0\n  mPendingAutoBrightnessAdjustment=NaN\n  mTemporaryAutoBrightnessAdjustment=NaN\n  mShouldResetShortTermModel=false\n  mAppliedAutoBrightness=false\n  mAutoBrightnessAdjustmentChanged=false\n  mAppliedTemporaryAutoBrightnessAdjustment=false\n  mUseAutoBrightness=false\n  mWasShortTermModelActive=false\n  mAutoBrightnessAdjustmentReasonsFlags=0\n  mScreenBrightnessRampAnimator.isAnimating()=false\n  mColorFadeOnAnimator.isStarted()=false\n  mColorFadeOffAnimator.isStarted()=false\n\nDisplay Power State:\n  mStopped=false\n  mScreenState=ON\n  mScreenBrightness=0.3976378\n  mSdrScreenBrightness=0.3976378\n  mScreenReady=true\n  mScreenUpdatePending=false\n  mColorFadePrepared=false\n  mColorFadeLevel=1.0\n  mColorFadeReady=true\n  mColorFadeDrawPending=false\n\nPhotonic Modulator State:\n  mPendingState=ON\n  mPendingBacklight=0.3976378\n  mPendingSdrBacklight=0.3976378\n  mActualState=ON\n  mActualBacklight=0.3976378\n  mActualSdrBacklight=0.3976378\n  mStateChangeInProgress=false\n  mBacklightChangeInProgress=false\n\nColor Fade State:\n  mPrepared=false\n  mMode=0\n  mDisplayLayerStack=0\n  mDisplayWidth=0\n  mDisplayHeight=0\n  mSurfaceVisible=false\n  mSurfaceAlpha=0.0\nNo Reduce Bright Colors Adjustments\nHighBrightnessModeController:\n  mBrightness=0.0\n  mUnthrottledBrightness=0.0\n  mThrottlingReason=none\n  mCurrentMin=0.0\n  mCurrentMax=1.0\n  mHbmMode=off\n  mHbmStatsState=HBM_OFF\n  mHbmData=null\n  mAmbientLux=0.0 (old/invalid)\n  mIsInAllowedAmbientRange=false\n  mIsAutoBrightnessEnabled=false\n  mIsAutoBrightnessOffByState=false\n  mIsHdrLayerPresent=false\n  mBrightnessMin=0.0\n  mBrightnessMax=1.0\n  remainingTime=0\n  mIsTimeAvailable= false\n  mRunningStartTimeMillis=-1 (7620721 ms ago)\n  mIsBlockedByLowPowerMode=false\n  width*height=1080*2400\n  mEvents=\nBrightnessThrottler:\n  mThermalBrightnessThrottlingDataId=default\n  mThermalThrottlingData=null\n  mUniqueDisplayId=local:4619827259835644672\n  mThrottlingStatus=-1\n  mBrightnessCap=1.0\n  mBrightnessMaxReason=none\n  mDdcThermalThrottlingDataMap={}\n  mThermalBrightnessThrottlingDataOverride={}\n  mThermalBrightnessThrottlingDataString=null\n  SkinThermalStatusObserver:\n    mStarted: false\n    ThermalService not available\n\n\nWakelockController State:\n  mDisplayId=0\n  mUnfinishedBusiness=false\n  mOnStateChangePending=false\n  mOnProximityPositiveMessages=false\n  mOnProximityNegativeMessages=false\n\n\nDisplayBrightnessController:\n  mDisplayId=: 0\n  mScreenBrightnessDefault=0.39763778\n  mPersistBrightnessNitsForDefaultDisplay=false\n  mPendingScreenBrightness=NaN\n  mCurrentScreenBrightness=0.39763778\n  mLastUserSetScreenBrightness=NaN\n  Last selected DisplayBrightnessStrategy= InvalidBrightnessStrategy\n\nDisplayBrightnessStrategySelector:\n  mDisplayId= 0\n  mOldBrightnessStrategyName= InvalidBrightnessStrategy\n  mAllowAutoBrightnessWhileDozingConfig= false\nTemporaryBrightnessStrategy:\n  mTemporaryScreenBrightness:NaN\n\n\nDisplayStateController:\n  mPerformScreenOffTransition:false\n\nDisplayPowerProximityStateController:\n  mPendingWaitForNegativeProximityLocked=false\n  mDisplayId=0\n  mWaitingForNegativeProximity=false\n  mIgnoreProximityUntilChanged=false\n  mProximitySensor={Sensor name=\"Goldfish Proximity sensor\", vendor=\"The Android Open Source Project\", version=1, type=8, maxRange=1.0, resolution=1.0, power=20.0, minDelay=0}\n  mProximitySensorEnabled=false\n  mProximityThreshold=1.0\n  mProximity=Unknown\n  mPendingProximity=Unknown\n  mPendingProximityDebounceTime=-1 (7620721 ms ago)\n  mScreenOffBecauseOfProximity=false\n  mSkipRampBecauseOfProximityChangeToNegative=false\n\nPersistentDataStore\n  mLoaded=true\n  mDirty=false\n  RememberedWifiDisplays:\n  DisplayStates:\n    0: local:4619827259835644672\n      ColorMode=0\n      BrightnessValue=NaN\n      DisplayBrightnessConfigurations: \n      Resolution=1080 2400\n      RefreshRate=60.000004\n  StableDeviceValues:\n      StableDisplayWidth=1080\n      StableDisplayHeight=2400\n  GlobalBrightnessConfigurations:\n  mBrightnessNitsForDefaultDisplay=-1.0\n\nDisplay Window Policy Controllers: size=0\n\nBrightnessTracker state:\n  mStarted=false\n  mLightSensor=null\n  mLastBatteryLevel=NaN\n  mLastBrightness=-1.0\n  mEventsDirty=false\n  mEvents.size=0\n  mWriteBrightnessTrackerStateScheduled=false\n  mSensorRegistered=false\n  mColorSamplingEnabled=false\n  mNoFramesToSample=0\n  mFrameRate=0.0\n\nDisplayModeDirector\n  mSupportedModesByDisplay:\n    0 -> [{id=1, width=1080, height=2400, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}]\n  mDefaultModeByDisplay:\n    0 -> {id=1, width=1080, height=2400, fps=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}\n  mModeSwitchingType: SWITCHING_TYPE_WITHIN_GROUPS\n  mAlwaysRespectAppRequest: false\n  SettingsObserver\n    mDefaultRefreshRate: 60.0\n    mDefaultPeakRefreshRate: 0.0\n  AppRequestObserver\n    mAppRequestedModeByDisplay:\n    mAppPreferredRefreshRateRangeByDisplay:\n  BrightnessObserver\n    mAmbientLux: -1.0\n    mBrightness: 102\n    mDefaultDisplayState: 2\n    mLowPowerModeEnabled: false\n    mRefreshRateChangeable: false\n    mShouldObserveDisplayLowChange: false\n    mShouldObserveAmbientLowChange: false\n    mRefreshRateInLowZone: 0\n    mShouldObserveDisplayHighChange: false\n    mShouldObserveAmbientHighChange: false\n    mRefreshRateInHighZone: 0\n    mRegisteredLightSensor: null\n    mLightSensor: null\n    mLightSensorName: \n    mLightSensorType: \n    mLastSensorData: 0.0\n    mTimestamp: 1969-12-31 21:00:00.000\n  UdfpsObserver\n    mUdfpsRefreshRateEnabled: \n    mAuthenticationPossible: \n   HbmObserver\n     mHbmMode: {}\n     mHbmActive: {}\n     mRefreshRateInHbmSunlight: 0\n     mRefreshRateInHbmHdr: 0\n  SkinThermalStatusObserver:\n    mStatus: 0\n    mThermalThrottlingByDisplay: {0={}}\n  mVotesByDisplay:\n    -1:\n      PRIORITY_USER_SETTING_MIN_RENDER_FRAME_RATE -> Vote: {width: -1, height: -1, refreshRateRanges: physical: (0.0 Infinity) render:  (0.0 Infinity), disableRefreshRateSwitching: false, appRequestBaseModeRefreshRate: 0.0}\n      PRIORITY_DEFAULT_REFRESH_RATE -> Vote: {width: -1, height: -1, refreshRateRanges: physical: (0.0 Infinity) render:  (0.0 60.0), disableRefreshRateSwitching: false, appRequestBaseModeRefreshRate: 0.0}\n  SensorObserver\n    mIsProxActive=false\n    mDozeStateByDisplay:\n      0 -> false\nBrightnessSynchronizer\n  mLatestIntBrightness=102\n  mLatestFloatBrightness=0.39763778\n  mCurrentUpdate=null\n  mPendingUpdate=null",
+      "media_camera": "\n== Service global info: ==\n\nNumber of camera devices: 0\nNumber of normal camera devices: 0\nNumber of public camera devices visible to API1: 0\nActive Camera Clients:\n[]\nAllowed user IDs: 0\n\n== Camera service events log (most recent at top): ==\n  12-08 19:42:22 : USER_SWITCH previous allowed user IDs: <None>, current allowed user IDs: 0\n\n== Camera Provider HAL android.hardware.camera.provider.ICameraProvider/internal/0-0 (v2.0, remote) static info: 0 devices: ==\n== Camera Provider HAL android.hardware.camera.provider.ICameraProvider/internal/1-1 (v2.0, remote) static info: 0 devices: ==\n\n== Vendor tags: ==\n\n  Dumping vendor tag descriptors for vendor with id 17365889722720355597 \n  Dumping configured vendor tag descriptors: None set\n  Dumping vendor tag descriptors for vendor with id 11706189966126095484 \n  Dumping configured vendor tag descriptors: 15 entries\n    0x84000000 (DefaultPhysicalCamId) with type 1 (int32) defined in section com.google.hal.logicalcamera\n    0x84000001 (3a.hybrid_ae_enable) with type 1 (int32) defined in section com.google.pixel.experimental2016\n    0x84000002 (request.disable_hdrplus) with type 0 (byte) defined in section com.google.pixel.experimental2017\n    0x84000003 (hdrplus.PayloadFrames) with type 1 (int32) defined in section com.google.internal\n    0x84000004 (ProcessingMode) with type 0 (byte) defined in section com.google.internal\n    0x84000005 (thermal_throttling) with type 0 (byte) defined in section com.google.internal\n    0x84000006 (OutputIntent) with type 0 (byte) defined in section com.google.internal\n    0x84000007 (AvailableNonWarpedYuvSizes) with type 1 (int32) defined in section com.google.internal\n    0x84000008 (NonWarpedYuvStreamId) with type 1 (int32) defined in section com.google.internal\n    0x84000009 (SensorModeFullFov) with type 0 (byte) defined in section com.google.pixel.experimental2019\n    0x8400000a (NonWarpedCropRegion) with type 1 (int32) defined in section com.google.internal\n    0x8400000b (hdr.UsageMode) with type 0 (byte) defined in section com.google.internal\n    0x8400000c (SwDenoiseEnabled) with type 0 (byte) defined in section com.google.internal\n    0x8400000d (VideoSwDenoiseEnabled) with type 0 (byte) defined in section com.google.internal\n    0x8400000e (Video60to30FPSThermalThrottle) with type 0 (byte) defined in section com.google.internal\n\n== Camera error traces (0): ==\n  No camera traces collected.\n\n**********Dumpsys from previous open session**********\n\n**********End of Dumpsys from previous open session**********"
+    }
+  }
+}

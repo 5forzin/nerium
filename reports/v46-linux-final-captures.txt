@@ -1,0 +1,69 @@
+# 2026-12-08T05:17:45-03:00 — final captures
+Unknown command: uninstall
+## 1. restriction lifted [05:17:45]
+[05:17:45] == set-module.ps1 
+restarting adbd as non root
+set-module exit=0
+dev.androidlab.probe dev.androidlab.rawprobe dev.androidlab.procprobe com.eltavine.duckdetector com.reveny.emulator.detection.sample 
+ls: /data/misc/device-lab/modules/device_lab_cpu/: Permission denied
+
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=5278.82 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running mdnsd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+## 2. Duck scan without the restriction [05:18:16]
+     | Could not read fresh Android UI.
+
+  mCurrentFocus=Window{ef41ab2 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}
+Failed to write while dumping service window: Broken pipe
+## 3. restriction restored, Reveny gated in [05:19:21]
+[05:19:21] == set-module.ps1 -RestrictIsolatedProc
+restarting adbd as non root
+set-module exit=0
+dev.androidlab.probe dev.androidlab.rawprobe dev.androidlab.procprobe com.eltavine.duckdetector com.reveny.emulator.detection.sample 
+ls: /data/misc/device-lab/modules/device_lab_cpu/: Permission denied
+
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=5375.26 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running mdnsd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+adbd exits since boot:
+12-08 05:19:22.060 I/init    (    0): Service 'adbd' (pid 17112) exited with status 1
+12-08 05:19:24.088 I/init    (    0): Service 'adbd' (pid 18530) exited with status 1
+## 4. Reveny with the runtime [05:19:53]
+[05:19:53] == capture-external.ps1 -Name v46-linux-final-reveny -Detector reveny-emulator -Serial emulator-5554
+/home/anthony/lab/src/nerium/reports/v46-linux-final-reveny.json
+Detected: False; findings: 0; APK checksum matched.
+capture-external.ps1 exit=0
+671 I EmulatorDetection: isEmulator: false, result: 
+## 5. Duck scans in the network ADB state [05:19:57]
+     | Could not read fresh Android UI.
+
+  mCurrentFocus=Window{ffba2f6 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}
+Failed to write while dumping service window: Broken pipe
+duck: complete; detected=True; checksum and ABI verified.
+/home/anthony/lab/src/nerium/reports/v46-linux-final-duck2.json
+median ratio=0.6968
+  mCurrentFocus=Window{87aa13 u0 com.eltavine.duckdetector/com.eltavine.duckdetector.MainActivity}
+Failed to write while dumping service window: Broken pipe
+## 6. probes [05:22:24]
+[05:22:24] == capture.ps1 -Name v46-linux-final-probes-arm54 -Package dev.androidlab.probe
+/home/anthony/lab/src/nerium/reports/v46-linux-final-probes-arm54.json
+{"detected":0,"unavailable":0,"total":54}
+capture.ps1 exit=0
+[05:22:27] == capture.ps1 -Name v46-linux-final-probes-raw79 -Package dev.androidlab.rawprobe
+/home/anthony/lab/src/nerium/reports/v46-linux-final-probes-raw79.json
+{"detected":0,"unavailable":0,"total":79}
+capture.ps1 exit=0
+[05:22:30] == capture.ps1 -Name v46-linux-final-probes-proc99 -Package dev.androidlab.procprobe
+/home/anthony/lab/src/nerium/reports/v46-linux-final-probes-proc99.json
+{"detected":0,"unavailable":1,"total":99}
+capture.ps1 exit=0
+## 7. waiting out the first root window [05:22:33]
+## 8. stopped-ADB window [05:22:33]
+[05:22:33] == measure-adb-offline.ps1 -Name v46-linux-final-adboffline-duck -Serial emulator-5554 -CatalogPath scripts/detectors-1173.json
+/data/misc/device-lab/offline-v12/app-pid.txt: 1 file pulled, 0 skipped. 0.0 MB/s (6 bytes in 0.001s)
+duck: complete; detected=True; checksum and ABI verified.
+/home/anthony/lab/src/nerium/reports/v46-linux-final-adboffline-duck.json
+measure-adb-offline.ps1 exit=0
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=5762.74 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running mdnsd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+adbd exits since boot:
+12-08 05:22:33.948 I/init    (    0): Service 'adbd' (pid 18609) exited with status 1
+12-08 05:25:50.702 I/init    (    0): Service 'adbd' (pid 22916) exited with status 1
+12-08 05:25:54.020 I/init    (    0): Service 'adbd' (pid 22944) exited with status 1
+dalvik-cache ls: /data/misc/device-lab/bootstrap/workers: Permission denied 
+## done [05:26:20]

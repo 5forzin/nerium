@@ -1,0 +1,65 @@
+# 2026-12-08T03:37:54-03:00 — one root window, exchange helper built from scripts/exchange-lab-tmp.cpp (x86_64, NDK r27)
+## before (adbd uid 2000)
+1
+adbd
+[end of crash-loop properties]
+/data/local inode=65537 0:0 751 u:object_r:system_data_file:s0
+/data/local/tmp inode=65538 2000:2000 771 u:object_r:shell_data_file:s0
+total 24
+drwxrwx--x 3 shell shell u:object_r:shell_data_file:s0   4096 2026-12-08 03:15 .
+drwxr-x--x 5 root  root  u:object_r:system_data_file:s0  4096 2026-12-08 01:58 ..
+drwxrwxrwx 3 shell shell u:object_r:shell_data_file:s0   4096 2026-12-08 02:01 dalvik-cache
+ls: /data/local/device-lab-tmp-v12: No such file or directory
+cat: /sys/fs/ext4/dm-40/inode_goal: Permission denied
+## root: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0 u:r:su:s0 
+## resetprop usage
+Usage: resetprop [-n] (-f <file> | <name> [value])
+## delete
+Unsupported option --delete
+exit=2
+Unsupported option --delete
+exit=2
+[after]
+[sys.init.updatable_crashing]: [1]
+[sys.init.updatable_crashing_process_name]: [adbd]
+count=2
+/home/anthony/lab/bin/exchange-lab-tmp: 1 file pushed, 0 skipped. 91.8 MB/s (473112 bytes in 0.005s)
+scripts/prepare-lab-tmp.sh: 1 file pushed, 0 skipped. 0.1 MB/s (806 bytes in 0.006s)
+staged=0
+## prepare stage
+{"stage_inode":1000,"allocator_goal_before":0,"allocator_goal_after":0}
+exit=0
+## check
+{"tmp_inode":65538,"stage_inode":1000,"entries":1,"stage_empty":true,"modified":false}
+exit=0
+## apply
+{"operation":"apply","tmp_inode_before":65538,"tmp_inode_after":1000,"stage_inode_after":65538,"entries_preserved":1,"child_inodes_preserved":true,"stage_empty":true,"data_copied":false}
+exit=0
+## check after
+Unexpected directory identities: Success
+exit=1
+network-adb.sh 
+## after
+/data/local/tmp inode=1000 2000:2000 771 u:object_r:shell_data_file:s0
+/data/local/device-lab-tmp-v12 inode=65538 0:0 700 u:object_r:system_data_file:s0
+/data/local/device-lab-tmp-v12:
+total 16
+drwx------ 2 root root u:object_r:system_data_file:s0  4096 2026-12-08 03:37 .
+drwxr-x--x 6 root root u:object_r:system_data_file:s0  4096 2026-12-08 03:37 ..
+
+/data/local/tmp:
+total 24
+drwxrwx--x 3 shell shell u:object_r:shell_data_file:s0   4096 2026-12-08 03:15 .
+drwxr-x--x 6 root  root  u:object_r:system_data_file:s0  4096 2026-12-08 03:37 ..
+drwxrwxrwx 3 shell shell u:object_r:shell_data_file:s0   4096 2026-12-08 02:01 dalvik-cache
+0
+## final (unrooted)
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+running
+0
+mtp
+mtp
+1
+0
+crash-loop property count=2
+/data/local/tmp inode=1000 2000:2000 771 u:object_r:shell_data_file:s0

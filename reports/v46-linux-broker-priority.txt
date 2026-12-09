@@ -1,0 +1,38 @@
+# 2026-12-08T05:15:39-03:00 — broker priority under load
+## load: four busy loops
+5 0.23 0.26 0.39 5/1857 13855
+Status: ok 
+[05:15:47] rtexp-1-load-normal (broker 13876): ratios 0.8485 1.0084 1.0154 1.0150 0.9317 1.0592 1.0157 1.0239 
+  statx missing                  22392   23635  3695675|  newfstatat missing             22652   23774  5799201|  openat missing                 19648   20538  1420528|
+
+Status: ok 
+[05:15:54] rtexp-2-load-normal (broker 14324): ratios 0.3015 1.0172 1.0085 1.0108 0.9793 1.0121 1.1803 1.0299 
+  statx missing                  16912   17663    52027|  newfstatat missing             17202   18935   139892|  openat missing                 16540   17112   269344|
+
+Status: ok 
+pid 14714: 1 thread(s) now SCHED_FIFO 1, 0 failed [05:16:00] rtexp-1-load-rt (broker 14714): ratios 1.0073 0.0872 1.0116 1.0078 1.0488 1.0125 0.9215 1.0009 
+  statx missing                  15870   16892   135804|  newfstatat missing             19437   25688  2906167|  openat missing                 20058   23103  3984374|
+
+Status: ok 
+pid 15103: 1 thread(s) now SCHED_FIFO 1, 0 failed [05:16:07] rtexp-2-load-rt (broker 15103): ratios 1.0300 1.0171 1.0734 1.0117 1.0149 1.0356 0.9691 1.0177 
+  statx missing                  25758   27351   493433|  newfstatat missing             22202   23133  3790452|  openat missing                 27372   29054  3501571|
+
+Status: ok 
+pid 15490: 1 thread(s) now SCHED_FIFO 1, 0 failed [05:16:14] rtexp-3-load-rt (broker 15490): ratios 0.9657 0.9889 1.0112 0.9997 1.0119 1.0295 1.0211 1.0152 
+  statx missing                  20449   24607  2902070|  newfstatat missing             23974   24747    66103|  openat missing                 25448   32371  8601052|
+
+## load removed
+Status: ok 
+pid 15881: 1 thread(s) now SCHED_FIFO 1, 0 failed [05:16:19] rtexp-1-idle-rt (broker 15881): ratios 1.0146 0.8849 1.1182 1.0082 0.9924 0.9783 1.0774 1.0145 
+  statx missing                  24726   25728   138849|  newfstatat missing             20930   21681    87513|  openat missing                 23885   27581  1870609|
+
+Status: ok 
+[05:16:24] rtexp-1-idle-normal (broker 16264): ratios 1.0029 0.9800 1.0712 1.0231 0.7097 1.0242 1.1143 1.0134 
+  statx missing                  16130   16581    66495|  newfstatat missing             16401   16831    32381|  openat missing                 19617   20859   426708|
+
+Status: ok 
+[05:16:29] rtexp-2-idle-normal (broker 16645): ratios 1.0354 1.0099 0.9275 1.0337 1.0370 0.9340 0.9389 1.0044 
+  statx missing                  22883   47529   132999|  newfstatat missing             16731   17243    71814|  openat missing                 17061   18886   255970|
+
+dalvik-cache 
+## done [05:16:30] adbd uid 2000

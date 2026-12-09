@@ -1,0 +1,80 @@
+# 2026-12-08T04:06:48-03:00 — phase 2
+[04:06:48] waiting 40s
+## 1. stopped-ADB window [04:07:28]
+[04:07:28] == measure-adb-offline.ps1 -Name v46-linux-adboffline-api34-runtime-duck -Serial emulator-5554 -CatalogPath scripts/detectors-1173.json
+/data/misc/device-lab/offline-v12/app-pid.txt: 1 file pulled, 0 skipped. 0.0 MB/s (5 bytes in 0.001s)
+restarting adbd as non root
+duck: complete; detected=True; checksum and ABI verified.
+/home/anthony/lab/src/nerium/reports/v46-linux-adboffline-api34-runtime-duck.json
+measure-adb-offline.ps1 exit=0
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=1253.07 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running mdnsd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+adbd exits since boot:
+12-08 04:07:28.825 I/init    (    0): Service 'adbd' (pid 8453) exited with status 1
+12-08 04:10:45.764 I/init    (    0): Service 'adbd' (pid 11502) exited with status 1
+12-08 04:10:48.588 I/init    (    0): Service 'adbd' (pid 11531) exited with status 1
+## 2. Reveny with the runtime [04:11:10]
+[04:11:10] == capture-external.ps1 -Name v46-linux-kernel-api34-runtime-reveny -Detector reveny-emulator -Serial emulator-5554
+- Detected Hypervisor in cpuinfo
+- Detected x86 Architecture
+- Detected ARM Translation Property
+- Detected ARM Translation Property (2)
+capture-external.ps1 exit=0
+## 3. probes [04:11:15]
+[04:11:15] == capture.ps1 -Name v46-linux-final-probes-arm54 -Package dev.androidlab.probe
+/home/anthony/lab/src/nerium/reports/v46-linux-final-probes-arm54.json
+{"detected":0,"unavailable":0,"total":54}
+capture.ps1 exit=0
+[04:11:18] == capture.ps1 -Name v46-linux-final-probes-raw79 -Package dev.androidlab.rawprobe
+/home/anthony/lab/src/nerium/reports/v46-linux-final-probes-raw79.json
+{"detected":0,"unavailable":0,"total":79}
+capture.ps1 exit=0
+[04:11:21] == capture.ps1 -Name v46-linux-final-probes-proc99 -Package dev.androidlab.procprobe
+/home/anthony/lab/src/nerium/reports/v46-linux-final-probes-proc99.json
+{"detected":0,"unavailable":1,"total":99}
+capture.ps1 exit=0
+[04:11:24] waiting 14s (offline window's four minutes)
+## 4. heap watch during a scan, one root window [04:11:38]
+crash_props=0 before
+## launch [04:11:39]
+Complete
+[04:11:40] pid=12168 pass=1 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x8000', '[anon:dalvik-large object space allocation]'), ('0x34000', '[anon:dalvik-large object space allocation]')]
+[04:11:40] pid=12168 pass=2 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x6000', '[anon:dalvik-large object space allocation]'), ('0x3e000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:11:42] pid=12168 pass=4 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x81000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xe000', '[anon:dalvik-large object space allocation]')]
+[04:11:43] pid=12168 pass=5 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x6000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:11:45] pid=12168 pass=8 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x6000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:11:46] pid=12168 pass=10 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xe000', '[anon:dalvik-large object space allocation]')]
+[04:11:46] pid=12168 pass=11 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:11:49] pid=12168 pass=17 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xa000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:11:51] pid=12168 pass=20 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xa000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:11:52] pid=12168 pass=23 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xa000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xa000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:11:53] pid=12168 pass=25 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xa000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xa000', '[anon:dalvik-large object space allocation]')]
+[04:12:02] pid=12168 pass=41 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xa000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:12:03] pid=12168 pass=42 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xe000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:12:03] pid=12168 pass=43 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xe000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:12:04] pid=12168 pass=44 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xe000', '[anon:dalvik-large object space allocation]')]
+[04:12:20] pid=12168 pass=73 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:12:21] pid=12168 pass=74 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0xf000', '[anon:dalvik-large object space allocation]'), ('0xe000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:12:21] HIT lsposed in '[anon:dalvik-large object space allocation]' size=0xf000 window=0x0 at=0x406f519a
+       (duckzygotepreload).i(12627) detector: heap_residue  (duckzygotepreload).i(12627) detector: kernel_check  (duckzygotepreload).i(12627) detector: location_risk  (duckzygotepreload).i(12627) detector: lsposed  (duckzygotepreload).i(12627) detector: memory  (duckzygotepreload).i(12627) detector: mount  (duckzygotepreload).i(12627) detector: native_root  (duckzygotepreload).i(12627) detector: network_risk  (duckzygotepreload).i(12627) detector: play_integrity_fix  (duckzygotepreload).i(12627) detector: root_managers  (duckzygotepreload).i(12627) detector: selinux  (duckzygotepreload).i(12627) detector: su  (duckzygotepreload).i(12627) detector: system_properties  (duckzygotepreload).i(12627) detector: virtualization  (duckzygotepreload).i(12627) detector: zygisk  (duckzygotepreload).i(12627) 
+[04:12:21] HIT lsposed in '[anon:dalvik-large object space allocation]' size=0xf000 window=0x0 at=0x406f6abd
+       { read } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:ksu_file:s0 tclass=file permissive=0  (selinux).e(12627) avc:  denied  { read } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:lsposed_file:s0 tclass=file permissive=0  (selinux).e(12627) avc:  denied  { read } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:lsposed_file:s0 tclass=file permissive=0  (selinux).e(12627) avc:  denied  { dyntransition } for  scontext=u:r:magisk:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(12627) avc:  denied  { dyntransition } for  scontext=u:r:magisk:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(12627) avc:  denied  { dyntransition } for  scontext=u:r:su:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(
+[04:12:21] HIT lsposed in '[anon:dalvik-large object space allocation]' size=0xf000 window=0x0 at=0x406f6b48
+      ead } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:lsposed_file:s0 tclass=file permissive=0  (selinux).e(12627) avc:  denied  { read } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:lsposed_file:s0 tclass=file permissive=0  (selinux).e(12627) avc:  denied  { dyntransition } for  scontext=u:r:magisk:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(12627) avc:  denied  { dyntransition } for  scontext=u:r:magisk:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(12627) avc:  denied  { dyntransition } for  scontext=u:r:su:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(12627) avc:  denied  { dyntransition } for  scontext=u:r:su:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(12627)
+[04:12:21] HIT lsposed in '[anon:dalvik-large object space allocation]' size=0xf000 window=0x0 at=0x406fc0bb
+       (duckzygotepreload).i(14949) detector: heap_residue  (duckzygotepreload).i(14949) detector: kernel_check  (duckzygotepreload).i(14949) detector: location_risk  (duckzygotepreload).i(14949) detector: lsposed  (duckzygotepreload).i(14949) detector: memory  (duckzygotepreload).i(14949) detector: mount  (duckzygotepreload).i(14949) detector: native_root  (duckzygotepreload).i(14949) detector: network_risk  (duckzygotepreload).i(14949) detector: play_integrity_fix  (duckzygotepreload).i(14949) detector: root_managers  (duckzygotepreload).i(14949) detector: selinux  (duckzygotepreload).i(14949) detector: su  (duckzygotepreload).i(14949) detector: system_properties  (duckzygotepreload).i(14949) detector: virtualization  (duckzygotepreload).i(14949) detector: zygisk  (duckzygotepreload).i(14949) 
+[04:12:21] HIT lsposed in '[anon:dalvik-large object space allocation]' size=0xf000 window=0x0 at=0x406fd412
+       { read } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:ksu_file:s0 tclass=file permissive=0  (selinux).e(14949) avc:  denied  { read } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:lsposed_file:s0 tclass=file permissive=0  (selinux).e(14949) avc:  denied  { read } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:lsposed_file:s0 tclass=file permissive=0  (selinux).e(14949) avc:  denied  { dyntransition } for  scontext=u:r:magisk:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(14949) avc:  denied  { dyntransition } for  scontext=u:r:magisk:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(14949) avc:  denied  { dyntransition } for  scontext=u:r:su:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(
+[04:12:21] HIT lsposed in '[anon:dalvik-large object space allocation]' size=0xf000 window=0x0 at=0x406fd49d
+      ead } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:lsposed_file:s0 tclass=file permissive=0  (selinux).e(14949) avc:  denied  { read } for  scontext=u:r:untrusted_app:s0 tcontext=u:object_r:lsposed_file:s0 tclass=file permissive=0  (selinux).e(14949) avc:  denied  { dyntransition } for  scontext=u:r:magisk:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(14949) avc:  denied  { dyntransition } for  scontext=u:r:magisk:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(14949) avc:  denied  { dyntransition } for  scontext=u:r:su:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(14949) avc:  denied  { dyntransition } for  scontext=u:r:su:s0 tcontext=u:r:droidspacesd:s0 tclass=process permissive=0  (selinux).e(14949)
+[04:12:33] pid=12168 pass=99 candidates=[('0x18000000', '[anon:dalvik-main space (region space)]'), ('0x5000', '[anon:dalvik-large object space allocation]'), ('0x6000', '[anon:dalvik-large object space allocation]'), ('0xf000', '[anon:dalvik-large object space allocation]'), ('0xb000', '[anon:dalvik-large object space allocation]'), ('0x5000', '[anon:dalvik-large object space allocation]')]
+[04:14:10] done: 540 passes, 6 distinct hits
+## after [04:14:10]
+Failed to write while dumping service activity: Broken pipe
+12168
+    topResumedActivity=ActivityRecord{9bd467e u0 com.eltavine.duckdetector/.MainActivity t47}
+adb: unable to connect for unroot: closed
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=1434.27 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running mdnsd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+adbd exits since boot:
+12-08 04:11:38.153 I/init    (    0): Service 'adbd' (pid 11554) exited with status 1
+12-08 04:14:10.272 I/init    (    0): Service 'adbd' (pid 12150) exited with status 1
+## done [04:14:11]

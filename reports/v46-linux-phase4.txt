@@ -1,0 +1,35 @@
+# 2026-12-08T04:30:59-03:00 — phase 4
+## 0. latency probe without the runtime [04:30:59]
+Success
+[04:31:42] latency run saved to run/latency-0-unscoped.txt (0 lines)
+## 1. restriction lifted [04:31:42]
+[04:31:42] == set-module.ps1 
+restarting adbd as non root
+set-module exit=0
+dev.androidlab.probe dev.androidlab.rawprobe dev.androidlab.procprobe com.eltavine.duckdetector com.reveny.emulator.detection.sample dev.androidlab.latencyprobe 
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+## 2. Duck scan without the restriction [04:32:02]
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+## 3. restriction restored [04:32:07]
+[04:32:07] == set-module.ps1 -RestrictIsolatedProc
+restarting adbd as non root
+set-module exit=0
+dev.androidlab.probe dev.androidlab.rawprobe dev.androidlab.procprobe com.eltavine.duckdetector com.reveny.emulator.detection.sample dev.androidlab.latencyprobe 
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+adbd exits since boot:
+12-08 04:32:07.519 I/init    (    0): Service 'adbd' (pid 31705) exited with status 1
+12-08 04:32:09.419 I/init    (    0): Service 'adbd' (pid 31793) exited with status 1
+## 4. latency probe under the runtime [04:32:28]
+[04:33:11] latency run saved to run/latency-1-scoped.txt (0 lines)
+[04:33:53] latency run saved to run/latency-2-scoped.txt (0 lines)
+[04:34:35] latency run saved to run/latency-3-scoped.txt (0 lines)
+## 5. three Duck scans (statx/fstatat ratios) [04:34:35]
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+## done [04:34:50]

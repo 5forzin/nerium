@@ -1,0 +1,70 @@
+# 2026-12-08T03:50:07-03:00 — second reboot attempt: stock USB debugging restored, timed blocks, then the scans
+## 1. restore stock USB debugging
+boot_id=60fc2833-00e5-4042-8c0a-6e5138181dd8 uptime=480.14 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running crash_props=2 tmp_inode=1000 init_tracer=4503
+get-state error: device offline
+boot_id=60fc2833-00e5-4042-8c0a-6e5138181dd8 uptime=482.94 adbd_uid=0 adb_enabled=1 persist_usb=adb usb_state=adb adb_secure=1 adb_root=1 adbd=running crash_props=2 tmp_inode=1000 init_tracer=4503
+## 2. reboot [03:50:10]
+## 3. stock boot state [03:50:44]
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=27.37 adbd_uid=2000 adb_enabled=1 persist_usb=adb usb_state=adb adb_secure=0 adb_root= adbd=running crash_props=0 tmp_inode=1000 init_tracer=0
+## 4. authenticated network ADB [03:50:45]
+[03:50:45] == enable-adb-auth.ps1 -Serial emulator-5554
+[ro.adb.secure]: [1]
+Host public key authorized; adbd authentication configured.
+Authenticated ADB reconnected as shell UID 2000.
+enable-adb-auth.ps1 exit=0
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=33.78 adbd_uid=2000 adb_enabled=1 persist_usb=adb usb_state=adb adb_secure=1 adb_root=0 adbd=running crash_props=0 tmp_inode=1000 init_tracer=0
+adbd exits since boot: 2
+[03:50:51] waiting 244s
+## 5. network ADB [03:54:55]
+[03:54:55] == configure-network-adb.ps1 -Serial emulator-5554 -Name v46-linux-network-adb-state-boot3
+Independent platform worker: 4362
+/data/misc/device-lab/network-adb-v12/: 3 files pulled, 0 skipped. 0.0 MB/s (16 bytes in 0.005s)
+restarting adbd as non root
+configure-network-adb.ps1 exit=0
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=303.03 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running crash_props=0 tmp_inode=1000 init_tracer=0
+adbd exits since boot: 5
+[03:55:20] waiting 225s
+## 6. platform monitor and supervisor contract [03:59:05]
+[03:59:05] == start-platform-monitor.ps1 -Serial emulator-5554
+Platform monitor ready: 4587
+Framework restarted under the platform monitor; zygote64 pid=4642.
+start-platform-monitor.ps1 exit=0
+[03:59:15] == set-platform-supervisor.ps1 -State enable -Serial emulator-5554 -BinaryPath /home/anthony/lab/cache/research-v13/platform-seccomp-check -Name v46-linux-platform-contract-enabled-boot3
+/home/anthony/lab/cache/research-v13/platform-seccomp-check: 1 file pushed, 0 skipped. 100.9 MB/s (351120 bytes in 0.003s)
+Platform domain enabled after all 12 independent contract checks; restart measured applications.
+set-platform-supervisor.ps1 exit=0
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=545.40 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+adbd exits since boot: 9
+[03:59:25] waiting 233s
+## 7. laboratory scope [04:03:18]
+[04:03:18] == set-module.ps1 -State enable -IncludeRawProbe -IncludeProcProbe -ExtraPackage com.eltavine.duckdetector -RestrictIsolatedProc -Serial emulator-5554
+/home/anthony/lab/src/nerium/scripts/../module/build/runtime-scope.txt: 1 file pushed, 0 skipped. 0.6 MB/s (96 bytes in 0.000s)
+/home/anthony/lab/src/nerium/scripts/../module/build/runtime-library.txt: 1 file pushed, 0 skipped. 1.6 MB/s (125 bytes in 0.000s)
+/home/anthony/lab/src/nerium/scripts/../module/build/runtime-arm-scope.txt: 1 file pushed, 0 skipped. 0.2 MB/s (21 bytes in 0.000s)
+set-module.ps1 exit=0
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=786.19 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+adbd exits since boot:
+12-08 03:50:45.353 I/init    (    0): Service 'adbd' (pid 432) exited with status 1
+12-08 03:50:46.961 I/init    (    0): Service 'adbd' (pid 2871) exited with status 1
+12-08 03:54:55.897 I/init    (    0): Service 'adbd' (pid 3601) exited with status 1
+12-08 03:55:12.341 I/init    (    0): Service 'adbd' (pid 4420) exited with status 1
+12-08 03:55:19.420 I/init    (    0): Service 'adbd' (pid 4435) exited with status 1
+12-08 03:59:05.866 I/init    (    0): Service 'adbd' (pid 4469) exited with status 1
+12-08 03:59:10.071 I/init    (    0): Service 'adbd' (pid 4551) exited with status 1
+12-08 03:59:16.281 I/init    (    0): Service 'adbd' (pid 4708) exited with status 1
+12-08 03:59:18.774 I/init    (    0): Service 'adbd' (pid 5522) exited with status 1
+12-08 04:03:18.168 I/init    (    0): Service 'adbd' (pid 6251) exited with status 1
+12-08 04:03:20.340 I/init    (    0): Service 'adbd' (pid 8380) exited with status 1
+## 8. Duck Detector in the network ADB state [04:03:23]
+Complete
+duck: complete; detected=True; checksum and ABI verified.
+/home/anthony/lab/src/nerium/reports/v46-linux-netadb-api34-runtime-duck.json
+logcat lines: 14363
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=865.90 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+## 9. Reveny with the runtime [04:04:43]
+[36;1m     | [31;1m                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mSelect one detector from detectors.json.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+reveny exit=1
+boot_id=ca7cd170-dba7-4440-b272-152d1c11500a uptime=866.51 adbd_uid=2000 adb_enabled=0 persist_usb=mtp usb_state=mtp adb_secure=1 adb_root=0 adbd=running crash_props=0 tmp_inode=1000 init_tracer=4587
+## done [04:04:44]

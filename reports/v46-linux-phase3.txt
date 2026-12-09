@@ -1,0 +1,75 @@
+# 2026-12-08T04:18:25-03:00 — phase 3
+## 0. export of the heap-watched scan (same process) [04:18:25]
+duck: complete; detected=True; checksum and ABI verified.
+/home/anthony/lab/src/nerium/reports/v46-linux-heapwatch-api34-runtime-duck.json
+## 1. restriction lifted [04:18:40]
+[04:18:40] == set-module.ps1 -State enable -IncludeRawProbe -IncludeProcProbe -ExtraPackage com.eltavine.duckdetector -ExtraPackage com.reveny.emulator.detection.sample -Serial emulator-5554
+[31;1mset-module.ps1: [31;1mCannot bind parameter because parameter 'ExtraPackage' is specified more than once. To provide multiple values to parameters that can accept multiple values, use the array syntax. For example, "-param
+set-module.ps1 exit=1
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+## 2. Duck scan without the restriction [04:18:41]
+[36;1m     | [31;1m     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mCould not read fresh Android UI.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+## 3. restriction restored [04:19:53]
+[04:19:53] == set-module.ps1 -State enable -IncludeRawProbe -IncludeProcProbe -ExtraPackage com.eltavine.duckdetector -ExtraPackage com.reveny.emulator.detection.sample -RestrictIsolatedProc -Serial emulator-5554
+[31;1mset-module.ps1: [31;1mCannot bind parameter because parameter 'ExtraPackage' is specified more than once. To provide multiple values to parameters that can accept multiple values, use the array syntax. For example, "-param
+set-module.ps1 exit=1
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+adbd exits since boot:
+## 4. Reveny in the runtime scope [04:19:53]
+[04:19:53] == capture-external.ps1 -Name v46-linux-kernel-api34-runtime-scoped-reveny -Detector reveny-emulator -Serial emulator-5554
+- Detected x86 Architecture
+- Detected ARM Translation Property
+- Detected ARM Translation Property (2)
+capture-external.ps1 exit=0
+## 5. three Duck scans (statx/fstatat ratios) [04:19:58]
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+grep: /home/anthony/lab/src/nerium/reports/v46-linux-kernel-api34-runtime-duck3-export.txt: No such file or directory
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+grep: /home/anthony/lab/src/nerium/reports/v46-linux-kernel-api34-runtime-duck4-export.txt: No such file or directory
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+grep: /home/anthony/lab/src/nerium/reports/v46-linux-kernel-api34-runtime-duck5-export.txt: No such file or directory
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+## done [04:20:09]
+# 2026-12-08T04:23:44-03:00 — phase 3 (second run; the first failed on a parameter binding and an open file picker)
+## 1. restriction lifted, Reveny in scope [04:23:44]
+[04:23:44] == set-module.ps1 
+/home/anthony/lab/src/nerium/scripts/../module/build/runtime-library.txt: 1 file pushed, 0 skipped. 1.4 MB/s (125 bytes in 0.000s)
+/home/anthony/lab/src/nerium/scripts/../module/build/runtime-arm-scope.txt: 1 file pushed, 0 skipped. 0.3 MB/s (21 bytes in 0.000s)
+restarting adbd as non root
+set-module exit=0
+dev.androidlab.probe dev.androidlab.rawprobe dev.androidlab.procprobe com.eltavine.duckdetector com.reveny.emulator.detection.sample 
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+## 2. Duck scan without the restriction [04:23:50]
+[36;1m[31;1m[31;1m[36;1m     | [31;1mCould not read fresh Android UI.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+## 3. restriction restored [04:23:59]
+[04:23:59] == set-module.ps1 -RestrictIsolatedProc
+/home/anthony/lab/src/nerium/scripts/../module/build/runtime-library.txt: 1 file pushed, 0 skipped. 2.0 MB/s (125 bytes in 0.000s)
+/home/anthony/lab/src/nerium/scripts/../module/build/runtime-arm-scope.txt: 1 file pushed, 0 skipped. 0.1 MB/s (21 bytes in 0.000s)
+restarting adbd as non root
+set-module exit=0
+dev.androidlab.probe dev.androidlab.rawprobe dev.androidlab.procprobe com.eltavine.duckdetector com.reveny.emulator.detection.sample 
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+adbd exits since boot:
+12-08 04:23:59.465 I/init    (    0): Service 'adbd' (pid 30686) exited with status 1
+12-08 04:24:01.558 I/init    (    0): Service 'adbd' (pid 30858) exited with status 1
+## 4. Reveny in the runtime scope [04:24:05]
+[04:24:05] == capture-external.ps1 -Name v46-linux-kernel-api34-runtime-scoped-reveny -Detector reveny-emulator -Serial emulator-5554
+- Detected x86 Architecture
+- Detected ARM Translation Property
+- Detected ARM Translation Property (2)
+capture-external.ps1 exit=0
+## 5. three Duck scans (statx/fstatat ratios) [04:24:10]
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mDuck Detector is not visible.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[0m
+adbd_uid=2000 adb_enabled=0 persist_usb=mtp adb_secure=1 adb_root=0 crash_props=0 init_tracer=4587
+## done [04:24:25]

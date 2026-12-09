@@ -1,0 +1,165 @@
+{
+  "captured_at": "2026-12-08T20:23:00.7728235+00:00",
+  "detector": "duck",
+  "version": "2026.12.07-5fce0b26e916 (1173)",
+  "package": "com.eltavine.duckdetector",
+  "release": "https://github.com/eltavine/Duck-Detector-Refactoring/releases/tag/nightly-2026-12-07-5fce0b26",
+  "apk_sha256": "ffbdef20bf6f4776f0939e92fc1875702ac7899d151a0209f3b5942b63cce6a9",
+  "installed_abi": "x86_64",
+  "status": "complete",
+  "detected": true,
+  "reason": "Built-in report from the pinned APK corroborated by its current process and dashboard.",
+  "process_id": 8758,
+  "foreground": "topResumedActivity=ActivityRecord{fcb1180 u0 com.eltavine.duckdetector/.MainActivity t123}",
+  "final_foreground": "topResumedActivity=ActivityRecord{fcb1180 u0 com.eltavine.duckdetector/.MainActivity t123}",
+  "final_process_id": "8758",
+  "launch": "Capturing the explicitly identified scan after its built-in report export.",
+  "ui_result": "[✖ DANGER] Danger",
+  "visible_text": [
+    "Danger",
+    "Start with Bootloader and LSPosed.",
+    "2026.12.07-5fce0b26e916 (1173)",
+    "Build (UTC) · 2026-12-07 09:42:44",
+    "Tap to export full report",
+    "Scanned at 2026-12-08 17:18:49 · Total time 50s",
+    "4",
+    "Danger",
+    "1",
+    "Warning",
+    "20",
+    "Ready",
+    "0",
+    "Pending",
+    "Bootloader",
+    "High",
+    "6 critical boot integrity signals",
+    "Unlocked state, attestation contradictions, broken certificate trust, or verified-boot failures indicate reduced device trust.",
+    "LSPosed",
+    "High",
+    "1 high-risk LSPosed signal",
+    "Binder bridge replies, loaded Xposed classes, XposedBridge fields, callback handlers, runtime artifacts, logcat leaks, zygote permission GID mismatches, dirty SELinux policy rules, stack trace signatures, or native LSPosed keywords point to active hook-framework presence rather than passive install residue.",
+    "System Properties",
+    "High",
+    "1 high-risk property or coherence signal",
+    "Property values, raw boot contradictions, cross-source drift, cross-check drift, or property memory inconsistencies indicate insecure build state, spoofing risk, or modified boot context.",
+    "Duck Detector",
+    "Home",
+    "Settings",
+    "ALPHA"
+  ],
+  "screenshot": "v47e-duck.png",
+  "log": "v47e-duck.log",
+  "duck": {
+    "scan_statistics": {
+      "Danger": 4,
+      "Warning": 1,
+      "Ready": 20,
+      "Pending": 0
+    },
+    "module_verdicts": [
+      {
+        "severity": "DANGER",
+        "detector": "Bootloader",
+        "verdict": "6 critical boot integrity signal(s)"
+      },
+      {
+        "severity": "DANGER",
+        "detector": "LSPosed",
+        "verdict": "1 high-risk LSPosed signal(s)"
+      },
+      {
+        "severity": "DANGER",
+        "detector": "System Properties",
+        "verdict": "1 high-risk property or coherence signal(s)"
+      },
+      {
+        "severity": "DANGER",
+        "detector": "TEE",
+        "verdict": "Policy-backed attestation anomalies were detected"
+      },
+      {
+        "severity": "WARNING",
+        "detector": "ADB Runtime",
+        "verdict": "ADB enabled"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Dangerous Apps",
+        "verdict": "Behavior checks incomplete"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Kernel Check",
+        "verdict": "CVE patch state is informational"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Location Risk",
+        "verdict": "No local contract mismatch observed"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Memory",
+        "verdict": "Memory scan has reduced native coverage"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Native Root",
+        "verdict": "Native root core scan has reduced coverage"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Network Risk",
+        "verdict": "Network context collected"
+      },
+      {
+        "severity": "INFO",
+        "detector": "SU",
+        "verdict": "No root indicators"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Virtualization",
+        "verdict": "Virtualization scan has reduced coverage"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Zygisk",
+        "verdict": "Zygisk result needs more support"
+      },
+      {
+        "severity": "INFO",
+        "detector": "Zygote heap residue",
+        "verdict": "No target trace observed"
+      },
+      {
+        "severity": "CLEAR",
+        "detector": "Custom ROM",
+        "verdict": "No custom ROM signatures"
+      },
+      {
+        "severity": "CLEAR",
+        "detector": "Mount",
+        "verdict": "No suspicious mount-layer signal"
+      },
+      {
+        "severity": "CLEAR",
+        "detector": "Play Integrity Fix",
+        "verdict": "No Play Integrity residue surfaced"
+      },
+      {
+        "severity": "CLEAR",
+        "detector": "Root Managers",
+        "verdict": "No root manager apps"
+      },
+      {
+        "severity": "CLEAR",
+        "detector": "SELinux",
+        "verdict": "Enforcing"
+      }
+    ],
+    "export_report": "v47e-duck-export.txt",
+    "export_sha256": "aa048453aaa462373b4850c894bd84e4c31352dcc6725a436bd1a2cdf6f849a6",
+    "exported_report_mtime": 1796761376
+  }
+}
