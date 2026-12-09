@@ -3,13 +3,14 @@ param(
     [string]$Serial = 'emulator-5554',
     [ValidateSet('dev.androidlab.probe', 'dev.androidlab.rawprobe', 'dev.androidlab.procprobe')][string]$Package = 'dev.androidlab.probe',
     [ValidateRange(15, 60)][int]$TimeoutSeconds = 15,
-    [string]$SdkRoot = "$env:LOCALAPPDATA\Android\Sdk"
+    [string]$SdkRoot = $(if ($IsLinux) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" })
 )
 
 $ErrorActionPreference = 'Stop'
 if ($Name -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Use a simple report name without a file extension.' }
-$adb = Join-Path $SdkRoot 'platform-tools\adb.exe'
-$reports = Join-Path $PSScriptRoot '..\reports'
+if (-not $SdkRoot) { throw 'Point -SdkRoot at the Android SDK.' }
+$adb = Join-Path $SdkRoot "platform-tools/$(if ($IsLinux) { 'adb' } else { 'adb.exe' })"
+$reports = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../reports'))
 New-Item -ItemType Directory -Path $reports -Force | Out-Null
 & $adb -s $Serial shell am force-stop $package | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Could not stop Device Probe.' }

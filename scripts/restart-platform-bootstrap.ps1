@@ -12,14 +12,14 @@ try {
     foreach($targetId in $pids){
         if($targetId -notmatch '^\d+$'){throw 'Unexpected platform process identity.'}
         $executable=((& $adb -s emulator-5556 shell readlink "/proc/$targetId/exe") -join '').Trim()
-        if($executable -notmatch '^/data/misc/device-lab/bootstrap/bin/zygisk(d|\-ptrace)64( \(deleted\))?$') {throw "Refusing to stop an unrecognized platform process: $targetId"}
+        if($executable -notmatch '^/data/misc/device-lab/bootstrap/bin/(lab(d|mon)|zygisk(d|\-ptrace))64( \(deleted\))?$') {throw "Refusing to stop an unrecognized platform process: $targetId"}
     }
     foreach($targetId in $pids){ & $adb -s emulator-5556 shell kill -TERM $targetId }
     Start-Sleep -Seconds 1
     $tracer=((& $adb -s emulator-5556 shell grep TracerPid /proc/1/status) -join '').Trim()
     if($tracer -notmatch 'TracerPid:\s+0$'){throw 'The previous init tracer is still active.'}
-    & $adb -s emulator-5556 shell 'rm -f /data/misc/device-lab/bootstrap/monitor.pid /data/misc/device-lab/zygisk/cp64.sock'
-    foreach($item in @(@('zygiskd64','bin/zygiskd64'),@('zygisk-ptrace64','bin/zygisk-ptrace64'),@('libzygisk.so','lib64/libzygisk.so'))){
+    & $adb -s emulator-5556 shell 'rm -f /data/misc/device-lab/bootstrap/monitor.pid /data/misc/device-lab/run/cp64.sock'
+    foreach($item in @(@('labd64','bin/labd64'),@('labmon64','bin/labmon64'),@('libzygisk.so','lib64/libzygisk.so'))){
         $local=Join-Path $CacheRoot "build-upstream\$($item[0])"
         $remote="/data/misc/device-lab/bootstrap/$($item[1])"
         & $adb -s emulator-5556 push $local "$remote.new" | Out-Null

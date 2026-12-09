@@ -26,8 +26,8 @@ trap 'exit 143' TERM
 result=$(settings put global adb_enabled 0 2>&1)
 setprop sys.usb.config mtp
 stop adbd
-if [ -x /data/misc/device-lab/resetprop ]; then
-    /data/misc/device-lab/resetprop -n service.adb.root 0
+if [ -x /data/misc/device-lab/bootstrap/bin/resetprop ]; then
+    /data/misc/device-lab/bootstrap/bin/resetprop -n service.adb.root 0
 else
     magisk resetprop -n service.adb.root 0
 fi

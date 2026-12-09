@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Serial,
     [ValidateRange(30, 300)][int]$TimeoutSeconds = 120,
     [string]$ApkPath,
-    [string]$SdkRoot = "$env:LOCALAPPDATA\Android\Sdk"
+    [string]$SdkRoot = $(if ($IsLinux) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" })
 )
 
 # Collects one merged hardware snapshot from a streamed physical device or a
@@ -13,8 +13,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if ($Name -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Use a simple report name without a file extension.' }
+if (-not $SdkRoot) { throw 'Point -SdkRoot at the Android SDK.' }
 $package = 'dev.androidlab.hardwareprobe'
-$adb = Join-Path $SdkRoot 'platform-tools\adb.exe'
+$adb = Join-Path $SdkRoot "platform-tools/$(if ($IsLinux) { 'adb' } else { 'adb.exe' })"
 if (-not (Test-Path -LiteralPath $adb)) { throw 'Android platform tools are not installed.' }
 if (-not $ApkPath) { $ApkPath = Join-Path $PSScriptRoot '..\hardwareprobe\build\outputs\apk\debug\hardwareprobe-debug.apk' }
 if (-not (Test-Path -LiteralPath $ApkPath)) { throw 'Build the Hardware Probe APK first.' }
@@ -32,6 +33,14 @@ function Get-DeviceProp([string]$Key) {
 
 function Get-ShellOutput([string]$Command) {
     $value = (& $adb -s $Serial shell $Command) -join "`n"
+    if ($LASTEXITCODE -ne 0) { throw "Shell collection failed: $Command" }
+    return $value
+}
+
+# A view the shell may be refused on some images (the kernel's input and sound tables are
+# closed to it on current ones): what the shell is answered is kept as it is, the exit status is not.
+function Get-ShellView([string]$Command) {
+    $value = (& $adb -s $Serial shell "$Command 2>&1; true") -join "`n"
     if ($LASTEXITCODE -ne 0) { throw "Shell collection failed: $Command" }
     return $value
 }
@@ -95,12 +104,12 @@ $shellCpuinfo = Get-ShellOutput 'cat /proc/cpuinfo'
 $shellVersion = Get-ShellOutput 'cat /proc/version'
 $shellMeminfo = Get-ShellOutput 'cat /proc/meminfo'
 $shellOnline = Get-ShellOutput 'cat /sys/devices/system/cpu/online /sys/devices/system/cpu/present /sys/devices/system/cpu/possible'
-$shellCpufreq = Get-ShellOutput 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "== $p"; for f in related_cpus cpuinfo_min_freq cpuinfo_max_freq scaling_driver cpuinfo_cur_freq; do echo "-- $f"; cat "$p/$f" 2>/dev/null; done; done'
-$shellInput = Get-ShellOutput 'cat /proc/bus/input/devices'
-$shellAsound = Get-ShellOutput 'cat /proc/asound/cards'
-$dumpsysSensors = Get-ShellOutput 'dumpsys sensorservice'
-$dumpsysDisplay = Get-ShellOutput 'dumpsys display'
-$dumpsysCamera = Get-ShellOutput 'dumpsys media.camera'
+$shellCpufreq = Get-ShellView 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "== $p"; for f in related_cpus cpuinfo_min_freq cpuinfo_max_freq scaling_driver cpuinfo_cur_freq; do echo "-- $f"; cat "$p/$f"; done; done'
+$shellInput = Get-ShellView 'cat /proc/bus/input/devices'
+$shellAsound = Get-ShellView 'cat /proc/asound/cards'
+$dumpsysSensors = Get-ShellView 'dumpsys sensorservice'
+$dumpsysDisplay = Get-ShellView 'dumpsys display'
+$dumpsysCamera = Get-ShellView 'dumpsys media.camera'
 
 $identityAfter = Get-DeviceIdentity
 foreach ($key in $identityBefore.Keys) {

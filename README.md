@@ -8,17 +8,19 @@ The name is the oleander genus, *Nerium*. It's a pretty plant, hard to kill, and
 
 ## Where it stands
 
-| Detector | Baseline | Current |
+These are the numbers on the current lab: an Android 14 Google APIs x86_64 AVD running on a Linux host, with the detector builds named in the table. (The v0.44 numbers, taken on the earlier `nightly-2026-10-24` build and on a different image and kernel, are in `EXPERIMENT.md`.)
+
+| Detector | Stock emulator | With the runtime |
 | --- | --- | --- |
-| Device Probe (54 frozen checks) | 28 detections | **0** |
-| Raw Proc Probe (79 frozen checks) | 41 detections | **0** |
-| Proc Interface Probe (99 frozen checks) | 14 detections | **0** |
+| Device Probe (54 frozen checks) | 29 detections | **0** |
+| Raw Proc Probe (79 frozen checks) | 20 detections | **0** |
+| Proc Interface Probe (99 frozen checks) | 7 detections, 95 runnable | **0**, 1 unavailable |
 | [Reveny](https://github.com/reveny/Android-Emulator-Detection) v1.5.0 | 4 findings | **0** |
-| [Duck Detector](https://github.com/eltavine/Duck-Detector-Refactoring) `nightly-2026-10-24` | 6 danger modules | **1 danger, 2 warnings, 20 ready, 0 pending** |
+| [Duck Detector](https://github.com/eltavine/Duck-Detector-Refactoring) build 1173 (`nightly-2026-12-07-5fce0b26`) | 6 danger, 2 warnings | **2 danger, 0 warnings** with ADB stopped (a repeat gave 3 danger, 1 warning); **3 danger, 2 warnings** with USB debugging on |
 
-All 232 frozen checks pass, and none of them is waved through as "unavailable". Duck Detector still reports one danger module, TEE, and two warnings, Bootloader and ADB. That wall is described below. Play Integrity still returns an empty device-recognition verdict, while our locked physical control device (a Galaxy S25 Ultra rented through Firebase) returns `MEETS_DEVICE_INTEGRITY`. We show that gap rather than hide it.
+231 of the 232 frozen checks pass. The one that doesn't, `proc.numa_maps`, can't run on this image because the emulator kernel has `CONFIG_NUMA` off. Stock answers the same way, and it's recorded as unavailable. With ADB stopped, Duck's danger modules are down to Bootloader and TEE. Two of its cards come and go: LSPosed (its own keyword found in its own heap) and Native Root (a timing ratio that the platform disturbs). With USB debugging on, it adds a warning for ADB and one for `persist.sys.usb.config`. The wall behind Bootloader and TEE is described below. Play Integrity still returns an empty device-recognition verdict, while our locked physical control device (a Galaxy S25 Ultra rented through Firebase) returns `MEETS_DEVICE_INTEGRITY`. We show that gap rather than hide it.
 
-Every number in the table comes with a before-and-after capture in [`reports/`](reports), with matching APK hashes and installed ABIs. The version-by-version history is in [EXPERIMENT.md](EXPERIMENT.md). It's about 170 KB of lab notebook, and it's the best read here if you like this kind of thing.
+Every number in the table comes with a before-and-after capture in [`reports/`](reports), with matching APK hashes and installed ABIs. The version-by-version history is in [EXPERIMENT.md](EXPERIMENT.md). It's about 200 KB of lab notebook, and it's the best read here if you like this kind of thing.
 
 ## What this is, and the ground rules
 
@@ -29,7 +31,7 @@ This is a research lab. It runs on **our own AVDs and rented lab hardware**. It 
 Detectors look for tells everywhere, so the lab answers layer by layer:
 
 - **Identity (`module`)**: a scoped Zygisk runtime that rewrites what Java and native code see, such as `Build` fields, system properties and sensor names. It presents a Pixel 8 fingerprint (from Google's own published research artifact) instead of `google/sdk_gphone64_x86_64`.
-- **Namespaces (`module/src/main/cpp`)**: before an app specializes, it gets a private mount namespace with a reference `/proc/cpuinfo` and its own property areas, remapped at their original addresses (the serial area included). Magisk mounts are actually unmounted, not just hidden from `mountinfo`.
+- **Namespaces (`module/src/main/cpp`)**: before an app specializes, it gets its own view of the files that name it. `/proc/cpuinfo` and the property areas come from the broker's snapshots, and the property areas are mapped over zygote's at the same addresses (the serial area included). Magisk mounts are actually unmounted, not just hidden from `mountinfo`.
 - **The syscall broker**: a seccomp user-notification filter that answers `uname`, `open`/`openat`/`openat2`, the `stat` family and friends from snapshots injected as real read-only file descriptors (`SECCOMP_IOCTL_NOTIF_ADDFD`). The kernel fields we're allowed to keep stay as they are; the ones that leak are served from the reference.
 - **The kernel itself**: one AVD runs a kernel built from the matching Android common revision with `CONFIG_NUMA` on. The stock emulator kernel has no `numa_maps`, and detectors noticed. We'd rather restore the real interface than fake it.
 - **The environment**: an adbd that's really authenticated, MTP that's really applied, the legacy mDNS advertiser really stopped during measurement windows, SELinux left Enforcing (policy hash verified), and a Magisk-free bootstrap that boots root without leaving `tmpfs magisk` mounts where cross-process scanners can read them.
@@ -60,6 +62,7 @@ Nothing counts as clear unless it went through this process:
 | `relay/`, `relayworker/`, `relayrequester/` | The Firebase relay for physical-device controls |
 | `hardwareprobe/` | Hardware snapshot probe (see below) |
 | `scripts/` | About 120 build, capture and verify scripts. PowerShell on the host, POSIX in the guest |
+| `linuxlab/` | Setup and day-to-day scripts for running the lab on a Linux host (KVM): start, probes, Duck scans |
 | `reports/` | The evidence: JSON, logs, exports. Screenshots and frozen APKs stay local |
 
 ## Build
@@ -93,7 +96,7 @@ If port 5554 is taken, boot the lab on `-Port 5556` and pass `-Serial emulator-5
 
 From there the README hands off to the scripts: `capture-detector.ps1` (Reveny, hash-verified), `capture-external.ps1` (the pinned detector catalog in `scripts/detectors.json`), `export-duck.ps1` (Duck's own export, matched to the live UI), `capture-attestation.ps1` (Keystore chains plus the host-side `verify-attestation.py`) and `capture-play-integrity.ps1`. Each one fails loudly instead of guessing. The longer recipes (NUMA AVD, offline ADB windows, platform supervisor, per-version steps) are in [EXPERIMENT.md](EXPERIMENT.md).
 
-## Physical hardware reference (current work)
+## Physical hardware reference
 
 The remaining tells are hardware-shaped. Our CPU snapshot is the native bridge's generic ARM view, sensor labels are cosmetic, and GLES strings are neutral. The next milestone is a reference profile captured from **real hardware**. Firebase Test Lab rents real Pixels by the minute, which is cheaper than buying a Pixel and much cheaper than guessing.
 
@@ -118,7 +121,7 @@ The full list is at the end of [EXPERIMENT.md](EXPERIMENT.md). The short version
 
 ## References
 
-- [EXPERIMENT.md](EXPERIMENT.md): the complete lab notebook, v0.1 through v0.44
+- [EXPERIMENT.md](EXPERIMENT.md): the complete lab notebook, v0.1 through v0.47
 - [Zygisk API](https://github.com/topjohnwu/Magisk/blob/master/docs/guides.md#zygisk) and [seccomp user notification](https://docs.kernel.org/userspace-api/seccomp_filter.html#userspace-notification)
 - [Android key attestation](https://source.android.com/docs/security/features/keystore/attestation) and [Play Integrity verdicts](https://developer.android.com/google/play/integrity/verdicts)
 - [hidemyemulator.com](https://hidemyemulator.com/en/): the paid product this project is an answer to

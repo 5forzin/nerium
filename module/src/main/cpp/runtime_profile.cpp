@@ -2,9 +2,12 @@
 #include <android/log.h>
 #include <dlfcn.h>
 #include <elf.h>
+#include <link.h>
 #include <EGL/egl.h>
 #include <GLES2/gl2.h>
+#include <GLES3/gl3.h>
 #include <sys/auxv.h>
+#include <sys/mman.h>
 #include <unistd.h>
 #include "vendor/zygisk.hpp"
 
@@ -14,11 +17,25 @@
 #include <cstdlib>
 #include <map>
 #include <mutex>
+#include <sstream>
 #include <string>
+#include <vector>
 
 namespace {
 using GlString = const GLubyte* (*)(GLenum);
 GlString original_string = nullptr;
+using GlStringIndexed = const GLubyte* (*)(GLenum, GLuint);
+GlStringIndexed original_indexed = nullptr;
+GlString original_context_string = nullptr;
+using GetIntegerv = void (*)(GLenum, GLint*);
+GetIntegerv original_integer = nullptr;
+// The loader's tables of the driver's entry points, one for each GLES version, which it hands a
+// thread together with the thread's context. Where the three entries asked about extensions
+// sit in a table is read from the stubs of their neighbours, and the tables themselves from
+// the connection, when the graphics are configured.
+unsigned char* graphics_connection = nullptr;
+std::array<void*, 2> original_table_string{}, original_table_indexed{}, original_table_integer{};
+bool graphics_tables = false;
 std::array<Elf64_auxv_t, 130> auxiliary{};
 constexpr char platform[] = "aarch64";
 using SensorAtIndex = jboolean (*)(JNIEnv*, jclass, jlong, jobject, jint);
@@ -112,8 +129,25 @@ jboolean sensor_profile(JNIEnv* env, jclass type, jlong manager, jobject sensor,
     return result;
 }
 
-const GLubyte* graphics_string(GLenum name) {
-    const GLubyte* value = original_string(name);
+// The extensions the emulator's driver adds for its own host protocol name it; no phone
+// driver lists them.
+bool emulator_extension(const char* name) { return std::strncmp(name, "ANDROID_EMU", 11) == 0; }
+
+std::string without_emulator_extensions(const std::string& value) {
+    std::istringstream input(value);
+    std::ostringstream kept;
+    std::string name;
+    while (input >> name) {
+        if (emulator_extension(name.c_str())) continue;
+        if (kept.tellp() > 0) kept << ' ';
+        kept << name;
+    }
+    return kept.str();
+}
+
+// The strings of a phone's driver where the emulator's would name it, and the driver's own
+// for everything else.
+const GLubyte* profile_gl_string(GLenum name, const GLubyte* value) {
     if (!value) return nullptr;
     if (name == GL_VENDOR) return reinterpret_cast<const GLubyte*>("ARM");
     if (name == GL_RENDERER) return reinterpret_cast<const GLubyte*>("Mali-G715");
@@ -128,7 +162,232 @@ const GLubyte* graphics_string(GLenum name) {
         if (suffix != std::string::npos) version.resize(suffix);
         return reinterpret_cast<const GLubyte*>(version.c_str());
     }
+    if (name == GL_EXTENSIONS) {
+        static std::mutex mutex;
+        static std::map<std::string, std::string> filtered;
+        std::lock_guard<std::mutex> lock(mutex);
+        const std::string actual(reinterpret_cast<const char*>(value));
+        auto entry = filtered.try_emplace(actual, without_emulator_extensions(actual)).first;
+        return reinterpret_cast<const GLubyte*>(entry->second.c_str());
+    }
     return value;
+}
+
+// The extension names of the list a driver without the emulator's would give, in its order;
+// one list for each list the driver gave.
+const std::vector<std::string>* profile_extensions(const GLubyte* value) {
+    static std::mutex mutex;
+    static std::map<std::string, std::vector<std::string>> lists;
+    std::lock_guard<std::mutex> lock(mutex);
+    const std::string actual(reinterpret_cast<const char*>(value));
+    auto entry = lists.find(actual);
+    if (entry == lists.end()) {
+        std::vector<std::string> names;
+        std::istringstream input(actual);
+        std::string name;
+        while (input >> name) {
+            if (!emulator_extension(name.c_str())) names.push_back(name);
+        }
+        entry = lists.emplace(actual, std::move(names)).first;
+    }
+    return &entry->second;
+}
+
+// The extension at `index`, or nothing past the end, as glGetString(GL_EXTENSIONS) lists them.
+const GLubyte* profile_extension_at(GLuint index, const GLubyte* all) {
+    const auto* names = profile_extensions(all);
+    return index < names->size() ? reinterpret_cast<const GLubyte*>((*names)[index].c_str()) : nullptr;
+}
+
+// The same answers for a call that reaches a table of the loader directly. The wrappers of
+// either GLES version read glGetStringi and glGetIntegerv from the table a thread holds with
+// its context, and glGetString from it whenever the loader has no list for the thread — that
+// is, for every name but GL_EXTENSIONS. libandroid_runtime binds all three to the GLES1
+// wrapper, so this is the way the Java bindings come in.
+template <unsigned Table>
+const GLubyte* table_string(GLenum name) {
+    const auto driver = reinterpret_cast<GlString>(original_table_string[Table]);
+    return profile_gl_string(name, driver ? driver(name) : nullptr);
+}
+
+template <unsigned Table>
+const GLubyte* table_indexed(GLenum name, GLuint index) {
+    const auto driver = reinterpret_cast<GlString>(original_table_string[Table]);
+    if (name == GL_EXTENSIONS && driver) {
+        if (const GLubyte* all = driver(GL_EXTENSIONS)) return profile_extension_at(index, all);
+    }
+    const auto indexed = reinterpret_cast<GlStringIndexed>(original_table_indexed[Table]);
+    return indexed ? indexed(name, index) : nullptr;
+}
+
+template <unsigned Table>
+void table_integer(GLenum pname, GLint* params) {
+    const auto driver = reinterpret_cast<GlString>(original_table_string[Table]);
+    if (pname == GL_NUM_EXTENSIONS && params && driver) {
+        if (const GLubyte* all = driver(GL_EXTENSIONS)) {
+            *params = static_cast<GLint>(profile_extensions(all)->size());
+            return;
+        }
+    }
+    const auto integer = reinterpret_cast<GetIntegerv>(original_table_integer[Table]);
+    if (integer) integer(pname, params);
+}
+
+// In the connection, the two tables follow its driver handle; in a table, the three entries
+// each sit where the platform's list has them.
+constexpr size_t connection_hooks = 0x8;
+constexpr size_t table_string_offset = 0xDD0, table_indexed_offset = 0xDD8, table_integer_offset = 0xB78;
+
+// Points the three entries of both tables at the hooks, keeping what they held. The loader
+// fills the tables when it loads a driver, and again whenever it loads another, so every call
+// through the slots and the GLES1 wrapper's entry looks once more; a call that comes to a
+// table by no other way, after such a load, gets the driver's own answer until then.
+void retarget_driver_entries() {
+    if (!graphics_tables) return;
+    for (unsigned table = 0; table < 2; ++table) {
+        unsigned char* entries = __atomic_load_n(reinterpret_cast<unsigned char**>(graphics_connection + connection_hooks) + table,
+                __ATOMIC_ACQUIRE);
+        if (!entries) continue;
+        // An entry holds the hook already, the driver's function, or — for one the driver does
+        // not have — a stand-in of the loader's own, which stays.
+        auto point = [&](size_t offset, void* replacement, void** original) {
+            void** entry = reinterpret_cast<void**>(entries + offset);
+            void* value = __atomic_load_n(entry, __ATOMIC_ACQUIRE);
+            if (value == replacement) return;
+            Dl_info image{};
+            if (!dladdr(value, &image) || std::strstr(image.dli_fname ? image.dli_fname : "", "/libEGL.so") != nullptr) return;
+            *original = value;
+            __atomic_store_n(entry, replacement, __ATOMIC_RELEASE);
+        };
+        point(table_string_offset, table == 0 ? reinterpret_cast<void*>(&table_string<0>) : reinterpret_cast<void*>(&table_string<1>),
+                &original_table_string[table]);
+        point(table_indexed_offset, table == 0 ? reinterpret_cast<void*>(&table_indexed<0>) : reinterpret_cast<void*>(&table_indexed<1>),
+                &original_table_indexed[table]);
+        point(table_integer_offset, table == 0 ? reinterpret_cast<void*>(&table_integer<0>) : reinterpret_cast<void*>(&table_integer<1>),
+                &original_table_integer[table]);
+    }
+}
+
+const GLubyte* graphics_string(GLenum name) {
+    retarget_driver_entries();
+    return profile_gl_string(name, original_string(name));
+}
+
+const GLubyte* graphics_string_indexed(GLenum name, GLuint index) {
+    retarget_driver_entries();
+    // The loader answers from the list it built for the context, which holds every name the
+    // driver gave; the count of these names is answered the same way (graphics_integer).
+    if (name == GL_EXTENSIONS) {
+        if (const GLubyte* all = original_string(GL_EXTENSIONS)) return profile_extension_at(index, all);
+    }
+    return original_indexed(name, index);
+}
+
+// GL_NUM_EXTENSIONS counts the list glGetString(GL_EXTENSIONS) gives, not the driver's.
+void graphics_integer(GLenum pname, GLint* params) {
+    retarget_driver_entries();
+    if (pname == GL_NUM_EXTENSIONS && params) {
+        if (const GLubyte* all = original_string(GL_EXTENSIONS)) {
+            *params = static_cast<GLint>(profile_extensions(all)->size());
+            return;
+        }
+    }
+    original_integer(pname, params);
+}
+
+const GLubyte* graphics_string_current(GLenum name) {
+    retarget_driver_entries();
+    return original_context_string ? profile_gl_string(name, original_context_string(name)) : nullptr;
+}
+
+// The offset a stub of libGLESv2 jumps through (`jmp *offset(%rax)`: FF A0, then the offset),
+// or -1 when the stub does not.
+long jump_offset(const unsigned char* code) {
+    for (size_t index = 0; code && index < 24; ++index) {
+        if (code[index] != 0xff || code[index + 1] != 0xa0) continue;
+        uint32_t offset = 0;
+        std::memcpy(&offset, code + index + 2, sizeof(offset));
+        return offset;
+    }
+    return -1;
+}
+
+// Whether the first bytes of the code hold the pattern.
+bool holds(const unsigned char* code, const unsigned char* pattern, size_t length) {
+    for (size_t index = 0; code && index + length <= 24; ++index) {
+        if (std::memcmp(code + index, pattern, length) == 0) return true;
+    }
+    return false;
+}
+
+// Points the entry through which `library` reaches `symbol` at `replacement`. The entry is
+// looked up in the library's own relocation tables and must hold `symbol`'s address; its page
+// is made writable for the store, and sealed again only where a relro segment covers it.
+// Returns what the entry held, or nullptr when there is no such entry holding that address.
+// Points the entry through which a library reaches `symbol` at `replacement`. The library is
+// the one that owns `known`, an address inside it; the entry is looked up in its own relocation
+// tables and must hold `symbol`'s address; its page is made writable for the store, and sealed
+// again only where a relro segment covers it. Returns what the entry held, or nullptr when
+// there is no such entry holding that address.
+void* retarget(const void* known, const char* symbol, void* expected, void* replacement) {
+    Dl_info image{};
+    if (!known || !dladdr(known, &image) || !image.dli_fbase) return nullptr;
+    const uintptr_t base = reinterpret_cast<uintptr_t>(image.dli_fbase);
+    // The program headers of that mapping, found by the address it is loaded at.
+    struct Layout { uintptr_t base; const Elf64_Phdr* headers; unsigned count; } layout{base, nullptr, 0};
+    dl_iterate_phdr([](dl_phdr_info* info, size_t, void* data) -> int {
+        auto* found = static_cast<Layout*>(data);
+        if (info->dlpi_addr != found->base) return 0;
+        found->headers = info->dlpi_phdr;
+        found->count = info->dlpi_phnum;
+        return 1;
+    }, &layout);
+    if (layout.headers == nullptr) return nullptr;
+    const Elf64_Dyn* dynamic = nullptr;
+    uintptr_t sealed_start = 0, sealed_size = 0;
+    for (unsigned index = 0; index < layout.count; ++index) {
+        const Elf64_Phdr& header = layout.headers[index];
+        if (header.p_type == PT_DYNAMIC) dynamic = reinterpret_cast<const Elf64_Dyn*>(base + header.p_vaddr);
+        else if (header.p_type == PT_GNU_RELRO) { sealed_start = base + header.p_vaddr; sealed_size = header.p_memsz; }
+    }
+    if (dynamic == nullptr) return nullptr;
+    const Elf64_Rela* tables[2]{};
+    size_t sizes[2]{};
+    const Elf64_Sym* symbols = nullptr;
+    uintptr_t strings = 0;
+    for (const Elf64_Dyn* entry = dynamic; entry->d_tag != DT_NULL; ++entry) {
+        // An address in the table is as the file has it until the load base is added.
+        const uintptr_t address = entry->d_un.d_ptr < base ? base + entry->d_un.d_ptr : entry->d_un.d_ptr;
+        switch (entry->d_tag) {
+            case DT_JMPREL: tables[0] = reinterpret_cast<const Elf64_Rela*>(address); break;
+            case DT_PLTRELSZ: sizes[0] = entry->d_un.d_val; break;
+            case DT_RELA: tables[1] = reinterpret_cast<const Elf64_Rela*>(address); break;
+            case DT_RELASZ: sizes[1] = entry->d_un.d_val; break;
+            case DT_SYMTAB: symbols = reinterpret_cast<const Elf64_Sym*>(address); break;
+            case DT_STRTAB: strings = address; break;
+            default: break;
+        }
+    }
+    if (symbols == nullptr || strings == 0) return nullptr;
+    for (unsigned table = 0; table < 2; ++table) {
+        for (size_t index = 0; tables[table] != nullptr && index < sizes[table] / sizeof(Elf64_Rela); ++index) {
+            const Elf64_Rela& relocation = tables[table][index];
+            const uint32_t kind = ELF64_R_TYPE(relocation.r_info);
+            if (kind != R_X86_64_JUMP_SLOT && kind != R_X86_64_GLOB_DAT) continue;
+            const char* name = reinterpret_cast<const char*>(strings + symbols[ELF64_R_SYM(relocation.r_info)].st_name);
+            if (std::strcmp(name, symbol) != 0) continue;
+            void** entry = reinterpret_cast<void**>(base + relocation.r_offset);
+            if (*entry != expected) return nullptr;
+            const uintptr_t page = static_cast<uintptr_t>(sysconf(_SC_PAGESIZE));
+            void* start = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(entry) & ~(page - 1));
+            const bool sealed = sealed_size != 0 && reinterpret_cast<uintptr_t>(entry) - sealed_start < sealed_size;
+            if (sealed && mprotect(start, static_cast<size_t>(page), PROT_READ | PROT_WRITE) != 0) return nullptr;
+            __atomic_store_n(entry, replacement, __ATOMIC_RELEASE);
+            if (sealed) mprotect(start, static_cast<size_t>(page), PROT_READ);
+            return expected;
+        }
+    }
+    return nullptr;
 }
 
 bool configure_graphics() {
@@ -137,19 +396,69 @@ bool configure_graphics() {
     void* egl = dlopen("libEGL.so", RTLD_NOW | RTLD_LOCAL);
     if (!gles || !egl) return false;
     const auto* getter = static_cast<const unsigned char*>(dlsym(gles, "glGetString"));
+    const auto* indexed = static_cast<const unsigned char*>(dlsym(gles, "glGetStringi"));
     constexpr unsigned char prefix[] = {0x53, 0x89, 0xfb, 0xe8};
     constexpr unsigned char suffix[] = {0x89, 0xdf, 0x5b, 0xff, 0xa0, 0x10, 0x05, 0, 0};
-    if (!getter || std::memcmp(getter, prefix, sizeof(prefix)) != 0
-            || std::memcmp(getter + 8, suffix, sizeof(suffix)) != 0) return false;
+    constexpr unsigned char indexed_prefix[] = {0x55, 0x53, 0x50, 0x89, 0xf3, 0x89, 0xfd, 0xe8};
+    constexpr unsigned char indexed_load[] = {0x48, 0x8b, 0x80, 0x18, 0x05, 0, 0};
+    if (!getter || !indexed || std::memcmp(getter, prefix, sizeof(prefix)) != 0
+            || std::memcmp(getter + 8, suffix, sizeof(suffix)) != 0
+            || std::memcmp(indexed, indexed_prefix, sizeof(indexed_prefix)) != 0
+            || std::memcmp(indexed + 12, indexed_load, sizeof(indexed_load)) != 0) return false;
     using Connection = unsigned char* (*)();
     auto connection = reinterpret_cast<Connection>(dlsym(egl, "_ZN7android18egl_get_connectionEv"));
     if (!connection || eglGetDisplay(EGL_DEFAULT_DISPLAY) == EGL_NO_DISPLAY) return false;
     auto** slot = reinterpret_cast<GlString*>(connection() + 0x510);
+    auto** indexed_slot = reinterpret_cast<GlStringIndexed*>(connection() + 0x518);
     Dl_info target{};
     if (!*slot || !dladdr(reinterpret_cast<void*>(*slot), &target) || !target.dli_fname
             || std::strstr(target.dli_fname, "/libEGL.so") == nullptr) return false;
     original_string = *slot;
     __atomic_store_n(slot, graphics_string, __ATOMIC_RELEASE);
+    if (*indexed_slot) {
+        original_indexed = *indexed_slot;
+        __atomic_store_n(indexed_slot, graphics_string_indexed, __ATOMIC_RELEASE);
+    }
+    // GL_NUM_EXTENSIONS is answered by the platform's own glGetIntegerv, from the list the
+    // loader built for the context; the stub of libGLESv2 loads it from the connection.
+    constexpr unsigned char integer_load[] = {0x48, 0x8b, 0x80, 0x30, 0x05, 0, 0};
+    auto** integer_slot = reinterpret_cast<GetIntegerv*>(connection() + 0x530);
+    const bool integer_stub = holds(static_cast<const unsigned char*>(dlsym(gles, "glGetIntegerv")), integer_load,
+            sizeof(integer_load));
+    if (integer_stub && *integer_slot && dladdr(reinterpret_cast<void*>(*integer_slot), &target) && target.dli_fname
+            && std::strstr(target.dli_fname, "/libEGL.so") != nullptr) {
+        original_integer = *integer_slot;
+        __atomic_store_n(integer_slot, graphics_integer, __ATOMIC_RELEASE);
+    }
+    // The two tables of the driver's entry points: every other way to the strings ends in them.
+    // Each entry is placed by the stubs of the entries on either side of it in the platform's
+    // list, which jump through their own places.
+    const auto* before_string = static_cast<const unsigned char*>(dlsym(gles, "glGetShaderiv"));
+    const auto* after_string = static_cast<const unsigned char*>(dlsym(gles, "glGetSynciv"));
+    const auto* before_integer = static_cast<const unsigned char*>(dlsym(gles, "glGetIntegeri_vEXT"));
+    const auto* after_integer = static_cast<const unsigned char*>(dlsym(gles, "glGetInternalformatSampleivNV"));
+    graphics_connection = connection();
+    const long string_offset = table_string_offset, integer_offset = table_integer_offset;
+    graphics_tables = jump_offset(before_string) == string_offset - 8 && jump_offset(after_string) == string_offset + 16
+            && jump_offset(before_integer) == integer_offset - 8 && jump_offset(after_integer) == integer_offset + 8;
+    if (graphics_tables) retarget_driver_entries();
+    // The list of extensions comes in from Java another way: libandroid_runtime holds
+    // glGetString from libGLESv1_CM, whose wrapper asks libEGL for the list the loader built
+    // for the current context before it reads a table. The wrapper is taken as
+    // libandroid_runtime takes it, by name and version through the global scope, so it is the
+    // copy its calls reach even where a loader namespace holds another. Asking for the display
+    // above has the loader bind the driver in this process, as it does in any process that
+    // draws; no context is made here.
+    constexpr char symbol[] = "_ZN7android34egl_get_string_for_current_contextEj";
+    const void* wrapper = dlvsym(RTLD_DEFAULT, "glGetString", "LIBGLESv1_CM");
+    if (!wrapper) {
+        if (void* gles1 = dlopen("libGLESv1_CM.so", RTLD_NOW | RTLD_LOCAL | RTLD_NOLOAD)) wrapper = dlsym(gles1, "glGetString");
+    }
+    void* ask = wrapper ? dlsym(egl, symbol) : nullptr;
+    if (ask) original_context_string = reinterpret_cast<GlString>(
+            retarget(wrapper, symbol, ask, reinterpret_cast<void*>(graphics_string_current)));
+    __android_log_print(ANDROID_LOG_INFO, "DeviceLabRuntime", "graphics java path=%d tables=%d count=%d",
+            original_context_string != nullptr, graphics_tables, original_integer != nullptr);
     return true;
 }
 
@@ -202,12 +511,17 @@ bool configure_build(JNIEnv* env) {
         {"MANUFACTURER", "Google"}, {"BRAND", "google"}, {"MODEL", "Pixel 8"},
         {"DEVICE", "shiba"}, {"PRODUCT", "shiba"}, {"HARDWARE", "shiba"}, {"BOARD", "zuma"},
         {"FINGERPRINT", "google/shiba/shiba:14/AP1A.240505.005/11677807:user/release-keys"},
-        {"ID", "AP1A.240505.005"}, {"TYPE", "user"}, {"TAGS", "release-keys"}
+        {"ID", "AP1A.240505.005"}, {"DISPLAY", "AP1A.240505.005"}, {"TYPE", "user"}, {"TAGS", "release-keys"},
+        {"SOC_MANUFACTURER", "Google"}, {"SOC_MODEL", "Tensor G3"}
     };
     for (const auto& field : fields) if (!set_string(env, build, field.first, field.second)) return false;
     if (!set_string(env, version, "INCREMENTAL", "11677807")) return false;
+    // The security patch level of that build, as the property areas say it too.
+    if (!set_string(env, version, "SECURITY_PATCH", "2024-05-05")) return false;
     jclass string = env->FindClass("java/lang/String");
     jstring abi = env->NewStringUTF("arm64-v8a");
+    if (!set_string(env, build, "CPU_ABI", "arm64-v8a")) return false;
+    if (!set_string(env, build, "CPU_ABI2", "")) return false;
     for (const char* name : {"SUPPORTED_ABIS", "SUPPORTED_64_BIT_ABIS", "SUPPORTED_32_BIT_ABIS"}) {
         jfieldID field = env->GetStaticFieldID(build, name, "[Ljava/lang/String;");
         if (!field) return false;
@@ -216,6 +530,16 @@ bool configure_build(JNIEnv* env) {
         env->DeleteLocalRef(values);
     }
     env->DeleteLocalRef(abi);
+    // Zygote cached these from the image's own build type and QEMU property.
+    const std::pair<const char*, jboolean> flags[] = {
+        {"IS_EMULATOR", JNI_FALSE}, {"IS_ENG", JNI_FALSE}, {"IS_USER", JNI_TRUE}, {"IS_USERDEBUG", JNI_FALSE}
+    };
+    for (const auto& flag : flags) {
+        jfieldID field = env->GetStaticFieldID(build, flag.first, "Z");
+        if (!field) { if (env->ExceptionCheck()) env->ExceptionClear(); return false; }
+        env->SetStaticBooleanField(build, field, flag.second);
+        if (env->ExceptionCheck()) return false;
+    }
     return !env->ExceptionCheck();
 }
 }

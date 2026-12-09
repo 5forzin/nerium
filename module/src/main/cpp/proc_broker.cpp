@@ -1,5 +1,7 @@
 #include "proc_broker.hpp"
+#include "profile.hpp"
 #include <android/log.h>
+#include <dlfcn.h>
 #include <fcntl.h>
 #include <limits.h>
 #include <linux/stat.h>
@@ -11,6 +13,7 @@
 #include <sys/syscall.h>
 #include <sys/xattr.h>
 #include <sys/mman.h>
+#include <time.h>
 #include <unistd.h>
 #include <cerrno>
 #include <cstdio>
@@ -74,6 +77,89 @@ std::string read_link(const std::string& path) {
     char value[PATH_MAX];
     const ssize_t count = readlink(path.c_str(), value, sizeof(value));
     return count > 0 ? std::string(value, static_cast<size_t>(count)) : std::string{};
+}
+// The property areas this process group serves. Each descriptor is a clone that was opened
+// through the area's own path in a mount namespace no process lives in; while that namespace
+// stays in use, the descriptor reports the path, and it reads as the area with the profile.
+struct Area { std::string path; int fd; dev_t device; ino_t inode; std::string context; };
+constexpr char area_directory[] = "/dev/__properties__/";
+std::vector<Area> areas;
+int area_namespace = -1;
+bool area_descriptor_logged = false;
+
+// Whether the policy lets the requester read what the area is labeled as. The question is put
+// to the policy itself, so an area init keeps from that domain is refused here exactly as its
+// open would have been; without an answer the open goes on as it would have.
+bool area_readable(const Area& area, uint32_t pid) {
+    using Check = int (*)(const char*, const char*, const char*, const char*, void*);
+    static const Check check = []() -> Check {
+        if (void* library = dlopen("libselinux.so", RTLD_NOW | RTLD_LOCAL)) {
+            return reinterpret_cast<Check>(dlsym(library, "selinux_check_access"));
+        }
+        return nullptr;
+    }();
+    if (!check || area.context.empty()) return true;
+    FILE* current = fopen((proc_base(pid) + "/attr/current").c_str(), "re");
+    if (!current) return true;
+    char requester[128]{};
+    const bool known = fgets(requester, sizeof(requester), current) != nullptr;
+    fclose(current);
+    return !known || check(requester, area.context.c_str(), "file", "read", nullptr) == 0;
+}
+
+const Area* area_descriptor(uint32_t pid, int fd) {
+    struct stat info{};
+    if (areas.empty() || stat((proc_base(pid) + "/fd/" + std::to_string(fd)).c_str(), &info) != 0) return nullptr;
+    for (const auto& area : areas) if (info.st_dev == area.device && info.st_ino == area.inode) return &area;
+    return nullptr;
+}
+
+const Area* property_area(uint32_t pid, int directory, const std::string& input) {
+    std::string path = input;
+    if (path.empty()) return nullptr;
+    if (path[0] != '/') {
+        const std::string base = directory == AT_FDCWD ? proc_base(pid) + "/cwd"
+                : proc_base(pid) + "/fd/" + std::to_string(directory);
+        const std::string link = read_link(base);
+        if (link.empty()) return nullptr;
+        path = link + "/" + path;
+    }
+    // A caller may reach an area through its own root link.
+    for (const char* prefix : {"/proc/self/root", "/proc/thread-self/root"}) {
+        const size_t length = std::strlen(prefix);
+        if (path.compare(0, length, prefix) == 0) { path.erase(0, length); break; }
+    }
+    if (path.compare(0, 6, "/proc/") == 0) {
+        const size_t slash = path.find('/', 6);
+        if (slash != std::string::npos && path.find_first_not_of("0123456789", 6) == slash
+                && path.compare(slash, 6, "/root/") == 0) path.erase(0, slash + 5);
+    }
+    for (const auto& area : areas) if (path == area.path) return &area;
+    return nullptr;
+}
+
+int fresh_descriptor(const Area& area) {
+    // A descriptor handed over as it is shares its file offset with every other caller that
+    // received it. Opening the same file again keeps each caller's reads its own.
+    const int fd = open((proc_base(getpid()) + "/fd/" + std::to_string(area.fd)).c_str(), O_RDONLY | O_CLOEXEC);
+    struct stat info{};
+    if (fd >= 0 && (fstat(fd, &info) != 0 || info.st_dev != area.device || info.st_ino != area.inode)) { close(fd); return -1; }
+    return fd;
+}
+
+int inject(const seccomp_notif& request, int listener, int source, int flags) {
+    if (source < 0) return 0;
+    seccomp_notif_addfd injection{};
+    injection.id = request.id;
+    injection.flags = SECCOMP_ADDFD_FLAG_SEND;
+    injection.srcfd = source;
+    injection.newfd_flags = flags & O_CLOEXEC;
+    int fd;
+    do { fd = ioctl(listener, SECCOMP_IOCTL_NOTIF_ADDFD, &injection); } while (fd < 0 && errno == EINTR && notification_valid(listener, request.id));
+    const int error = errno;
+    close(source);
+    if (fd < 0) __android_log_print(ANDROID_LOG_WARN, "DeviceLabProcBroker", "ADDFD failed: %d", error);
+    return fd >= 0 ? 2 : 0;
 }
 int tgid(uint32_t tid) {
     FILE* file = fopen((proc_base(tid) + "/status").c_str(), "re");
@@ -146,6 +232,9 @@ std::string own_view(const seccomp_notif& request, const std::string& path) {
     return view == "maps" || view == "smaps" || view == "numa_maps" || view == "mountinfo" || view == "mounts" ? view : std::string{};
 }
 std::string snapshot_source(uint32_t pid, int fd) {
+    // An area descriptor is reported as the area init created, which is what the caller
+    // would hold without the profile.
+    if (const Area* area = area_descriptor(pid, fd)) return area->path;
     const std::string actual = read_link(proc_base(pid) + "/fd/" + std::to_string(fd));
     constexpr const char* prefix = "/data/misc/device-lab/proc-broker-";
     if (actual.compare(0, std::strlen(prefix), prefix) != 0) return {};
@@ -160,6 +249,7 @@ std::string snapshot_source(uint32_t pid, int fd) {
     }
     if (view == "maps" || view == "smaps" || view == "numa_maps" || view == "mountinfo" || view == "mounts")
         return proc_base(owner) + (task ? "/task/" + std::to_string(task) : "") + "/" + view;
+    if (view == "cpuinfo") return "/proc/cpuinfo";
     return {};
 }
 std::string link_path(const seccomp_notif& request, int directory, const std::string& input) {
@@ -197,13 +287,19 @@ std::string fdinfo_source(const seccomp_notif& request, const std::string& path)
     if (path[static_cast<size_t>(end)] != '\0' || tgid(owner) != tgid(request.pid) || tgid(task) != tgid(request.pid)) return {};
     return snapshot_source(task, fd);
 }
-uint64_t proc_mount_id(uint32_t pid) {
+// The identifier of the mount that holds `path` in the caller's own view.
+uint64_t mount_id_of(uint32_t pid, const std::string& path) {
     FILE* file = fopen((proc_base(pid) + "/mountinfo").c_str(), "re");
     if (!file) return 0;
-    char* line = nullptr; size_t capacity = 0; uint64_t result = 0;
+    char* line = nullptr; size_t capacity = 0; uint64_t result = 0; size_t best = 0;
     while (getline(&line, &capacity, file) >= 0) {
         unsigned long long id = 0; char point[PATH_MAX]{};
-        if (std::sscanf(line, "%llu %*u %*s %*s %4095s", &id, point) == 2 && std::strcmp(point, "/proc") == 0) { result = id; break; }
+        if (std::sscanf(line, "%llu %*u %*s %*s %4095s", &id, point) != 2) continue;
+        const std::string mount(point);
+        if (mount.size() < best || path.compare(0, mount.size(), mount) != 0
+                || (path.size() > mount.size() && mount != "/" && path[mount.size()] != '/')) continue;
+        result = id;
+        best = mount.size();
     }
     free(line); fclose(file);
     return result;
@@ -234,24 +330,30 @@ std::string filter(const std::string& text, const std::string& view) {
     return result;
 }
 int make_snapshot(const seccomp_notif& request, const std::string& source_path, const std::string& view, int flags, int listener) {
-    // Only the requester's own proc records are opened with supervisor credentials.
-    const int source = open(source_path.c_str(), O_RDONLY | O_CLOEXEC);
-    if (source < 0) return -1;
-    if (!notification_valid(listener, request.id)) { close(source); return -1; }
     std::string text;
-    char buffer[16384];
-    ssize_t count;
-    while ((count = read(source, buffer, sizeof(buffer))) > 0) {
-        text.append(buffer, static_cast<size_t>(count));
-        if (text.size() > 8 * 1024 * 1024) { count = -1; break; }
+    ssize_t count = 0;
+    if (view == "cpuinfo") {
+        // The processor view has no file behind it on this image; it is written out whole.
+        text = cpuinfo_text();
+        if (text.empty()) return -1;
+    } else {
+        // Only the requester's own proc records are opened with supervisor credentials.
+        const int source = open(source_path.c_str(), O_RDONLY | O_CLOEXEC);
+        if (source < 0) return -1;
+        if (!notification_valid(listener, request.id)) { close(source); return -1; }
+        char buffer[16384];
+        while ((count = read(source, buffer, sizeof(buffer))) > 0) {
+            text.append(buffer, static_cast<size_t>(count));
+            if (text.size() > 8 * 1024 * 1024) { count = -1; break; }
+        }
+        close(source);
+        if (count < 0 || text.empty()) return -1;
     }
-    close(source);
-    if (count < 0 || text.empty()) return -1;
     int info_fd = -1;
     if (view == "fdinfo") {
         const std::string original = fdinfo_source(request, source_path);
         struct stat stats{};
-        const uint64_t mount_id = proc_mount_id(request.pid);
+        const uint64_t mount_id = mount_id_of(request.pid, original);
         if (original.empty() || stat(original.c_str(), &stats) != 0 || mount_id == 0) return -1;
         std::string normalized;
         size_t position = 0;
@@ -268,8 +370,11 @@ int make_snapshot(const seccomp_notif& request, const std::string& source_path, 
     } else text = filter(text, view);
     if (text.empty()) return -1;
     unsigned owner = 0, task = 0;
-    if (std::sscanf(source_path.c_str(), "/proc/%u/task/%u/", &owner, &task) != 2) {
-        if (std::sscanf(source_path.c_str(), "/proc/%u/", &owner) != 1) return -1;
+    if (std::sscanf(source_path.c_str(), "/proc/%u/task/%u/", &owner, &task) != 2
+            && std::sscanf(source_path.c_str(), "/proc/%u/", &owner) != 1) {
+        // The processor view is the requester's own as a whole: it names no process.
+        if (source_path != "/proc/cpuinfo") return -1;
+        owner = request.pid;
         task = 0;
     }
     std::string path = "/data/misc/device-lab/proc-broker-" + view + "." + std::to_string(owner) + "." + std::to_string(task)
@@ -370,6 +475,35 @@ int map_entries(const seccomp_notif& request, seccomp_notif_resp& response, int 
 }
 }
 
+void register_property_areas(int namespace_fd, const PropertyArea* incoming, size_t count) {
+    area_namespace = namespace_fd;
+    for (size_t index = 0; index < count; ++index) {
+        struct stat info{};
+        if (fstat(incoming[index].fd, &info) != 0) continue;
+        char context[128]{};
+        const ssize_t context_size = fgetxattr(incoming[index].fd, "security.selinux", context, sizeof(context));
+        if (context_size <= 1 || context_size >= static_cast<ssize_t>(sizeof(context))) continue;
+        areas.push_back(Area{std::string(area_directory) + incoming[index].name, incoming[index].fd, info.st_dev, info.st_ino,
+                            std::string(context, context[context_size - 1] == '\0' ? static_cast<size_t>(context_size - 1) : static_cast<size_t>(context_size))});
+    }
+}
+
+std::string cpuinfo_text() {
+    const long processors = sysconf(_SC_NPROCESSORS_ONLN);
+    std::string text;
+    if (processors > 0) {
+        const char* fields = std::strchr(device_lab::arm64_cpuinfo, '\n') + 1;
+        for (long index = 0; index < processors; ++index) {
+            text += "processor\t: " + std::to_string(index) + "\n";
+            text += fields;
+            text += '\n';
+        }
+    }
+    return text;
+}
+
+int property_namespace_fd() { return area_namespace; }
+
 int handle_proc_notification(const seccomp_notif& request, seccomp_notif_resp& response, int listener) {
     const auto& args = request.data.args;
     const int number = request.data.nr;
@@ -387,29 +521,33 @@ int handle_proc_notification(const seccomp_notif& request, seccomp_notif_resp& r
             flags = static_cast<int>(how.flags);
         }
         constexpr int allowed = O_CLOEXEC | O_NONBLOCK | O_LARGEFILE | O_NOFOLLOW | O_NOCTTY | O_NOATIME;
-        if ((flags & ~allowed) != 0) return 0;
+        if ((flags & ~(allowed | O_ACCMODE)) != 0) return 0;
         const std::string input = request_string(request, listener, args[at ? 1 : 0]);
+        // The areas come first: their paths are ordinary ones, which the proc views never resolve.
+        const Area* area = property_area(request.pid, at ? static_cast<int>(args[0]) : AT_FDCWD, input);
+        if (area) {
+            // init leaves every area read-only, so a write request fails as it would there.
+            if ((flags & O_ACCMODE) != O_RDONLY) { response.error = -EACCES; return 1; }
+            if (!area_readable(*area, request.pid)) { response.error = -EACCES; return 1; }
+            int descriptor = fresh_descriptor(*area);
+            if (descriptor < 0 && !area_descriptor_logged) {
+                area_descriptor_logged = true;
+                __android_log_print(ANDROID_LOG_WARN, "DeviceLabProcBroker", "area %s hands over its own descriptor", area->path.c_str());
+            }
+            return inject(request, listener, descriptor >= 0 ? descriptor : fcntl(area->fd, F_DUPFD_CLOEXEC, 0), flags);
+        }
+        if ((flags & O_ACCMODE) != O_RDONLY) return 0;
         if ((flags & O_NOFOLLOW) != 0) {
             const std::string final = link_path(request, at ? static_cast<int>(args[0]) : AT_FDCWD, input);
             struct stat entry{};
             if (final.empty() || lstat(final.c_str(), &entry) != 0 || S_ISLNK(entry.st_mode)) return 0;
         }
         const std::string source = full_path(request, at ? static_cast<int>(args[0]) : AT_FDCWD, input);
-        const std::string view = fdinfo_source(request, source).empty() ? own_view(request, source) : "fdinfo";
+        std::string view = fdinfo_source(request, source).empty() ? own_view(request, source) : "fdinfo";
+        if (view.empty() && source == "/proc/cpuinfo") view = "cpuinfo";
         if (view.empty()) return 0;
         const int snapshot = make_snapshot(request, source, view, flags, listener);
-        if (snapshot < 0) return 0;
-        seccomp_notif_addfd injection{};
-        injection.id = request.id;
-        injection.flags = SECCOMP_ADDFD_FLAG_SEND;
-        injection.srcfd = snapshot;
-        injection.newfd_flags = flags & O_CLOEXEC;
-        int fd;
-        do { fd = ioctl(listener, SECCOMP_IOCTL_NOTIF_ADDFD, &injection); } while (fd < 0 && errno == EINTR && notification_valid(listener, request.id));
-        const int error = errno;
-        close(snapshot);
-        if (fd < 0) __android_log_print(ANDROID_LOG_WARN, "DeviceLabProcBroker", "ADDFD %s failed: %d", view.c_str(), error);
-        return fd >= 0 ? 2 : 0;
+        return inject(request, listener, snapshot, flags);
     }
     if (number == SYS_getdents64) return map_entries(request, response, listener);
     if (number == SYS_mmap) {
@@ -437,7 +575,7 @@ int handle_proc_notification(const seccomp_notif& request, seccomp_notif_resp& r
         struct statx stats{};
         if (syscall(SYS_statx, AT_FDCWD, source.c_str(), flags & ~AT_EMPTY_PATH, args[3], &stats) != 0) { response.error = -errno; return 1; }
         if ((stats.stx_mask & STATX_MNT_ID) != 0) {
-            const uint64_t id = proc_mount_id(request.pid);
+            const uint64_t id = mount_id_of(request.pid, source);
             if (id == 0) return 0;
             stats.stx_mnt_id = id;
         }

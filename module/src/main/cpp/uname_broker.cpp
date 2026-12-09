@@ -22,6 +22,7 @@
 #include <cstring>
 #include <cstdio>
 #include <cstdint>
+#include <dirent.h>
 #include <limits>
 
 namespace {
@@ -111,19 +112,50 @@ int install_uname_listener(bool proc_enabled, bool platform_supervisor) {
     return static_cast<int>(syscall(SYS_seccomp, SECCOMP_SET_MODE_FILTER, flags, &program));
 }
 
-void serve_uname_listener(int listener, int client) {
-    const int listener_copy = fcntl(listener, F_DUPFD_CLOEXEC, 10);
-    const int client_copy = fcntl(client, F_DUPFD_CLOEXEC, 10);
-    if (listener_copy < 0 || client_copy < 0 || dup2(listener_copy, 3) < 0 || dup2(client_copy, 4) < 0) {
+void serve_uname_listener(int listener, int client, int namespace_fd, const PropertyArea* areas, size_t count) {
+    // Keep only what this broker needs, at fixed positions behind the standard streams: the
+    // listener, the requester's connection, the namespace, then one descriptor per area. The
+    // broker is started from a root worker and inherits that worker's descriptors, so nothing
+    // can be assumed about which numbers are free: the needed ones are parked high, every
+    // other descriptor is closed, and only then do they take their places.
+    const size_t bounded = count < property_area_capacity ? count : property_area_capacity;
+    int stashed[3 + property_area_capacity];
+    size_t total = 0;
+    for (size_t index = 0; index < 3 + bounded; ++index) {
+        const int source = index == 0 ? listener : index == 1 ? client : index == 2 ? namespace_fd : areas[index - 3].fd;
+        stashed[index] = fcntl(source, F_DUPFD_CLOEXEC, 100);
+        if (stashed[index] < 0) break;
+        total = index + 1;
+    }
+    if (total != 3 + bounded) {
         const int error = errno;
-        send(client_copy >= 0 ? client_copy : client, &error, sizeof(error), MSG_NOSIGNAL);
+        for (size_t index = 0; index < total; ++index) close(stashed[index]);
+        send(client, &error, sizeof(error), MSG_NOSIGNAL);
         return;
     }
-    // The detached worker must not keep the companion's listening/IPC descriptors alive.
-    syscall(SYS_close_range, 5, ~0U, 0);
+    if (DIR* descriptors = opendir("/proc/self/fd")) {
+        while (const dirent* entry = readdir(descriptors)) {
+            char* end = nullptr;
+            const long number = std::strtol(entry->d_name, &end, 10);
+            if (!end || *end || number < 3 || number == dirfd(descriptors)) continue;
+            bool kept = false;
+            for (size_t index = 0; index < total && !kept; ++index) kept = stashed[index] == number;
+            if (!kept) close(static_cast<int>(number));
+        }
+        closedir(descriptors);
+    }
+    for (size_t index = 0; index < total; ++index) dup2(stashed[index], static_cast<int>(3 + index));
+    syscall(SYS_close_range, static_cast<unsigned>(3 + total), ~0U, 0);
     listener = 3;
     client = 4;
-    prctl(PR_SET_NAME, "lab-uname-broker");
+    // Below the two sockets the broker keeps the namespace and one descriptor per property area.
+    PropertyArea moved[property_area_capacity]{};
+    for (size_t index = 0; index < bounded; ++index) {
+        moved[index].fd = 6 + static_cast<int>(index);
+        std::snprintf(moved[index].name, sizeof(moved[index].name), "%s", areas[index].name);
+    }
+    register_property_areas(5, moved, bounded);
+    prctl(PR_SET_NAME, "lab-proc-broker");
     seccomp_notif_sizes sizes{};
     int status = syscall(SYS_seccomp, SECCOMP_GET_NOTIF_SIZES, 0, &sizes) == 0 ? 0 : errno;
     auto* request = status == 0 ? static_cast<seccomp_notif*>(std::calloc(1, sizes.seccomp_notif)) : nullptr;
@@ -179,7 +211,7 @@ void serve_uname_listener(int listener, int client) {
         do { sent = ioctl(listener, SECCOMP_IOCTL_NOTIF_SEND, response); } while (sent < 0 && errno == EINTR);
         if (sent != 0 && errno != ENOENT) break;
     }
-    __android_log_print(ANDROID_LOG_INFO, "DeviceLabUname", "broker stopped: requests=%zu", handled);
+    __android_log_print(ANDROID_LOG_INFO, "DeviceLabUname", "broker stopped: requests=%zu namespace=%d", handled, property_namespace_fd());
     std::free(request);
     std::free(response);
     close(listener);

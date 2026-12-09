@@ -1,7 +1,7 @@
 #!/system/bin/sh
 set -e
 cd /data/misc/device-lab/bootstrap
-./bin/zygiskd64 platform-check
+./bin/labd64 platform-check
 
 # Move the worker out of adbd's service group before its children are created.
 mkdir -p /sys/fs/cgroup/device-lab-platform
@@ -14,8 +14,8 @@ if [ -s monitor.pid ] && kill -0 "$(cat monitor.pid)" 2>/dev/null; then
 fi
 tracer=$(awk '/^TracerPid:/ {print $2}' /proc/1/status)
 [ "$tracer" = 0 ] || exit 1
-rm -f /data/misc/device-lab/zygisk/init_monitor
-nohup setsid ./bin/zygisk-ptrace64 monitor > monitor.log 2>&1 < /dev/null &
+rm -f /data/misc/device-lab/run/init_monitor
+nohup setsid ./bin/labmon64 monitor > monitor.log 2>&1 < /dev/null &
 monitor=$!
 printf '%s\n' "$monitor" > monitor.pid
 chmod 0600 monitor.pid monitor.log

@@ -40,6 +40,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
+import java.util.StringTokenizer;
 import java.util.UUID;
 
 /**
@@ -288,6 +289,19 @@ final class HardwareSnapshot {
                 out.put("gles_shading_language",
                         android.opengl.GLES30.glGetString(android.opengl.GLES30.GL_SHADING_LANGUAGE_VERSION));
                 out.put("gles_extensions", android.opengl.GLES30.glGetString(android.opengl.GLES30.GL_EXTENSIONS));
+                // The count and the name at each index must agree with the list above.
+                int[] numExtensions = new int[1];
+                android.opengl.GLES30.glGetIntegerv(android.opengl.GLES30.GL_NUM_EXTENSIONS, numExtensions, 0);
+                out.put("gles_num_extensions", numExtensions[0]);
+                int listed = 0;
+                for (StringTokenizer names = new StringTokenizer(out.optString("gles_extensions"));
+                        names.hasMoreTokens(); names.nextToken()) listed++;
+                out.put("gles_listed_extensions", listed);
+                JSONArray indexed = new JSONArray();
+                for (int index = 0; index < numExtensions[0] && index < 512; index++) {
+                    indexed.put(android.opengl.GLES30.glGetStringi(android.opengl.GLES30.GL_EXTENSIONS, index));
+                }
+                out.put("gles_indexed_extensions", indexed);
                 return out;
             } finally {
                 android.opengl.EGL14.eglMakeCurrent(display, android.opengl.EGL14.EGL_NO_SURFACE,

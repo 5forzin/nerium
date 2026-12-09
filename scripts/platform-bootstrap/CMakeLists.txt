@@ -51,16 +51,16 @@ target_compile_options(zygisk PRIVATE -fno-stack-protector -fomit-frame-pointer)
 target_link_options(zygisk PRIVATE -nostartfiles -Wl,--no-undefined -Wl,--no-rosegment)
 target_link_libraries(zygisk PRIVATE platform_common platform_plti platform_csoloader log dl m)
 
-add_executable(zygisk-ptrace64
+add_executable(labmon64
     "${loader}/ptracer/main.c" "${loader}/ptracer/monitor.c"
     "${loader}/ptracer/ptracer.c" "${loader}/ptracer/remote_csoloader.c"
     "${loader}/ptracer/utils.c")
-target_include_directories(zygisk-ptrace64 PRIVATE "${loader}/include")
-target_link_libraries(zygisk-ptrace64 PRIVATE platform_common log dl m)
+target_include_directories(labmon64 PRIVATE "${loader}/include")
+target_link_libraries(labmon64 PRIVATE platform_common log dl m)
 
-add_executable(zygiskd64
+add_executable(labd64
     "${daemon}/root_impl/apatch.c" "${daemon}/root_impl/common.c"
     "${daemon}/root_impl/kernelsu.c" "${daemon}/root_impl/magisk.c"
     "${daemon}/companion.c" "${daemon}/main.c" "${daemon}/utils.c" "${daemon}/zygiskd.c")
-target_include_directories(zygiskd64 PRIVATE "${daemon}" "${daemon}/root_impl")
-target_link_libraries(zygiskd64 PRIVATE log dl)
+target_include_directories(labd64 PRIVATE "${daemon}" "${daemon}/root_impl")
+target_link_libraries(labd64 PRIVATE log dl)

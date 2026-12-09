@@ -36,7 +36,7 @@ try {
     if ($policy.passed -ne 5 -or $policy.failed -ne 0 -or -not $policy.controls_passed) { throw 'The real SELinux context controls failed.' }
     $contract = (Read-Adb @('shell', '/data/misc/device-lab/platform-seccomp-check', '--require-platform')) | ConvertFrom-Json
     if ($contract.passed -ne 12 -or $contract.failed -ne 0 -or $contract.unavailable -ne 0) { throw 'The platform syscall contract failed.' }
-    $provider = Read-Adb @('shell', '/data/misc/device-lab/bootstrap/bin/zygiskd64', 'platform-check')
+    $provider = Read-Adb @('shell', '/data/misc/device-lab/bootstrap/bin/labd64', 'platform-check')
     Read-Adb @('shell', 'test ! -e /system/bin/magisk && test ! -e /debug_ramdisk/magisk') | Out-Null
     & $adb -s emulator-5556 shell test -d /data/misc/device-lab/legacy-v012/adb
     $storageMigrated = $LASTEXITCODE -eq 0
@@ -46,7 +46,7 @@ try {
         if ($storageArchive -ne '319489 0 700') { throw 'The archived baseline directory changed identity or protection.' }
     }
     $binaries = [ordered]@{}
-    foreach ($pair in @(@('zygiskd64', 'bin/zygiskd64'), @('zygisk-ptrace64', 'bin/zygisk-ptrace64'), @('libzygisk.so', 'lib64/libzygisk.so'))) {
+    foreach ($pair in @(@('labd64', 'bin/labd64'), @('labmon64', 'bin/labmon64'), @('libzygisk.so', 'lib64/libzygisk.so'))) {
         $remote = "/data/misc/device-lab/bootstrap/$($pair[1])"
         $hash = (Read-Adb @('shell', 'sha256sum', $remote)).Split(' ')[0]
         if ($hash -ne (Get-FileHash (Join-Path $CacheRoot "build-upstream\$($pair[0])")).Hash.ToLowerInvariant()) { throw 'Installed bootstrap binary mismatch.' }

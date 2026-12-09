@@ -1,16 +1,17 @@
 param(
     [Parameter(Mandatory = $true)][string]$Name,
     [string]$Serial = 'emulator-5554',
-    [string]$SdkRoot = "$env:LOCALAPPDATA\Android\Sdk"
+    [string]$SdkRoot = $(if ($IsLinux) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" })
 )
 
 $ErrorActionPreference = 'Stop'
 if ($Name -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Use a simple report name without a file extension.' }
-$adb = Join-Path $SdkRoot 'platform-tools\adb.exe'
+if (-not $SdkRoot) { throw 'Point -SdkRoot at the Android SDK.' }
+$adb = Join-Path $SdkRoot "platform-tools/$(if ($IsLinux) { 'adb' } else { 'adb.exe' })"
 $package = 'com.reveny.emulator.detection.sample'
 $activity = "$package/com.reveny.emulatordetector.ui.activity.MainActivity"
 $expectedHash = '9f064f3968e9a224612810ec2b6078872f479930ce4dd0fc1f7132b08c6b3f5b'
-$reports = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\reports'))
+$reports = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../reports'))
 New-Item -ItemType Directory -Path $reports -Force | Out-Null
 $apkOutput = @(& $adb -s $Serial shell pm path $package)
 if ($LASTEXITCODE -ne 0) { throw 'Could not query the installed detector APK.' }

@@ -5,15 +5,18 @@ param(
     [switch]$IncludeRawProbe,
     [switch]$IncludeProcProbe,
     [string[]]$ExcludeDetector = @(),
+    [string[]]$ExtraPackage = @(),
+    [string]$CatalogPath = (Join-Path $PSScriptRoot 'detectors.json'),
     [string[]]$NativeOnlyPackage = @(),
     [switch]$NativeOnly = $true,
     [switch]$RestrictIsolatedProc,
     [string]$Serial = 'emulator-5554',
-    [string]$SdkRoot = "$env:LOCALAPPDATA\Android\Sdk"
+    [string]$SdkRoot = $(if ($IsLinux) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" })
 )
 
 $ErrorActionPreference = 'Stop'
-$adb = Join-Path $SdkRoot 'platform-tools\adb.exe'
+if (-not $SdkRoot) { throw 'Point -SdkRoot at the Android SDK.' }
+$adb = Join-Path $SdkRoot "platform-tools/$(if ($IsLinux) { 'adb' } else { 'adb.exe' })"
 $cli = '/data/adb/lspd/cli'
 $module = 'dev.androidlab.module'
 for ($attempt = 0; $attempt -lt 3; $attempt++) {
@@ -27,8 +30,9 @@ if ($State -eq 'enable') {
     $scope = @('dev.androidlab.probe/0')
     if ($IncludeRawProbe) { $scope += 'dev.androidlab.rawprobe/0' }
     if ($IncludeProcProbe) { $scope += 'dev.androidlab.procprobe/0' }
+    $scope += @($ExtraPackage | ForEach-Object { "$_/0" })
     if ($IncludeExtendedDetectors) {
-        $catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'detectors.json') -Raw | ConvertFrom-Json
+        $catalog = Get-Content -LiteralPath $CatalogPath -Raw | ConvertFrom-Json
         foreach ($id in $ExcludeDetector) {
             if ($id -notin $catalog.id) { throw "Unknown detector exclusion: $id" }
         }
@@ -61,7 +65,7 @@ if ($LASTEXITCODE -eq 0) { $cpuModule = '/data/misc/device-lab/modules/device_la
 & $adb -s $serial shell test -d $cpuModule
 if ($LASTEXITCODE -eq 0) {
     if ($State -eq 'enable') {
-        $scopeFile = Join-Path $PSScriptRoot '..\module\build\namespace-scope.txt'
+        $scopeFile = Join-Path $PSScriptRoot '../module/build/namespace-scope.txt'
         [IO.File]::WriteAllText([IO.Path]::GetFullPath($scopeFile), (($scope -replace '/0$', '') -join "`n") + "`n", [Text.UTF8Encoding]::new($false))
         & $adb -s $serial push $scopeFile "$cpuModule/scope.new" | Out-Null
         if ($LASTEXITCODE -ne 0) { throw 'Could not transfer namespace scope.' }
@@ -71,13 +75,13 @@ if ($LASTEXITCODE -eq 0) {
         if ($LASTEXITCODE -ne 0) { throw 'Could not label namespace scope.' }
         & $adb -s $serial shell mv "$cpuModule/scope.new" "$cpuModule/scope"
         if ($LASTEXITCODE -ne 0) { throw 'Could not activate namespace scope.' }
-        $runtimeScopeFile = Join-Path $PSScriptRoot '..\module\build\runtime-scope.txt'
+        $runtimeScopeFile = Join-Path $PSScriptRoot '../module/build/runtime-scope.txt'
         [IO.File]::WriteAllText([IO.Path]::GetFullPath($runtimeScopeFile), ($NativeOnlyPackage -join "`n") + "`n", [Text.UTF8Encoding]::new($false))
-        $runtimeArmFile = Join-Path $PSScriptRoot '..\module\build\runtime-arm-scope.txt'
+        $runtimeArmFile = Join-Path $PSScriptRoot '../module/build/runtime-arm-scope.txt'
         [IO.File]::WriteAllText([IO.Path]::GetFullPath($runtimeArmFile), ($armRuntimeScope -join "`n") + "`n", [Text.UTF8Encoding]::new($false))
         $moduleApk = ((& $adb -s $serial shell pm path $module) -join '').Trim() -replace '^package:', ''
         if ($moduleApk -notmatch '^/data/app/[a-zA-Z0-9_~=/+.-]+/base\.apk$') { throw 'Module APK path is unavailable.' }
-        $runtimeLibraryFile = Join-Path $PSScriptRoot '..\module\build\runtime-library.txt'
+        $runtimeLibraryFile = Join-Path $PSScriptRoot '../module/build/runtime-library.txt'
         [IO.File]::WriteAllText([IO.Path]::GetFullPath($runtimeLibraryFile), "$moduleApk!/lib/x86_64/libruntimeprofile.so", [Text.UTF8Encoding]::new($false))
         foreach ($entry in @(@($runtimeScopeFile, 'runtime-scope'), @($runtimeLibraryFile, 'runtime-library'), @($runtimeArmFile, 'runtime-arm-scope'))) {
             & $adb -s $serial push $entry[0] "$cpuModule/$($entry[1])" | Out-Null

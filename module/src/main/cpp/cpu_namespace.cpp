@@ -1,8 +1,10 @@
 #include <sys/types.h>
 #include "vendor/zygisk.hpp"
 #include "profile.hpp"
+#include "property_namespace.hpp"
 #include "uname_broker.hpp"
 #include "policy_gate.hpp"
+#include "startup_options.hpp"
 
 #include <android/log.h>
 #include <dlfcn.h>
@@ -23,15 +25,46 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <array>
 #include <dirent.h>
 #include <sys/sysmacros.h>
 
-int install_property_profile();
-int refresh_property_mappings();
-
 namespace {
 struct Request { pid_t target; pid_t parent; int operation; };
-struct ProfileReply { int status; int platform_supervisor; char runtime_apk[4096]; };
+// Every request has one size, so the daemon reads a whole message and nothing else.
+// An area count of property_area_capacity asks for the profile; the message that brings
+// the listener repeats the count the reply named.
+struct Message { Request request; int area_count; PropertyArea areas[property_area_capacity]; };
+// The reply carries the names; nothing travels beside it.
+struct ProfileReply { int status; int platform_supervisor; int area_count; char runtime_apk[4096]; PropertyArea areas[property_area_capacity]; };
+constexpr size_t descriptors_capacity = 2 + property_area_capacity;
+
+size_t receive_descriptors(msghdr& message, int* descriptors, size_t capacity) {
+    size_t count = 0;
+    for (cmsghdr* header = CMSG_FIRSTHDR(&message); header != nullptr && count < capacity; header = CMSG_NXTHDR(&message, header)) {
+        if (header->cmsg_level != SOL_SOCKET || header->cmsg_type != SCM_RIGHTS || header->cmsg_len < CMSG_LEN(0)) continue;
+        const auto* start = reinterpret_cast<const int*>(CMSG_DATA(header));
+        const size_t available = (header->cmsg_len - CMSG_LEN(0)) / sizeof(int);
+        for (size_t index = 0; index < available && count < capacity; ++index) descriptors[count++] = start[index];
+    }
+    return count;
+}
+
+ssize_t send_descriptors(int socket, const void* data, size_t size, const int* descriptors, size_t count) {
+    char control[CMSG_SPACE(sizeof(int) * descriptors_capacity)]{};
+    iovec vector{const_cast<void*>(data), size};
+    msghdr message{};
+    message.msg_iov = &vector;
+    message.msg_iovlen = 1;
+    message.msg_control = control;
+    message.msg_controllen = CMSG_SPACE(sizeof(int) * count);
+    cmsghdr* header = CMSG_FIRSTHDR(&message);
+    header->cmsg_level = SOL_SOCKET;
+    header->cmsg_type = SCM_RIGHTS;
+    header->cmsg_len = CMSG_LEN(sizeof(int) * count);
+    std::memcpy(CMSG_DATA(header), descriptors, sizeof(int) * count);
+    return sendmsg(socket, &message, MSG_NOSIGNAL);
+}
 
 bool platform_supervisor_ready() {
     const int marker = open("/data/misc/device-lab/platform-supervisor-boot", O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
@@ -80,8 +113,6 @@ int repair_detached_null_descriptors() {
 }
 
 int unmount_app_zygote_overlays() {
-    if (unshare(CLONE_NEWNS) != 0) return errno;
-    if (mount(nullptr, "/", nullptr, MS_REC | MS_PRIVATE, nullptr) != 0) return errno;
     FILE* mounts = fopen("/proc/self/mountinfo", "re");
     if (!mounts) return errno;
     std::vector<std::string> targets;
@@ -97,6 +128,11 @@ int unmount_app_zygote_overlays() {
     }
     free(line);
     fclose(mounts);
+    // Nothing to take down means nothing to hide: a private namespace of its own would make
+    // the zygote and every process it starts differ from the system's other processes.
+    if (targets.empty()) return 0;
+    if (unshare(CLONE_NEWNS) != 0) return errno;
+    if (mount(nullptr, "/", nullptr, MS_REC | MS_PRIVATE, nullptr) != 0) return errno;
     std::sort(targets.begin(), targets.end(), [](const auto& left, const auto& right) { return left.size() > right.size(); });
     int result = 0;
     for (const auto& target : targets) {
@@ -106,11 +142,13 @@ int unmount_app_zygote_overlays() {
 }
 
 int prepare_profile_directory() {
-    if (mkdir(device_lab::profile_directory, 0755) != 0 && errno != EEXIST) return errno;
+    // Applications traverse this directory to the runtime they are handed and may not list it:
+    // what else lives here is the platform's own business.
+    if (mkdir(device_lab::profile_directory, 0711) != 0 && errno != EEXIST) return errno;
     const int directory = open(device_lab::profile_directory, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     if (directory < 0) return errno;
     struct stat info{};
-    int result = fstat(directory, &info) == 0 && info.st_uid == 0 && (info.st_mode & 0777) == 0755 ? 0 : EPERM;
+    int result = fstat(directory, &info) == 0 && info.st_uid == 0 && (info.st_mode & 0777) == 0711 ? 0 : EPERM;
     constexpr char context[] = "u:object_r:system_file:s0";
     if (result == 0 && fsetxattr(directory, "security.selinux", context, sizeof(context), 0) != 0) result = errno;
     close(directory);
@@ -159,6 +197,16 @@ int stage_runtime(char* destination, size_t capacity) {
         unlink(temporary.c_str());
         if (result != 0) { close(source); return result; }
         if (lstat(staged.c_str(), &existing) != 0) { close(source); return errno; }
+        // A new build replaces the previous copies. A process that still maps one keeps it.
+        if (DIR* folder = opendir(device_lab::profile_directory)) {
+            const std::string own = staged.substr(staged.find_last_of('/') + 1);
+            while (const dirent* entry = readdir(folder)) {
+                const std::string name(entry->d_name);
+                const bool copy = name.compare(0, 8, "runtime-") == 0 && name.size() > 4 && name.compare(name.size() - 4, 4, ".apk") == 0;
+                if (copy && name != own) unlinkat(dirfd(folder), entry->d_name, 0);
+            }
+            closedir(folder);
+        }
     }
     close(source);
     if (!S_ISREG(existing.st_mode) || existing.st_uid != 0 || (existing.st_mode & 0777) != 0644 || existing.st_size != info.st_size) return EPERM;
@@ -167,103 +215,99 @@ int stage_runtime(char* destination, size_t capacity) {
     return 0;
 }
 
-int install_snapshot(const Request& request) {
-    char target[64], parent[64];
-    std::snprintf(target, sizeof(target), "/proc/%d/ns/mnt", request.target);
-    std::snprintf(parent, sizeof(parent), "/proc/%d/ns/mnt", request.parent);
-    struct stat target_stat{}, parent_stat{};
-    if (stat(target, &target_stat) != 0 || stat(parent, &parent_stat) != 0) return errno;
-    // Refuse a shared zygote namespace, even if unshare failed in the requester.
-    if (target_stat.st_ino == parent_stat.st_ino) return EINVAL;
-    const int space = open(target, O_RDONLY | O_CLOEXEC);
-    if (space < 0) return errno;
-    const int entered = setns(space, CLONE_NEWNS);
-    const int saved = errno;
-    close(space);
-    if (entered != 0) return saved;
-    if (mount(nullptr, "/", nullptr, MS_REC | MS_PRIVATE, nullptr) != 0) return errno;
+// A worker of the root companion. It takes a private copy of the mounts, covers the
+// property areas with the profile's clones there, and opens each clone through the path it
+// covers, which is the name it then reports. The namespace stays alive while the broker
+// holds its descriptor, and no descriptor leaves the root side: the scoped process keeps the
+// mounts it inherited and reaches the clones as answers of the broker. Returns the area
+// count, or -errno.
+int install_profile(PropertyArea* areas, size_t capacity, int* namespace_fd) {
+    if (unshare(CLONE_NEWNS) != 0) return -errno;
+    if (mount(nullptr, "/", nullptr, MS_REC | MS_PRIVATE, nullptr) != 0) return -errno;
     const int prepared = prepare_profile_directory();
-    if (prepared != 0) return prepared;
-
-    const long processors = sysconf(_SC_NPROCESSORS_ONLN);
-    if (processors <= 0) return EINVAL;
-    const char* fields = std::strchr(device_lab::arm64_cpuinfo, '\n') + 1;
-    std::string text;
-    for (long index = 0; index < processors; ++index) {
-        text += "processor\t: " + std::to_string(index) + "\n";
-        text += fields;
-        text += '\n';
-    }
-
-    std::string temporary = std::string(device_lab::profile_directory) + "/cpuinfo.XXXXXX";
-    const int fd = mkstemp(temporary.data());
-    if (fd < 0) return errno;
-    // proc_cpuinfo cannot associate with the data filesystem. Keep SELinux enforcing.
-    constexpr char context[] = "u:object_r:system_file:s0";
-    int result = 0;
-    if (fchmod(fd, 0444) != 0 || fsetxattr(fd, "security.selinux", context, sizeof(context), 0) != 0) result = errno;
-    size_t written = 0;
-    while (result == 0 && written < text.size()) {
-        const ssize_t size = write(fd, text.data() + written, text.size() - written);
-        if (size <= 0) result = size < 0 ? errno : EIO;
-        else written += static_cast<size_t>(size);
-    }
-    if (result == 0 && mount(temporary.c_str(), "/proc/cpuinfo", nullptr, MS_BIND, nullptr) != 0) result = errno;
-    if (result == 0 && mount(nullptr, "/proc/cpuinfo", nullptr, MS_BIND | MS_REMOUNT | MS_RDONLY, nullptr) != 0) {
-        result = errno;
-        umount2("/proc/cpuinfo", MNT_DETACH);
-    }
-    unlink(temporary.c_str());
-    close(fd);
-    return result == 0 ? install_property_profile() : result;
+    if (prepared != 0) return -prepared;
+    const int count = prepare_property_profile(areas, capacity);
+    if (count < 0) return count;
+    *namespace_fd = open("/proc/self/ns/mnt", O_RDONLY | O_CLOEXEC);
+    return *namespace_fd >= 0 ? count : -errno;
 }
 
 void companion(int socket) {
-    Request request{};
-    char control[CMSG_SPACE(sizeof(int))]{};
-    iovec data{&request, sizeof(request)};
-    msghdr message{};
-    message.msg_iov = &data;
-    message.msg_iovlen = 1;
-    message.msg_control = control;
-    message.msg_controllen = sizeof(control);
-    if (recvmsg(socket, &message, MSG_WAITALL | MSG_CMSG_CLOEXEC) != sizeof(request)) return;
-    int listener = -1;
-    for (cmsghdr* header = CMSG_FIRSTHDR(&message); header != nullptr; header = CMSG_NXTHDR(&message, header)) {
-        if (header->cmsg_level == SOL_SOCKET && header->cmsg_type == SCM_RIGHTS && header->cmsg_len == CMSG_LEN(sizeof(int)))
-            std::memcpy(&listener, CMSG_DATA(header), sizeof(listener));
-    }
-    if (request.operation == 1) {
-        int result = listener < 0 ? EINVAL : 0;
-        const pid_t worker = result == 0 ? fork() : -1;
-        if (worker == 0) {
-            // Detach the broker so the companion can accept the next app request.
-            const pid_t broker = fork();
-            if (broker == 0) {
-                serve_uname_listener(listener, socket);
-                _exit(0);
-            }
-            if (broker < 0) { result = errno; send(socket, &result, sizeof(result), MSG_NOSIGNAL); }
-            _exit(broker < 0 ? 1 : 0);
-        }
-        if (listener >= 0) close(listener);
-        if (worker < 0) {
-            if (result == 0) result = errno;
-            send(socket, &result, sizeof(result), MSG_NOSIGNAL);
-        } else while (waitpid(worker, nullptr, 0) < 0 && errno == EINTR) {}
+    Message message{};
+    int descriptors[descriptors_capacity];
+    char control[CMSG_SPACE(sizeof(int) * descriptors_capacity)]{};
+    iovec data{&message, sizeof(message)};
+    msghdr incoming{};
+    incoming.msg_iov = &data;
+    incoming.msg_iovlen = 1;
+    incoming.msg_control = control;
+    incoming.msg_controllen = sizeof(control);
+    const ssize_t received = recvmsg(socket, &incoming, MSG_WAITALL | MSG_CMSG_CLOEXEC);
+    if (received != static_cast<ssize_t>(sizeof(message))) {
+        __android_log_print(ANDROID_LOG_ERROR, "DeviceLabNamespace", "companion request unreadable received=%zd errno=%d",
+                            received, errno);
         return;
     }
-    if (listener >= 0) close(listener);
+    // A profile request carries no descriptor: the scoped process could not receive what a
+    // root worker opens (SELinux refuses the namespace's file to the zygote domain), and it
+    // needs none. It reaches the areas through the broker, which answers their paths.
+    const size_t count = receive_descriptors(incoming, descriptors, descriptors_capacity);
+    const Request& request = message.request;
+    const bool valid = message.area_count >= 0 && message.area_count <= static_cast<int>(property_area_capacity) && count == 0;
+    if (!valid) {
+        for (size_t index = 0; index < count; ++index) close(descriptors[index]);
+        __android_log_print(ANDROID_LOG_ERROR, "DeviceLabNamespace", "companion request=%d areas=%d descriptors=%zu", request.operation, message.area_count, count);
+        return;
+    }
     if (request.operation != 0) return;
-    // A child enters the app namespace; the companion daemon keeps its own namespace.
+    // A full area count asks for the property profile, which only the broker can deliver;
+    // a zero stages the runtime alone.
+    const bool profile = message.area_count == static_cast<int>(property_area_capacity);
+    if (!profile && message.area_count != 0) return;
+    // A worker builds the profile in its own namespace and answers the requester itself;
+    // the companion daemon keeps its namespace and takes the next request. The worker then
+    // stays on the connection until the listener arrives: its namespace keeps every clone at
+    // its area's path, and only the broker, which starts there, inherits it.
     const pid_t worker = fork();
     if (worker == 0) {
         ProfileReply reply{};
-        reply.status = install_snapshot(request);
+        int namespace_fd = -1;
+        const int prepared = profile ? install_profile(reply.areas, property_area_capacity, &namespace_fd) : 0;
+        reply.status = prepared < 0 ? -prepared : 0;
+        reply.area_count = prepared < 0 ? 0 : prepared;
         if (reply.status == 0) reply.status = stage_runtime(reply.runtime_apk, sizeof(reply.runtime_apk));
         if (reply.status == 0) reply.platform_supervisor = platform_supervisor_ready() ? 1 : 0;
-        send(socket, &reply, sizeof(reply), MSG_NOSIGNAL);
-        _exit(reply.status == 0 ? 0 : 1);
+        const ssize_t sent = send(socket, &reply, sizeof(reply), MSG_NOSIGNAL);
+        __android_log_print(reply.status == 0 ? ANDROID_LOG_INFO : ANDROID_LOG_ERROR, "DeviceLabNamespace",
+                            "companion profile status=%d areas=%d sent=%zd errno=%d", reply.status, reply.area_count, sent, errno);
+        if (reply.status != 0 || reply.area_count == 0) _exit(reply.status == 0 ? 0 : 1);
+        // The listener comes on the same connection. A requester that will not bring one
+        // closes it, and the worker then leaves with its namespace.
+        timeval patience{30, 0};
+        setsockopt(socket, SOL_SOCKET, SO_RCVTIMEO, &patience, sizeof(patience));
+        Message handover{};
+        iovec handover_data{&handover, sizeof(handover)};
+        msghdr handover_incoming{};
+        handover_incoming.msg_iov = &handover_data;
+        handover_incoming.msg_iovlen = 1;
+        handover_incoming.msg_control = control;
+        handover_incoming.msg_controllen = sizeof(control);
+        const ssize_t received = recvmsg(socket, &handover_incoming, MSG_WAITALL | MSG_CMSG_CLOEXEC);
+        int taken[descriptors_capacity];
+        const size_t taken_count = received == static_cast<ssize_t>(sizeof(handover)) ? receive_descriptors(handover_incoming, taken, descriptors_capacity) : 0;
+        const bool complete = received == static_cast<ssize_t>(sizeof(handover)) && handover.request.operation == 1
+                && handover.area_count == reply.area_count && taken_count == 1;
+        // Detach the broker so the worker can answer for it and leave.
+        const pid_t broker = complete ? fork() : -1;
+        if (broker == 0) {
+            serve_uname_listener(taken[0], socket, namespace_fd, reply.areas, static_cast<size_t>(reply.area_count));
+            _exit(0);
+        }
+        if (!complete || broker < 0) {
+            int result = complete ? errno : EPROTO;
+            send(socket, &result, sizeof(result), MSG_NOSIGNAL);
+        }
+        _exit(complete && broker > 0 ? 0 : 1);
     }
     if (worker > 0) {
         while (waitpid(worker, nullptr, 0) < 0 && errno == EINTR) {}
@@ -401,6 +445,9 @@ public:
         const int openat2_enabled = openat(directory, "openat2-enabled", O_RDONLY | O_CLOEXEC);
         const bool policy_enabled = openat2_enabled >= 0;
         if (openat2_enabled >= 0) close(openat2_enabled);
+        const int diagnostics = openat(directory, "diagnostics-enabled", O_RDONLY | O_CLOEXEC);
+        if (diagnostics >= 0) close(diagnostics);
+        diagnostics_ = diagnostics >= 0;
         if (detector) {
             const int detector_enabled = openat(directory, "detector-enabled", O_RDONLY | O_CLOEXEC);
             if (detector_enabled < 0) {
@@ -413,25 +460,41 @@ public:
         close(directory);
         if (enabled < 0) return;
         close(enabled);
+        // The property profile lives in the root worker's namespace and reaches this process
+        // only as the broker's answers to the areas' paths: without a broker there is no profile.
+        PropertyArea areas[property_area_capacity]{};
+        size_t area_count = 0;
         int result = 0;
-        if (unshare(CLONE_NEWNS) != 0) result = errno;
+        int socket = api_->connectCompanion();
+        if (socket < 0) result = ECONNREFUSED;
         else {
-            const int socket = api_->connectCompanion();
-            if (socket < 0) result = ECONNREFUSED;
+            timeval timeout{3, 0};
+            setsockopt(socket, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+            Message request{};
+            request.request = Request{getpid(), getppid(), 0};
+            request.area_count = broker_enabled ? static_cast<int>(property_area_capacity) : 0;
+            ProfileReply reply{};
+            const ssize_t sent = send(socket, &request, sizeof(request), MSG_NOSIGNAL);
+            const ssize_t received = sent == static_cast<ssize_t>(sizeof(request)) ? recv(socket, &reply, sizeof(reply), MSG_WAITALL) : -1;
+            if (received != static_cast<ssize_t>(sizeof(reply)) || reply.area_count < 0
+                    || reply.area_count > static_cast<int>(property_area_capacity)) result = EIO;
             else {
-                timeval timeout{3, 0};
-                setsockopt(socket, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
-                const Request request{getpid(), getppid(), 0};
-                ProfileReply reply{};
-                if (send(socket, &request, sizeof(request), MSG_NOSIGNAL) != sizeof(request)
-                        || recv(socket, &reply, sizeof(reply), MSG_WAITALL) != sizeof(reply)) result = EIO;
-                else { result = reply.status; staged_apk_ = reply.runtime_apk; platform_supervisor_ = reply.platform_supervisor == 1; }
-                close(socket);
+                result = reply.status;
+                staged_apk_ = reply.runtime_apk;
+                platform_supervisor_ = reply.platform_supervisor == 1;
+                area_count = static_cast<size_t>(reply.area_count);
+                for (size_t index = 0; index < area_count; ++index)
+                    std::snprintf(areas[index].name, sizeof(areas[index].name), "%s", reply.areas[index].name);
             }
+            // The worker keeps its namespace until this connection brings the listener.
+            // A requester that has none closes it here.
+            if (result != 0 || !broker_enabled) close(socket);
         }
-        __android_log_print(result == 0 ? ANDROID_LOG_INFO : ANDROID_LOG_ERROR,
-                            "DeviceLabNamespace", "profile mount status=%d pid=%d", result, getpid());
         configured_ = result == 0;
+        if (configured_) {
+            const bool retired = device_lab::retire_native_bridge_option();
+            __android_log_print(ANDROID_LOG_INFO, "DeviceLabNamespace", "startup native bridge option retired=%d pid=%d", retired, getpid());
+        }
         if (configured_ && !runtime_library_.empty()) {
             const std::string apk = runtime_library_.substr(0, runtime_library_.find("!/"));
             jclass path_loader = env_->FindClass("dalvik/system/PathClassLoader");
@@ -465,33 +528,26 @@ public:
             if (env_->ExceptionCheck()) { env_->ExceptionDescribe(); env_->ExceptionClear(); }
         }
         if (configured_ && broker_enabled) {
-            const int socket = api_->connectCompanion();
-            int broker_result = socket < 0 ? ECONNREFUSED : 0;
+            int broker_result = socket >= 0 ? 0 : ECONNREFUSED;
             if (socket >= 0) {
-                timeval timeout{3, 0};
-                setsockopt(socket, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
                 const int listener = install_uname_listener(proc_broker_enabled, platform_supervisor_);
                 if (listener < 0) broker_result = errno;
                 else {
-                    const Request request{getpid(), getppid(), 1};
-                    iovec data{const_cast<Request*>(&request), sizeof(request)};
-                    char control[CMSG_SPACE(sizeof(int))]{};
-                    msghdr message{};
-                    message.msg_iov = &data;
-                    message.msg_iovlen = 1;
-                    message.msg_control = control;
-                    message.msg_controllen = sizeof(control);
-                    cmsghdr* header = CMSG_FIRSTHDR(&message);
-                    header->cmsg_level = SOL_SOCKET;
-                    header->cmsg_type = SCM_RIGHTS;
-                    header->cmsg_len = CMSG_LEN(sizeof(int));
-                    std::memcpy(CMSG_DATA(header), &listener, sizeof(listener));
-                    if (sendmsg(socket, &message, MSG_NOSIGNAL) != sizeof(request)
-                            || recv(socket, &broker_result, sizeof(broker_result), MSG_WAITALL) != sizeof(broker_result)) broker_result = EIO;
+                    // The listener is the one descriptor the root side takes from this process;
+                    // the worker answers for the broker it starts, and leaves.
+                    Message request{};
+                    request.request = Request{getpid(), getppid(), 1};
+                    request.area_count = static_cast<int>(area_count);
+                    for (size_t index = 0; index < area_count; ++index)
+                        std::snprintf(request.areas[index].name, sizeof(request.areas[index].name), "%s", areas[index].name);
+                    const int passing[] = {listener};
+                    if (send_descriptors(socket, &request, sizeof(request), passing, 1) != static_cast<ssize_t>(sizeof(request))
+                            || recv(socket, &broker_result, sizeof(broker_result), MSG_WAITALL) != static_cast<ssize_t>(sizeof(broker_result))) broker_result = EIO;
                     close(listener);
                 }
                 close(socket);
             }
+            if (broker_result != 0 && configured_) configured_ = false;
             __android_log_print(broker_result == 0 ? ANDROID_LOG_INFO : ANDROID_LOG_ERROR,
                                 "DeviceLabNamespace", "uname broker status=%d pid=%d", broker_result, getpid());
             __android_log_print(ANDROID_LOG_INFO, "DeviceLabNamespace", "notification domain=%s pid=%d",
@@ -502,6 +558,13 @@ public:
                 const bool hooked = install_openat2_policy(api_);
                 __android_log_print(hooked ? ANDROID_LOG_INFO : ANDROID_LOG_ERROR, "DeviceLabPolicy", "policy PLT installed=%d", hooked);
             }
+            // The broker now answers the areas' paths. Each is opened again, and the profile's
+            // copy is mapped over the pages zygote left, at the addresses Bionic keeps pointing to.
+            int remapped = 0;
+            if (broker_result == 0 && configured_) remapped = adopt_property_profile(areas, area_count);
+            if (remapped != 0 && configured_) configured_ = false;
+            __android_log_print(remapped == 0 ? ANDROID_LOG_INFO : ANDROID_LOG_ERROR,
+                                "DeviceLabNamespace", "profile status=%d areas=%zu remap=%d pid=%d", result, area_count, remapped, getpid());
         }
         if (configured_ && runtime_class_) api_->setOption(zygisk::FORCE_DENYLIST_UNMOUNT);
     }
@@ -513,20 +576,18 @@ public:
             return;
         }
         const bool restored = restore_openat2_policy(api_);
-        if (args->app_data_dir) {
+        // The two programs are a diagnostic of the policy change, not part of the runtime.
+        if (args->app_data_dir && diagnostics_) {
             const char* directory = env_->GetStringUTFChars(args->app_data_dir, nullptr);
             if (directory) { save_openat2_policy(directory); env_->ReleaseStringUTFChars(args->app_data_dir, directory); }
         }
         if (restored) api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
         if (!configured_) return;
-        const int result = refresh_property_mappings();
-        __android_log_print(result == 0 ? ANDROID_LOG_INFO : ANDROID_LOG_ERROR,
-                            "DeviceLabNamespace", "property remap status=%d pid=%d", result, getpid());
-        if (result == 0 && runtime_class_) {
+        if (runtime_class_) {
             jmethodID configure = env_->GetStaticMethodID(runtime_class_, "configure", "()V");
             if (configure) env_->CallStaticVoidMethod(runtime_class_, configure);
             if (env_->ExceptionCheck()) { env_->ExceptionDescribe(); env_->ExceptionClear(); }
-        } else if (result == 0 && !runtime_library_.empty()) {
+        } else if (!runtime_library_.empty()) {
             jclass runtime = env_->FindClass("java/lang/Runtime");
             jmethodID load = runtime ? env_->GetStaticMethodID(runtime, "nativeLoad",
                     "(Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/lang/Class;)Ljava/lang/String;") : nullptr;
@@ -550,6 +611,7 @@ private:
     bool configured_ = false;
     bool app_zygote_ = false;
     bool platform_supervisor_ = false;
+    bool diagnostics_ = false;
     std::string runtime_library_;
     std::string staged_apk_;
     jclass runtime_class_ = nullptr;

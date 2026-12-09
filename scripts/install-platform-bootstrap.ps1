@@ -37,11 +37,11 @@ try {
     if($status -ne 0 -or $policy.passed -ne 5 -or -not $policy.controls_passed){throw 'Verify real stock SELinux context absence before installation.'}
     & $adb -s emulator-5556 install -r $apk | Out-Null
     if($LASTEXITCODE -ne 0){throw 'Prototype runtime installation failed.'}
-    & $adb -s emulator-5556 shell 'mkdir -p /data/misc/device-lab/bootstrap/bin /data/misc/device-lab/bootstrap/lib64 /data/misc/device-lab/zygisk /data/misc/device-lab/modules/device_lab_cpu/zygisk; chmod 0700 /data/misc/device-lab/bootstrap /data/misc/device-lab/bootstrap/bin /data/misc/device-lab/bootstrap/lib64 /data/misc/device-lab/zygisk /data/misc/device-lab/modules /data/misc/device-lab/modules/device_lab_cpu /data/misc/device-lab/modules/device_lab_cpu/zygisk; chcon -R u:object_r:system_file:s0 /data/misc/device-lab/modules'
+    & $adb -s emulator-5556 shell 'mkdir -p /data/misc/device-lab/bootstrap/bin /data/misc/device-lab/bootstrap/lib64 /data/misc/device-lab/run /data/misc/device-lab/modules/device_lab_cpu/zygisk; chmod 0700 /data/misc/device-lab/bootstrap /data/misc/device-lab/bootstrap/bin /data/misc/device-lab/bootstrap/lib64 /data/misc/device-lab/run /data/misc/device-lab/modules /data/misc/device-lab/modules/device_lab_cpu /data/misc/device-lab/modules/device_lab_cpu/zygisk; chcon -R u:object_r:system_file:s0 /data/misc/device-lab/modules'
     if($LASTEXITCODE -ne 0){throw 'Could not create private bootstrap directories.'}
     $files=@(
-        @((Join-Path $CacheRoot 'build-upstream\zygiskd64'),'/data/misc/device-lab/bootstrap/bin/zygiskd64','0700'),
-        @((Join-Path $CacheRoot 'build-upstream\zygisk-ptrace64'),'/data/misc/device-lab/bootstrap/bin/zygisk-ptrace64','0700'),
+        @((Join-Path $CacheRoot 'build-upstream\labd64'),'/data/misc/device-lab/bootstrap/bin/labd64','0700'),
+        @((Join-Path $CacheRoot 'build-upstream\labmon64'),'/data/misc/device-lab/bootstrap/bin/labmon64','0700'),
         @((Join-Path $CacheRoot 'build-upstream\libzygisk.so'),'/data/misc/device-lab/bootstrap/lib64/libzygisk.so','0700'),
         @((Join-Path $CacheRoot 'resetprop'),'/data/misc/device-lab/resetprop','0700'),
         @((Join-Path $stage 'x86_64.so'),'/data/misc/device-lab/modules/device_lab_cpu/zygisk/x86_64.so','0644'),
@@ -65,7 +65,7 @@ try {
         if($remote -ne $local){throw 'Installed prototype hash mismatch.'}
         $hashes[$item[1]]=$local
     }
-    & $adb -s emulator-5556 shell 'chcon -R u:object_r:system_file:s0 /data/misc/device-lab/bootstrap /data/misc/device-lab/zygisk; /data/misc/device-lab/bootstrap/bin/zygiskd64 platform-check; sync'
+    & $adb -s emulator-5556 shell 'chcon -R u:object_r:system_file:s0 /data/misc/device-lab/bootstrap /data/misc/device-lab/run; /data/misc/device-lab/bootstrap/bin/labd64 platform-check; sync'
     if($LASTEXITCODE -ne 0){throw 'The prototype platform backend did not select successfully.'}
     $hashes | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $CacheRoot 'installed-prototype-artifacts.json') -Encoding utf8
 }finally{

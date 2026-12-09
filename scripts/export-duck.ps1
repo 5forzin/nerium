@@ -1,19 +1,23 @@
 param(
     [Parameter(Mandatory = $true)][string]$Name,
     [string]$Serial = 'emulator-5554',
-    [string]$SdkRoot = "$env:LOCALAPPDATA\Android\Sdk",
-    [string]$CatalogPath = (Join-Path $PSScriptRoot 'detectors.json')
+    [string]$SdkRoot = $(if ($IsLinux) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" }),
+    [string]$CatalogPath = (Join-Path $PSScriptRoot 'detectors.json'),
+    # A first scan on a cold installation outruns the default while the runtime optimizes it.
+    [ValidateRange(30, 1200)][int]$TimeoutSeconds = 180
 )
 
 $ErrorActionPreference = 'Stop'
 if ($Name -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Use a simple report name.' }
-$adb = Join-Path $SdkRoot 'platform-tools\adb.exe'
+if (-not $SdkRoot) { throw 'Point -SdkRoot at the Android SDK.' }
+$adb = Join-Path $SdkRoot "platform-tools/$(if ($IsLinux) { 'adb' } else { 'adb.exe' })"
 $remoteUi = '/sdcard/device-lab-duck-export.xml'
-$localUi = Join-Path $PSScriptRoot "..\reports\$Name-export-ui.xml"
+$localUi = Join-Path $PSScriptRoot "../reports/$Name-export-ui.xml"
 $remoteReport = "/sdcard/Download/$Name.txt"
 
 function Read-FreshUi {
-    for ($attempt = 0; $attempt -lt 3; $attempt++) {
+    # The file picker animates while it loads and refuses the dump until it is idle; keep asking.
+    for ($attempt = 0; $attempt -lt 15; $attempt++) {
         & $adb -s $Serial shell rm -f $remoteUi
         & $adb -s $Serial shell uiautomator dump $remoteUi 2>$null | Out-Null
         & $adb -s $Serial pull $remoteUi $localUi 2>$null | Out-Null
@@ -23,7 +27,7 @@ function Read-FreshUi {
                 if ($document.DocumentElement.Name -eq 'hierarchy' -and $document.SelectNodes('//node').Count -gt 0) { return $document }
             } catch { }
         }
-        Start-Sleep -Seconds 1
+        Start-Sleep -Seconds 2
     }
     throw 'Could not read fresh Android UI.'
 }
@@ -36,7 +40,7 @@ function Tap-Node($Node) {
     if ($LASTEXITCODE -ne 0) { throw 'Could not activate UI control.' }
 }
 
-$deadline = [DateTimeOffset]::UtcNow.AddSeconds(180)
+$deadline = [DateTimeOffset]::UtcNow.AddSeconds($TimeoutSeconds)
 $exportButton = $null
 do {
     $ui = Read-FreshUi
@@ -74,4 +78,4 @@ for ($attempt = 0; $attempt -lt 10; $attempt++) {
     Start-Sleep -Seconds 1
 }
 if ($LASTEXITCODE -ne 0) { throw 'Duck did not write its report.' }
-& "$PSScriptRoot\capture-external.ps1" -Name $Name -Detector duck -Serial $Serial -SdkRoot $SdkRoot -CatalogPath $CatalogPath -CurrentProcessId ([int]$detectorPid) -ExportedReport $remoteReport
+& "$PSScriptRoot/capture-external.ps1" -Name $Name -Detector duck -Serial $Serial -SdkRoot $SdkRoot -CatalogPath $CatalogPath -CurrentProcessId ([int]$detectorPid) -ExportedReport $remoteReport

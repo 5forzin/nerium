@@ -2,15 +2,16 @@ param(
     [ValidateSet('enable','disable')][string]$State = 'enable',
     [string]$Name = 'strict-v13-platform-contract-enabled',
     [string]$Serial = 'emulator-5556',
-    [string]$SdkRoot = "$env:LOCALAPPDATA\Android\Sdk",
-    [string]$BinaryPath = "$env:LOCALAPPDATA\android-device-lab\research-v13\platform-seccomp-check"
+    [string]$SdkRoot = $(if ($IsLinux) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" }),
+    [string]$BinaryPath = $(if ($IsLinux) { Join-Path $(if ($env:XDG_CACHE_HOME) { $env:XDG_CACHE_HOME } else { "$HOME/.cache" }) 'android-device-lab/research-v13/platform-seccomp-check' } else { "$env:LOCALAPPDATA\android-device-lab\research-v13\platform-seccomp-check" })
 )
 
 $ErrorActionPreference = 'Stop'
 if ($Name -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Use a simple report name.' }
-$adb = Join-Path $SdkRoot 'platform-tools\adb.exe'
+if (-not $SdkRoot) { throw 'Point -SdkRoot at the Android SDK.' }
+$adb = Join-Path $SdkRoot "platform-tools/$(if ($IsLinux) { 'adb' } else { 'adb.exe' })"
 $avd = @(& $adb -s $Serial emu avd name)[0].Trim()
-if ($avd -ne 'device-lab-numa') { throw 'This experiment is restricted to the dedicated NUMA AVD.' }
+if ($avd -notin @('device-lab-numa', 'device-lab-api34')) { throw 'This experiment is restricted to the dedicated laboratory AVDs.' }
 & $adb -s $Serial root
 & $adb -s $Serial wait-for-device
 try {
@@ -34,7 +35,7 @@ try {
     $status = $LASTEXITCODE
     $report = ($raw -join "`n") | ConvertFrom-Json
     $report | Add-Member -NotePropertyName binary_sha256 -NotePropertyValue $hash
-    $destination = Join-Path $PSScriptRoot "..\reports\$Name.json"
+    $destination = Join-Path $PSScriptRoot "../reports/$Name.json"
     $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $destination -Encoding utf8
     if ($status -ne 0 -or -not $report.platform_domain_supported -or $report.failed -ne 0 -or $report.unavailable -ne 0 -or $report.passed -ne 12) {
         throw 'The complete platform contract did not pass; activation remains disabled.'

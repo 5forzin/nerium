@@ -18,8 +18,8 @@ fi
 chown system:shell /data/misc/adb/adb_keys
 chmod 0640 /data/misc/adb/adb_keys
 restorecon /data/misc/adb/adb_keys
-if [ -x /data/misc/device-lab/resetprop ]; then
-    /data/misc/device-lab/resetprop -n ro.adb.secure 1
+if [ -x /data/misc/device-lab/bootstrap/bin/resetprop ]; then
+    /data/misc/device-lab/bootstrap/bin/resetprop -n ro.adb.secure 1
 else
     magisk resetprop -n ro.adb.secure 1
 fi

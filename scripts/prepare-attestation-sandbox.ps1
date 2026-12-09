@@ -63,7 +63,7 @@ foreach ($name in @('userdata-qemu.img.qcow2','encryptionkey.img.qcow2','cache.i
     }
 }
 New-Item -ItemType Directory -Path (Join-Path $CacheRoot 'build-upstream') | Out-Null
-foreach ($name in @('zygiskd64','zygisk-ptrace64','libzygisk.so')) {
+foreach ($name in @('labd64','labmon64','libzygisk.so')) {
     Copy-Item -LiteralPath (Join-Path $baselineRoot "build-upstream\$name") -Destination (Join-Path $CacheRoot "build-upstream\$name")
 }
 [ordered]@{

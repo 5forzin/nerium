@@ -40,8 +40,8 @@ stop adbd
 # Android 14 adbd registers cleanup with atexit; init's hard stop can leave
 # its legacy mDNS announcement alive. Pause this guest's legacy advertiser too.
 stop mdnsd
-if [ -x /data/misc/device-lab/resetprop ]; then
-    /data/misc/device-lab/resetprop -n service.adb.root 0
+if [ -x /data/misc/device-lab/bootstrap/bin/resetprop ]; then
+    /data/misc/device-lab/bootstrap/bin/resetprop -n service.adb.root 0
 else
     magisk resetprop -n service.adb.root 0
 fi

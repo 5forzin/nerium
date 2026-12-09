@@ -4,12 +4,13 @@ param(
     [string]$Serial = 'emulator-5554',
     [int]$CurrentProcessId = 0,
     [string]$ExportedReport,
-    [string]$SdkRoot = "$env:LOCALAPPDATA\Android\Sdk",
+    [string]$SdkRoot = $(if ($IsLinux) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" }),
     [string]$CatalogPath = (Join-Path $PSScriptRoot 'detectors.json')
 )
 
 $ErrorActionPreference = 'Stop'
 if ($Name -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Use a simple report name.' }
+if (-not $SdkRoot) { throw 'Point -SdkRoot at the Android SDK.' }
 $catalog = Get-Content -LiteralPath $CatalogPath -Raw | ConvertFrom-Json
 $entry = @($catalog | Where-Object { $_.id -eq $Detector })
 if ($entry.Count -ne 1) { throw 'Select one detector from detectors.json.' }
@@ -18,11 +19,11 @@ if (($CurrentProcessId -gt 0 -or $ExportedReport) -and ($entry.id -ne 'duck' -or
     throw 'An existing process and exported report may only be paired for Duck Detector.'
 }
 if ($entry.capture -eq 'reveny-emulator') {
-    & "$PSScriptRoot\capture-detector.ps1" -Name $Name -Serial $Serial -SdkRoot $SdkRoot
+    & "$PSScriptRoot/capture-detector.ps1" -Name $Name -Serial $Serial -SdkRoot $SdkRoot
     return
 }
-$adb = Join-Path $SdkRoot 'platform-tools\adb.exe'
-$reports = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\reports'))
+$adb = Join-Path $SdkRoot "platform-tools/$(if ($IsLinux) { 'adb' } else { 'adb.exe' })"
+$reports = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../reports'))
 $prefix = Join-Path $reports $Name
 New-Item -ItemType Directory -Path $reports -Force | Out-Null
 $paths = @(& $adb -s $Serial shell pm path $entry.package)
